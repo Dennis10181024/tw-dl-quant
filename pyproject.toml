@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twquant"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pyarrow==21.0.0"]
+
+[project.scripts]
+twquant = "twquant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

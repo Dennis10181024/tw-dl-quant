@@ -1,0 +1,1 @@
+﻿trade_id,symbol,signal_at,entry_session,entry_phase,entry,stop,tp1,tp2,tp1_fraction,tp2_fraction,trailing_distance,maximum_sessions,original_shares,allocation,remaining_shares,planned_risk,holding_sessions,end_session,entry_reason,exit_reasons,probability,model_version,fees,tax,slippage,costs,dividends,gross_pnl,net_pnl,mae,mfe,pending

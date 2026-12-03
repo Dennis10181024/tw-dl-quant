@@ -1,0 +1,407 @@
+"""A daily event executor with separate open, intraday and close phases."""
+
+from dataclasses import dataclass, field
+from datetime import date, datetime, time
+from decimal import Decimal, ROUND_FLOOR
+
+from .config import HOLDOUT, Config
+from .market import ZERO, Action, Bar, Market, dec, money, price_on_tick
+
+
+@dataclass(frozen=True)
+class Signal:
+    symbol: str
+    timestamp: datetime
+    atr: Decimal
+    turnover: Decimal
+    reason: str
+    probability: float | None = None
+    model: str = "rules-v1"
+
+    def __post_init__(self):
+        if (self.timestamp.time() < time(13, 30)
+                or not all(value.is_finite() and value > 0 for value in (self.atr, self.turnover))
+                or (self.probability is not None and not 0 <= self.probability <= 1)):
+            raise ValueError("Invalid signal")
+
+
+@dataclass(frozen=True)
+class Fill:
+    trade_id: str
+    symbol: str
+    session: date
+    phase: str
+    side: str
+    shares: int
+    price: Decimal
+    fee: Decimal
+    tax: Decimal
+    impact: Decimal
+    reason: str
+
+    @property
+    def gross(self):
+        return money(self.price * self.shares)
+
+    @property
+    def cost(self):
+        return self.fee + self.tax + self.impact
+
+    @property
+    def cash_change(self):
+        return (self.gross if self.side == "sell" else -self.gross) - self.cost
+
+
+@dataclass
+class Trade:
+    entry: Fill
+    signal: Signal
+    remaining: int
+    initial_stop: Decimal
+    first_target: Decimal | None
+    final_target: Decimal
+    planned_risk: Decimal
+    stop: Decimal
+    target1: Decimal | None
+    target2: Decimal
+    atr: Decimal
+    next_stop: Decimal
+    trailing_distance: Decimal | None
+    tp1_shares: int
+    tp1_fraction: Decimal
+    max_sessions: int
+    allocation: Decimal
+    anchor: Decimal
+    dividends: Decimal = ZERO
+    exits: list[Fill] = field(default_factory=list)
+    sessions: int = 0
+    pending: str | None = None
+    locked_shares: int = 0
+    delivery: date | None = None
+    mae: Decimal = ZERO
+    mfe: Decimal = ZERO
+
+    @property
+    def costs(self):
+        return self.entry.cost + sum((fill.cost for fill in self.exits), ZERO)
+
+    @property
+    def gross_pnl(self):
+        if self.remaining:
+            return None
+        return sum((fill.gross for fill in self.exits), ZERO) + self.dividends - self.entry.gross
+
+    @property
+    def net_pnl(self):
+        gross = self.gross_pnl
+        return None if gross is None else gross - self.costs
+
+
+@dataclass(frozen=True)
+class AccountDay:
+    session: date
+    cash: Decimal
+    market_value: Decimal
+    receivables: Decimal
+    equity: Decimal
+    stale_positions: int
+
+
+@dataclass
+class Result:
+    trades: list[Trade] = field(default_factory=list)
+    fills: list[Fill] = field(default_factory=list)
+    equity: list[AccountDay] = field(default_factory=list)
+    events: list[dict] = field(default_factory=list)
+
+
+class Executor:
+    def __init__(self, cfg: Config, market: Market, mode: str, *, isolated: bool = False,
+                 reference_lots: int | None = None):
+        if mode not in {"A", "B", "C"}:
+            raise ValueError("Unknown exit policy")
+        self.cfg, self.market, self.mode = cfg, market, mode
+        self.isolated = isolated
+        self.reference_lots = reference_lots or (2 if mode == "B" else 1)
+        self.sessions = {day: index for index, day in enumerate(market.calendar)}
+        self.cash = money(dec(cfg.risk.initial_cash))
+        self.positions: dict[str, Trade] = {}
+        self.marks: dict[str, Decimal] = {}
+        self.receivables: list[tuple[date, Decimal]] = []
+        self.result = Result()
+        self.previous: date | None = None
+
+    def event(self, session, symbol, reason, trade_id=None):
+        self.result.events.append(dict(session=session, symbol=symbol, reason=reason, trade_id=trade_id))
+
+    def quote(self, trade_id, symbol, day, phase, side, shares, price, reason) -> Fill:
+        gross = price * shares
+        cost = self.cfg.cost
+        fee = max(dec(cost.minimum_fee), (gross * dec(cost.commission_rate)).to_integral_value(ROUND_FLOOR))
+        tax = (gross * dec(cost.sell_tax_rate)).to_integral_value(ROUND_FLOOR) if side == "sell" else ZERO
+        impact = money(gross * dec(cost.slippage_bps) / 10_000)
+        return Fill(trade_id, symbol, day, phase, side, shares, price, fee, tax, impact, reason)
+
+    def equity(self, day: date, open_marks: bool = False) -> AccountDay:
+        value = ZERO
+        stale = 0
+        for symbol, trade in self.positions.items():
+            bar = self.market.bars.get((day, symbol))
+            if bar is None:
+                stale += 1
+            value += trade.remaining * (bar.open if open_marks and bar else self.marks[symbol])
+        receivables = sum((amount for _, amount in self.receivables), ZERO)
+        return AccountDay(day, self.cash, value, receivables, self.cash + value + receivables, stale)
+
+    def entries(self, day: date, signals: list[Signal], prior_marks: dict[str, Decimal]):
+        r, e = self.cfg.risk, self.cfg.exit
+        opening_equity = self.equity(day, open_marks=True).equity
+        for signal in sorted(signals, key=lambda item: item.symbol):
+            symbol = signal.symbol
+            key = day, symbol
+            bar = self.market.bars.get(key)
+            if symbol in self.positions or len(self.positions) >= r.max_positions:
+                self.event(day, symbol, "portfolio_limit")
+                continue
+            if not self.market.available(datetime.combine(day, time(9)), symbol):
+                self.event(day, symbol, "ineligible")
+                continue
+            if bar is None or bar.open >= bar.bounds(day)[1]:
+                self.event(day, symbol, "open_limit_up" if bar else self.market.state(day, symbol))
+                continue
+            action = self.market.actions.get(key)
+            if action is not None and symbol not in prior_marks:
+                self.event(day, symbol, "missing_action_reference")
+                continue
+            scale = action.reference / prior_marks[symbol] if action else dec(1)
+            atr = signal.atr * scale
+            entry = bar.open
+            stop = price_on_tick(entry - dec(e.stop_atr) * atr, up=True)
+            if stop >= entry:
+                self.event(day, symbol, "no_valid_stop")
+                continue
+            risk = entry - stop
+            target1 = price_on_tick(entry + dec(e.tp1_r) * risk, up=True) if self.mode == "B" else None
+            target2 = price_on_tick(entry + dec(
+                e.tp2_r if self.mode == "B" else e.single_target_r
+            ) * risk, up=True)
+            budget = min(opening_equity * dec(r.max_weight), signal.turnover * dec(r.max_turnover_fraction))
+            risk_budget = opening_equity * dec(r.risk_fraction)
+            lot = r.lot_size
+            max_lots = int(min(budget / entry, self.cash / entry, risk_budget / risk) / lot)
+            if self.isolated:
+                # Potential outcome at a fixed fill size independent of other signals.
+                max_lots = self.reference_lots
+            trade_id = f"{signal.timestamp.date()}-{symbol}"
+
+            def quotes(lots: int):
+                shares = lots * lot
+                buy = self.quote(trade_id, symbol, day, "open", "buy", shares, entry, signal.reason)
+                sell = self.quote(trade_id, symbol, day, "intraday", "sell", shares, stop, "initial_stop")
+                return buy, -buy.cash_change - sell.cash_change
+
+            def affordable(lots: int) -> bool:
+                buy, planned = quotes(lots)
+                if self.isolated:
+                    return -buy.cash_change <= self.cash
+                return planned <= risk_budget and -buy.cash_change <= min(self.cash, budget)
+
+            low, high = 0, max_lots
+            while low < high:
+                middle = (low + high + 1) // 2
+                if affordable(middle):
+                    low = middle
+                else:
+                    high = middle - 1
+            if low == 0:
+                self.event(day, symbol, "size_or_cash_limit")
+                continue
+            if self.isolated and low != self.reference_lots:
+                self.event(day, symbol, "reference_size_or_cash_limit")
+                continue
+            fill, planned = quotes(low)
+            count1 = max(1, int(low * dec(e.tp1_fraction))) * lot if self.mode == "B" and low >= 2 else 0
+            if not count1:
+                target1 = None
+            trailing = dec(e.trailing_atr) * atr if self.mode == "C" else None
+            trade = Trade(fill, signal, fill.shares, stop, target1, target2, planned, stop,
+                          target1, target2, atr, stop, trailing, count1,
+                          dec(count1) / fill.shares, e.max_sessions, -fill.cash_change, entry)
+            self.positions[symbol] = trade
+            self.marks[symbol] = entry
+            self.cash += fill.cash_change
+            self.result.trades.append(trade)
+            self.result.fills.append(fill)
+
+    def apply_action(self, action: Action, trade: Trade):
+        day, symbol = action.session, action.symbol
+        credit = money(trade.remaining * action.cash_per_old)
+        if credit:
+            trade.dividends += credit
+            self.receivables.append((action.pay_date, credit))
+            self.event(day, symbol, "cash_dividend_entitlement", trade.entry.trade_id)
+        if action.shares_per_old != 1:
+            new_count = trade.remaining * action.shares_per_old
+            trade.locked_shares = max(0, int(new_count) - trade.remaining)
+            trade.remaining = int(new_count)
+            if action.delivery_date > day and action.shares_per_old < 1:
+                trade.locked_shares = trade.remaining
+            trade.delivery = action.delivery_date
+            trade.tp1_shares = int(trade.tp1_shares * action.shares_per_old)
+            self.event(day, symbol, "share_change", trade.entry.trade_id)
+        scale = action.reference / self.marks[symbol]
+        trade.stop = price_on_tick(trade.stop * scale, up=True)
+        trade.next_stop = price_on_tick(trade.next_stop * scale, up=True)
+        trade.target2 = price_on_tick(trade.target2 * scale, up=True)
+        if trade.target1 is not None:
+            trade.target1 = price_on_tick(trade.target1 * scale, up=True)
+        trade.anchor *= scale
+        trade.atr *= scale
+        if trade.trailing_distance is not None:
+            trade.trailing_distance *= scale
+
+    def sell(self, day, phase, trade: Trade, price, reason, requested=None) -> bool:
+        symbol = trade.entry.symbol
+        lot = self.cfg.risk.lot_size
+        available = trade.remaining - trade.locked_shares
+        shares = min(available, available if requested is None else requested) // lot * lot
+        if shares:
+            fill = self.quote(trade.entry.trade_id, symbol, day, phase, "sell", shares, price, reason)
+            trade.exits.append(fill)
+            self.result.fills.append(fill)
+            trade.remaining -= shares
+            self.cash += fill.cash_change
+        if not trade.remaining:
+            del self.positions[symbol]
+        elif requested is None:
+            trade.pending = reason
+            self.event(day, symbol, "undelivered_or_odd_lot_residual", trade.entry.trade_id)
+        return shares > 0
+
+    def observe(self, trade: Trade, price: Decimal):
+        change = price / trade.anchor - 1
+        trade.mae = min(trade.mae, change)
+        trade.mfe = max(trade.mfe, change)
+
+    def stop_order(self, day, phase, trade, price, lower, reason):
+        if price <= lower:
+            trade.pending = reason
+            self.event(day, trade.entry.symbol, "sell_locked_at_limit", trade.entry.trade_id)
+            return
+        self.sell(day, phase, trade, price, reason)
+
+    def targets(self, day, phase, trade, price):
+        if trade.target1 is not None and price >= trade.target1:
+            target = price if phase == "open" else trade.target1
+            if self.sell(day, phase, trade, target, "tp1", trade.tp1_shares):
+                trade.target1 = None
+                risk = dec(self.cfg.exit.stop_atr) * trade.atr
+                adjusted = trade.anchor + dec(self.cfg.exit.post_tp1_stop_r) * risk
+                trade.next_stop = max(trade.next_stop, price_on_tick(adjusted, up=True))
+        if trade.remaining and price >= trade.target2:
+            target = price if phase == "open" else trade.target2
+            self.observe(trade, target)
+            self.sell(day, phase, trade, target, "target")
+
+    def at_open(self, day, trade: Trade, bar: Bar):
+        lower, _ = bar.bounds(day)
+        trade.stop = trade.next_stop
+        self.observe(trade, bar.open)
+        if trade.pending or bar.open <= trade.stop:
+            self.stop_order(day, "open", trade, bar.open, lower, trade.pending or "stop_gap")
+        else:
+            self.targets(day, "open", trade, bar.open)
+
+    def during_day(self, day, trade: Trade, bar: Bar):
+        lower, _ = bar.bounds(day)
+        if not trade.pending and bar.low <= trade.stop:
+            self.observe(trade, trade.stop)
+            self.stop_order(day, "intraday", trade, trade.stop, lower, "stop")
+        if not trade.pending and trade.remaining:
+            self.observe(trade, bar.low)
+            self.targets(day, "intraday", trade, bar.high)
+        if trade.remaining:
+            self.observe(trade, bar.low)
+            self.observe(trade, bar.high)
+            if trade.sessions >= trade.max_sessions and trade.pending is None:
+                self.stop_order(day, "close", trade, bar.close, lower, "timeout")
+            if trade.trailing_distance is not None:
+                proposed = price_on_tick(bar.high - trade.trailing_distance, up=True)
+                trade.next_stop = max(trade.next_stop, proposed)
+
+    def step(self, day: date, signals: list[Signal]):
+        """Consume one session. Signals belong to the immediately preceding session."""
+        if day >= HOLDOUT or day not in self.sessions:
+            raise ValueError("Session outside the executable development calendar")
+        index = self.sessions[day]
+        if self.previous is not None:
+            if index != self.sessions[self.previous] + 1:
+                raise ValueError("Executor sessions must be consecutive")
+        prior = self.market.calendar[index - 1] if index else None
+        if any(s.timestamp.date() != prior or s.symbol not in self.market.symbols for s in signals):
+            raise ValueError("Signals must come from the preceding exchange session")
+        if len({signal.symbol for signal in signals}) != len(signals):
+            raise ValueError("Duplicate entry signal")
+        for symbol, trade in self.positions.items():
+            action = self.market.actions.get((day, symbol))
+            if action and action.shares_per_old != 1:
+                if trade.locked_shares and trade.delivery > day:
+                    raise ValueError(f"{day} {symbol}: overlapping share delivery requires reconciliation")
+                new_count = trade.remaining * action.shares_per_old
+                if new_count != int(new_count):
+                    raise ValueError(f"{day} {symbol}: fractional shares require cash-in-lieu reconciliation")
+        prior_marks = self.marks.copy()
+        if prior is not None:
+            for signal in signals:
+                previous_bar = self.market.bars.get((prior, signal.symbol))
+                if previous_bar:
+                    prior_marks[signal.symbol] = previous_bar.close
+        for symbol, trade in list(self.positions.items()):
+            trade.sessions += 1
+            if trade.delivery and day >= trade.delivery:
+                trade.locked_shares, trade.delivery = 0, None
+            action = self.market.actions.get((day, symbol))
+            if action:
+                self.apply_action(action, trade)
+                self.marks[symbol] = action.reference
+        for pay_date, amount in self.receivables:
+            if pay_date <= day:
+                self.cash += amount
+        self.receivables = [(pay_date, amount) for pay_date, amount in self.receivables if pay_date > day]
+        for symbol, trade in list(self.positions.items()):
+            bar = self.market.bars.get((day, symbol))
+            if bar:
+                self.at_open(day, trade, bar)
+            else:
+                self.event(day, symbol, self.market.state(day, symbol), trade.entry.trade_id)
+                if trade.sessions >= trade.max_sessions:
+                    trade.pending = trade.pending or "timeout"
+        self.entries(day, signals, prior_marks)
+        for symbol, trade in list(self.positions.items()):
+            bar = self.market.bars.get((day, symbol))
+            if bar:
+                if trade.sessions == 0:
+                    trade.sessions = 1
+                self.during_day(day, trade, bar)
+        self.marks.update({symbol: self.market.bars[day, symbol].close
+                           for symbol in self.market.symbols if (day, symbol) in self.market.bars})
+        self.result.equity.append(self.equity(day))
+        self.previous = day
+
+
+def run(cfg: Config, market: Market, signals: dict[date, list[Signal]], mode: str,
+        *, start: date | None = None, end: date | None = None, isolated: bool = False) -> Result:
+    start, end = start or market.calendar[0], end or market.calendar[-1]
+    cfg.check(start, end)
+    executor = Executor(cfg, market, mode, isolated=isolated)
+    previous = None
+    for day in market.calendar:
+        if start <= day <= end:
+            executor.step(day, signals.get(previous, []))
+        if day > end:
+            break
+        if day < start:
+            executor.marks.update({symbol: market.bars[day, symbol].close
+                                   for symbol in market.symbols if (day, symbol) in market.bars})
+        previous = day
+    return executor.result

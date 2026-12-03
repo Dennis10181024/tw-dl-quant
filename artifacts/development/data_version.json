@@ -1,0 +1,385 @@
+{
+  "counts": {
+    "actions": 23,
+    "bars": 2196,
+    "benchmark": 2197,
+    "flows": 2196,
+    "index": 2197,
+    "sessions": 2197
+  },
+  "end": "2023-12-31",
+  "errors": {},
+  "experiment_end": "2023-12-31",
+  "experiment_start": "2019-01-01",
+  "normalization_sha256": "c96fb69d0616beae65556f756e123bc342e4ab6a2ed0074dd0f000a4cab04725",
+  "parquet": {
+    "actions": {
+      "rows": 23,
+      "sha256": "3f3cc3e69238989c891d11a56aa05bbaaac17933b04046057bae6fd7c591dfba"
+    },
+    "bars_causal": {
+      "rows": 2196,
+      "sha256": "fb46784cd6c8ea7772099a3bae1bbab96c5ce2fdffb1274a2a15b741ac6afd96"
+    },
+    "bars_raw": {
+      "rows": 2196,
+      "sha256": "f39c90b53e0c10ddc72cf73bc51e90f4a423d13e0e4cf75441cf9bbefa1c4596"
+    },
+    "benchmark": {
+      "rows": 2197,
+      "sha256": "9bbc8b442cc897d077f763309cb1022d553968de811c37a4870283f30106f2f7"
+    },
+    "calendar": {
+      "rows": 2197,
+      "sha256": "271eb72968c4cad5abbf95c0412e3cd25fcbe45ddaeff55cc438cf82329fb0ab"
+    },
+    "flows": {
+      "rows": 2196,
+      "sha256": "9d2befa2cb853695033510264e57bc404d6dd68e14857e90712eb324c877a041"
+    },
+    "index": {
+      "rows": 2197,
+      "sha256": "bea4fee48dc1a9d719cc7ab8747b904353e16ea1aed12d3030cf6f515e938cf5"
+    },
+    "memberships": {
+      "rows": 0,
+      "sha256": "b02d7706da11511f17086d5028f1d313f88fbb22c420129c8ddcd1dec671fbbe"
+    },
+    "status": {
+      "rows": 1,
+      "sha256": "0b5990495c184289c7479eccd9b8e72b559e0ba8c6dd84be8e8a6000960098fa"
+    }
+  },
+  "quality": {
+    "critical": [],
+    "issues": [
+      "Fixed debug universe selected today; survivorship bias remains",
+      "Halt/delisting/disposition histories require separate verified input",
+      "Institution timestamps are documented schedule assumptions, without vintage release archives"
+    ],
+    "missing": {
+      "benchmark": 0,
+      "index": 0,
+      "warmup_no_prior_close": 1
+    },
+    "reference_sources": {
+      "corporate_action": 23,
+      "previous_close": 2173
+    },
+    "twse_crosscheck": {
+      "2330": {
+        "matches": 21,
+        "mismatches": []
+      }
+    }
+  },
+  "review_sha256": null,
+  "schema_version": 1,
+  "settings_sha256": "2f98804e3ca643a192ecbc79ffb1c53fb53ca228024b64d558b366b82c73fb74",
+  "snapshot": "e7bbf026ef6a7a88cbd0",
+  "sources": [
+    {
+      "fetched_at": "2026-12-03T15:30:24.101662+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2015-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 244,
+      "sha256": "0ff65663237c519c9d846f099615e15b7523be5b63d0b7276953220b70d32f7a",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:30:25.067668+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2016-12-31",
+        "start_date": "2016-01-01"
+      },
+      "rows": 244,
+      "sha256": "08fa4b3b4c12aa5b013b9e9cd098f02e5445737ee217ca0ca33b4cf79bec4573",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:30:26.073126+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2017-12-31",
+        "start_date": "2017-01-01"
+      },
+      "rows": 246,
+      "sha256": "5a9fcb0e8154432b2ef0435de609ba037b63cbdce86d068c442d79829987fa7d",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:30:27.106414+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2018-12-31",
+        "start_date": "2018-01-01"
+      },
+      "rows": 247,
+      "sha256": "5d462666efc7c7fe677000cd2d0439afa6365687530ac51dbffb4c8b30316ff8",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:30:28.087923+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2019-12-31",
+        "start_date": "2019-01-01"
+      },
+      "rows": 242,
+      "sha256": "9fd527b54720cfb04fbc2c447fd1ed2b816567df35ce02c6d761ea2ae744e669",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:30:29.205202+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2020-12-31",
+        "start_date": "2020-01-01"
+      },
+      "rows": 245,
+      "sha256": "c6aeb1473f1c7273e63fea349f1ae44d0e3850acfa4ed7047647480eb29e9812",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:30:30.382466+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2021-12-31",
+        "start_date": "2021-01-01"
+      },
+      "rows": 244,
+      "sha256": "815d4bceb2efb26987a75154c2536a5fdb34642c161a1c24ff0be22768b56687",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:30:31.075930+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2022-12-31",
+        "start_date": "2022-01-01"
+      },
+      "rows": 246,
+      "sha256": "6ce31ca46d854cbc42376405eb0b9f7aa81378b11853ea1cd09ddcf0016d4870",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:29:11.434659+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2023-12-31",
+        "start_date": "2023-01-01"
+      },
+      "rows": 239,
+      "sha256": "49ff2b184b7c277ead6bab53ced1eb1d661ea7c8dffde307add2320408a932e2",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:08.230539+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2015-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 976,
+      "sha256": "2655ec2726d5700cac9686982c804e0a9d86b86a1aa30eceb83cd3c7f3fb296d",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:09.047647+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2016-12-31",
+        "start_date": "2016-01-01"
+      },
+      "rows": 976,
+      "sha256": "196148f72621b5750e05c7fc1ede1fa8e24b29b8c00ba0333a77122c5747c7d4",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:10.148137+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2017-12-31",
+        "start_date": "2017-01-01"
+      },
+      "rows": 994,
+      "sha256": "3e9e492d5945b1d1b7a486be6c217c8815c79c2d95be75cdcb33e6bb072aef49",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:11.151008+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2018-12-31",
+        "start_date": "2018-01-01"
+      },
+      "rows": 1235,
+      "sha256": "2bb1bd2043478df10f7c434e1434cd9b6b191c5465782aad7bbf32addb7ba91c",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:12.211885+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2019-12-31",
+        "start_date": "2019-01-01"
+      },
+      "rows": 1210,
+      "sha256": "2b0f6aa20362625f9fec7cb9c00bfe7e1046e72e9e07fdfe82d022dc5facd0c7",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:13.160750+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2020-12-31",
+        "start_date": "2020-01-01"
+      },
+      "rows": 1225,
+      "sha256": "dae18559c96fb36dba4a5f09dbff91548e99ff8c1f57ae5ef1ca7ea89e59942f",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:14.252169+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2021-12-31",
+        "start_date": "2021-01-01"
+      },
+      "rows": 1220,
+      "sha256": "434b4830f3ff64d79020e8af39c95b821350c2e2d21d47086ccd482d495d1edf",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:15.372362+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2022-12-31",
+        "start_date": "2022-01-01"
+      },
+      "rows": 1230,
+      "sha256": "e9e979e910010dd403ed19255e7541566db2314dd662ea074a0b2df34885351f",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:29:12.329258+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockInstitutionalInvestorsBuySell",
+        "end_date": "2023-12-31",
+        "start_date": "2023-01-01"
+      },
+      "rows": 1195,
+      "sha256": "0993be46eba4a3fc9ba3a953b40972f4017cae802bc941bdfab003062aaecfe0",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:31:52.036596+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockDividendResult",
+        "end_date": "2023-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 23,
+      "sha256": "a6ebf34e82adc14db71d2ae9f4944a6b2edb05f2c962fd06d94690bfd09fd4c7",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:29:15.240808+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockDividend",
+        "end_date": "2023-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 23,
+      "sha256": "5e06f3f2f61b745604bcc1a81a68a8e4563075e6eabba8aa31ff2473b205ebff",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:32:01.048037+00:00",
+      "parameters": {
+        "data_id": "2330",
+        "dataset": "TaiwanStockCapitalReductionReferencePrice",
+        "end_date": "2023-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 0,
+      "sha256": "bd3deae97b9bbf5496db1c19da707df924ec244a8568f606429c0a6532ddca72",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:32:06.137199+00:00",
+      "parameters": {
+        "dataset": "TaiwanStockTradingDate",
+        "end_date": "2023-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 2197,
+      "sha256": "80419ec0af1e64c136d33d79ae9099498137f1739da8d7ca18ba35eca1c13c76",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:32:07.252396+00:00",
+      "parameters": {
+        "data_id": "TAIEX",
+        "dataset": "TaiwanStockPrice",
+        "end_date": "2023-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 2197,
+      "sha256": "9f573445b89e3e88bbdbbf3b9402ccfa88b50c34603fcd7f4eaa17c576115d7f",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:32:08.136766+00:00",
+      "parameters": {
+        "data_id": "TAIEX",
+        "dataset": "TaiwanStockTotalReturnIndex",
+        "end_date": "2023-12-31",
+        "start_date": "2015-01-01"
+      },
+      "rows": 2197,
+      "sha256": "0d019fd3325ef5eaa5f4bc58b9c6e82103706c2635854d678d06737c06521adc",
+      "source": "https://api.finmindtrade.com/api/v4/data"
+    },
+    {
+      "fetched_at": "2026-12-03T15:29:20.084248+00:00",
+      "parameters": {
+        "date": "20231201",
+        "response": "json",
+        "stockNo": "2330"
+      },
+      "rows": 21,
+      "sha256": "0ccb00751ae43b50e7ac58340b16b0932846aa229c85298e516c6008060e535c",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY"
+    }
+  ],
+  "start": "2015-01-01",
+  "symbols": [
+    "2330"
+  ],
+  "synthetic": false
+}

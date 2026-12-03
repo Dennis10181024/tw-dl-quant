@@ -1,0 +1,21 @@
+{
+  "cfg_sha256": "2f98804e3ca643a192ecbc79ffb1c53fb53ca228024b64d558b366b82c73fb74",
+  "complete_label_features": 46,
+  "complete_labels": 46,
+  "snapshot": "e7bbf026ef6a7a88cbd0",
+  "synthetic": false,
+  "tables": {
+    "candidates": {
+      "rows": 46,
+      "sha256": "3804283b0821475bf8a54ac7d33c4cd60c38b7be5f49a55dc65ac376da29a99e"
+    },
+    "outcomes": {
+      "rows": 46,
+      "sha256": "a01abe990f59f27334acf7c00b6be1265d744464006d350664d724c4a1b2b3cc"
+    },
+    "sequences": {
+      "rows": 920,
+      "sha256": "76fc2502f037b168e7c4dfa1a16638c3de8219bdbf6be4678b81438b3802d38c"
+    }
+  }
+}
