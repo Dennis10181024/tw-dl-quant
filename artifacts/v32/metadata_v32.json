@@ -1,0 +1,1395 @@
+{
+  "X_seq": [
+    "log_return",
+    "body_atr14",
+    "upper_shadow_atr14",
+    "lower_shadow_atr14",
+    "close_ema20_atr14",
+    "log_relative_volume",
+    "foreign_ratio",
+    "trust_ratio",
+    "dealer_ratio",
+    "taiex_log_return",
+    "excess_log_return",
+    "true_range_atr14"
+  ],
+  "X_tab": [
+    "momentum20",
+    "momentum60",
+    "momentum120",
+    "momentum240",
+    "clenow90",
+    "vol20",
+    "vol60",
+    "high_distance120",
+    "rsi14",
+    "flow5",
+    "flow20",
+    "turnover20",
+    "sma100_distance",
+    "rev_yoy",
+    "rev_mom",
+    "rev_3m_yoy",
+    "rev_accel",
+    "rev_vs_12m",
+    "trust_net_20d_ratio",
+    "trust_net_60d_ratio",
+    "trust_buy_streak_20d",
+    "foreign_trust_agree_20d",
+    "gross_margin",
+    "op_margin",
+    "op_margin_yoy",
+    "op_margin_qoq",
+    "gross_margin_yoy",
+    "eps_yoy",
+    "op_income_growth_yoy",
+    "rev_missing_flag",
+    "fin_missing_flag",
+    "observed_gross_margin",
+    "observed_op_margin",
+    "observed_op_margin_yoy",
+    "observed_op_margin_qoq",
+    "observed_gross_margin_yoy",
+    "observed_eps_yoy",
+    "observed_op_income_growth_yoy",
+    "taiex_sma200_distance",
+    "taiex_sma60_distance",
+    "taiex_vol20",
+    "breadth_sma100"
+  ],
+  "bundle_sha256": "7053cce29b85120c5b5608125538807f2cba35fcd6939b3aa8b39f239441f9ec",
+  "embargo": 60,
+  "first_session": "2015-01-05",
+  "fold_counts": [
+    {
+      "new_predict": 576,
+      "new_validation": 431,
+      "period": "Dev",
+      "predict": 2577,
+      "train": 5329,
+      "validation": 1927,
+      "year": 2019
+    },
+    {
+      "new_predict": 588,
+      "new_validation": 444,
+      "period": "Dev",
+      "predict": 2541,
+      "train": 7908,
+      "validation": 1941,
+      "year": 2020
+    },
+    {
+      "new_predict": 948,
+      "new_validation": 706,
+      "period": "Dev",
+      "predict": 2985,
+      "train": 10533,
+      "validation": 2235,
+      "year": 2021
+    },
+    {
+      "new_predict": 980,
+      "new_validation": 740,
+      "period": "Dev",
+      "predict": 3014,
+      "train": 13231,
+      "validation": 2269,
+      "year": 2022
+    },
+    {
+      "new_predict": 960,
+      "new_validation": 718,
+      "period": "Dev",
+      "predict": 2974,
+      "train": 16243,
+      "validation": 2229,
+      "year": 2023
+    },
+    {
+      "new_predict": 1503,
+      "new_validation": 1092,
+      "period": "Post-Phase3 Verification (Semi-OOS)",
+      "predict": 3471,
+      "train": 19213,
+      "validation": 2565,
+      "year": 2024
+    },
+    {
+      "new_predict": 1666,
+      "new_validation": 1255,
+      "period": "Post-Phase3 Verification (Semi-OOS)",
+      "predict": 3682,
+      "train": 21632,
+      "validation": 2787,
+      "year": 2025
+    },
+    {
+      "new_predict": 1496,
+      "new_validation": 1076,
+      "period": "Post-Phase3 Verification (Semi-OOS)",
+      "predict": 3338,
+      "train": 25245,
+      "validation": 2409,
+      "year": 2026
+    }
+  ],
+  "folds_sha256": "6f5925ea79223d7b0751fef91e9f7226955afbdb6ceea8789ac6a3d05841c452",
+  "label_entry_offset": 1,
+  "label_excess_reference": "same-date equal-weight mean of executable stock returns",
+  "label_exit_offset": 61,
+  "label_horizon": 60,
+  "labelled_rows": 29430,
+  "last_session": "2026-12-03",
+  "macro": [
+    "taiex_sma200_distance",
+    "taiex_sma60_distance",
+    "taiex_vol20",
+    "breadth_sma100"
+  ],
+  "macro_storage": "point-in-time raw by session; use fold_features() for train-only z score",
+  "memberships": [
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1216"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1303"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1476"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1301"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1504"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1326"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1736"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "1533"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2881"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": "2015-10-15T00:00:00",
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": "2015-10-14",
+      "symbol": "2833"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2330"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2454"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3673"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2317"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3008"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "4938"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2303"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2498"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3034"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2357"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2308"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2474"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": "2016-12-06T00:00:00",
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": "2016-12-05",
+      "symbol": "3474"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3037"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2356"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2382"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "9938"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2412"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3045"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2002"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2379"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "9904"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "2393"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "8016"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3019"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3227"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "6147"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "3691"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "4966"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "6104"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "5478"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "5347"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "8086"
+    },
+    {
+      "cohort": "original_44",
+      "exit_announced_at": null,
+      "first_session": "2015-01-30",
+      "known_at": "2015-01-30T20:00:00",
+      "last_session": null,
+      "symbol": "5483"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2328"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2337"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2368"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2376"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2377"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2401"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2603"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "2618"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3017"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3105"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3231"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3323"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3324"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3374"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3443"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3661"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "3711"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "4721"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "4908"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "5426"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6150"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6182"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6237"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6456"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6462"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6488"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6531"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "6546"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2021-02-01",
+      "known_at": "2021-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "8046"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "8054"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "8096"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2024-01-30",
+      "known_at": "2024-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "8227"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "8299"
+    },
+    {
+      "cohort": "new_v32",
+      "exit_announced_at": null,
+      "first_session": "2018-01-30",
+      "known_at": "2018-01-29T21:30:00",
+      "last_session": null,
+      "symbol": "8358"
+    }
+  ],
+  "newly_added_labelled_rows": 8553,
+  "periods": {
+    "Dev": [
+      "2015-01-01",
+      "2023-12-31"
+    ],
+    "Post-Phase3 Verification (Semi-OOS)": [
+      "2024-01-01",
+      "2026-12-03"
+    ]
+  },
+  "rows": 31239,
+  "schema_version": 32,
+  "sequence_length": 20,
+  "source_audit": {
+    "fundamental_sources": {
+      "archive_errors": {},
+      "finmind_financials": [
+        "1216",
+        "1301",
+        "1303",
+        "1326",
+        "1476",
+        "1504",
+        "1533",
+        "1736",
+        "2002",
+        "2303",
+        "2308",
+        "2317",
+        "2330",
+        "2356",
+        "2357",
+        "2379",
+        "2382",
+        "2393",
+        "2412",
+        "2454",
+        "2474",
+        "2498",
+        "2833",
+        "2881",
+        "3008",
+        "3019",
+        "3034",
+        "3037",
+        "3045",
+        "3227",
+        "3474",
+        "3673",
+        "3691",
+        "4938",
+        "4966",
+        "5347",
+        "5478",
+        "5483",
+        "6104",
+        "6147",
+        "8016",
+        "8086",
+        "9904",
+        "9938"
+      ],
+      "finmind_revenue": [
+        "1216",
+        "1301",
+        "1303",
+        "1326",
+        "1476",
+        "1504",
+        "1533",
+        "1736",
+        "2002",
+        "2303",
+        "2308",
+        "2317",
+        "2330",
+        "2356",
+        "2357",
+        "2379",
+        "2382",
+        "2393",
+        "2412",
+        "2454",
+        "2474",
+        "2498",
+        "2881",
+        "3008",
+        "3019",
+        "3034",
+        "3037",
+        "3045",
+        "3227",
+        "3673",
+        "3691",
+        "4938",
+        "4966",
+        "5347",
+        "5478",
+        "5483",
+        "6104",
+        "6147",
+        "8016",
+        "8086",
+        "9904",
+        "9938"
+      ],
+      "mops_financial_archive_count": 104,
+      "mops_financials": [
+        "2328",
+        "2337",
+        "2368",
+        "2376",
+        "2377",
+        "2401",
+        "2603",
+        "2618",
+        "3017",
+        "3105",
+        "3231",
+        "3323",
+        "3324",
+        "3374",
+        "3443",
+        "3661",
+        "3711",
+        "4721",
+        "4908",
+        "5426",
+        "6150",
+        "6182",
+        "6237",
+        "6456",
+        "6462",
+        "6488",
+        "6531",
+        "6546",
+        "8046",
+        "8054",
+        "8096",
+        "8227",
+        "8299",
+        "8358"
+      ],
+      "mops_monthly_archive_count": 308,
+      "mops_revenue": [
+        "2328",
+        "2337",
+        "2368",
+        "2376",
+        "2377",
+        "2401",
+        "2603",
+        "2618",
+        "2833",
+        "3017",
+        "3105",
+        "3231",
+        "3323",
+        "3324",
+        "3374",
+        "3443",
+        "3474",
+        "3711",
+        "4721",
+        "4908",
+        "5426",
+        "6150",
+        "6182",
+        "6237",
+        "6462",
+        "6488",
+        "6531",
+        "6546",
+        "8046",
+        "8054",
+        "8096",
+        "8227",
+        "8299",
+        "8358"
+      ]
+    },
+    "fundamentals_received": 78,
+    "monthly_received": 74,
+    "official_spot_checks": [
+      {
+        "actual": {
+          "eps": 9.56,
+          "gross_profit": 358124478000.0,
+          "operating_income": 286555542000.0,
+          "revenue": 673510177000.0
+        },
+        "cumulative": {
+          "eps": 18.25,
+          "gross_profit": 672629747000.0,
+          "operating_income": 535573848000.0,
+          "revenue": 1266154378000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "direct MOPS quarter",
+        "official": {
+          "eps": 9.56,
+          "gross_profit": 358124478000.0,
+          "operating_income": 286555542000.0,
+          "revenue": 673510177000.0
+        },
+        "period": "2024-06-30",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "2330"
+      },
+      {
+        "actual": {
+          "eps": 12.55,
+          "gross_profit": 439345666000.0,
+          "operating_income": 360766289000.0,
+          "revenue": 759692143000.0
+        },
+        "cumulative": {
+          "eps": 30.8,
+          "gross_profit": 1111975413000.0,
+          "operating_income": 896340137000.0,
+          "revenue": 2025846521000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "direct MOPS quarter",
+        "official": {
+          "eps": 12.55,
+          "gross_profit": 439345666000.0,
+          "operating_income": 360766289000.0,
+          "revenue": 759692143000.0
+        },
+        "period": "2024-09-30",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "2330"
+      },
+      {
+        "actual": {
+          "eps": 14.45,
+          "gross_profit": 512378151000.0,
+          "operating_income": 425712913000.0,
+          "revenue": 868461178000.0
+        },
+        "cumulative": {
+          "eps": 45.25,
+          "gross_profit": 1624353564000.0,
+          "operating_income": 1322053050000.0,
+          "revenue": 2894307699000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "MOPS annual less nine-month amount",
+        "official": {
+          "eps": 14.45,
+          "gross_profit": 512378151000.0,
+          "operating_income": 425712913000.0,
+          "revenue": 868461178000.0
+        },
+        "period": "2024-12-31",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "2330"
+      },
+      {
+        "actual": {
+          "eps": 2.53,
+          "gross_profit": 99506623000.0,
+          "operating_income": 44604463000.0,
+          "revenue": 1550550895000.0
+        },
+        "cumulative": {
+          "eps": 4.12,
+          "gross_profit": 183168863000.0,
+          "operating_income": 81354995000.0,
+          "revenue": 2874542542000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "direct MOPS quarter",
+        "official": {
+          "eps": 2.53,
+          "gross_profit": 99506623000.0,
+          "operating_income": 44604463000.0,
+          "revenue": 1550550895000.0
+        },
+        "period": "2024-06-30",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "2317"
+      },
+      {
+        "actual": {
+          "eps": 3.55,
+          "gross_profit": 114733487000.0,
+          "operating_income": 54771374000.0,
+          "revenue": 1854569119000.0
+        },
+        "cumulative": {
+          "eps": 7.67,
+          "gross_profit": 297902350000.0,
+          "operating_income": 136126369000.0,
+          "revenue": 4729111661000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "direct MOPS quarter",
+        "official": {
+          "eps": 3.55,
+          "gross_profit": 114733487000.0,
+          "operating_income": 54771374000.0,
+          "revenue": 1854569119000.0
+        },
+        "period": "2024-09-30",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "2317"
+      },
+      {
+        "actual": {
+          "eps": 3.34,
+          "gross_profit": 131043568000.0,
+          "operating_income": 64480858000.0,
+          "revenue": 2130503832000.0
+        },
+        "cumulative": {
+          "eps": 11.01,
+          "gross_profit": 428945918000.0,
+          "operating_income": 200607227000.0,
+          "revenue": 6859615493000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "MOPS annual less nine-month amount",
+        "official": {
+          "eps": 3.34,
+          "gross_profit": 131043568000.0,
+          "operating_income": 64480858000.0,
+          "revenue": 2130503832000.0
+        },
+        "period": "2024-12-31",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "2317"
+      },
+      {
+        "actual": {
+          "eps": 1.36,
+          "gross_profit": 1244367000.0,
+          "operating_income": 733524000.0,
+          "revenue": 5152346000.0
+        },
+        "cumulative": {
+          "eps": 3.02,
+          "gross_profit": 1903153000.0,
+          "operating_income": 859438000.0,
+          "revenue": 9436717000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "direct MOPS quarter",
+        "official": {
+          "eps": 1.36,
+          "gross_profit": 1244367000.0,
+          "operating_income": 733524000.0,
+          "revenue": 5152346000.0
+        },
+        "period": "2024-06-30",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "6147"
+      },
+      {
+        "actual": {
+          "eps": 1.32,
+          "gross_profit": 1384843000.0,
+          "operating_income": 899429000.0,
+          "revenue": 5548995000.0
+        },
+        "cumulative": {
+          "eps": 4.34,
+          "gross_profit": 3287996000.0,
+          "operating_income": 1758867000.0,
+          "revenue": 14985712000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "direct MOPS quarter",
+        "official": {
+          "eps": 1.32,
+          "gross_profit": 1384843000.0,
+          "operating_income": 899429000.0,
+          "revenue": 5548995000.0
+        },
+        "period": "2024-09-30",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "6147"
+      },
+      {
+        "actual": {
+          "eps": 1.25,
+          "gross_profit": 1280557000.0,
+          "operating_income": 782859000.0,
+          "revenue": 5351854000.0
+        },
+        "cumulative": {
+          "eps": 5.59,
+          "gross_profit": 4568553000.0,
+          "operating_income": 2541726000.0,
+          "revenue": 20337566000.0
+        },
+        "matches": {
+          "eps": true,
+          "gross_profit": true,
+          "operating_income": true,
+          "revenue": true
+        },
+        "method": "MOPS annual less nine-month amount",
+        "official": {
+          "eps": 1.25,
+          "gross_profit": 1280557000.0,
+          "operating_income": 782859000.0,
+          "revenue": 5351854000.0
+        },
+        "period": "2024-12-31",
+        "result": "matched",
+        "source": "https://mopsov.twse.com.tw/mops/web/ajax_t164sb04",
+        "symbol": "6147"
+      }
+    ],
+    "source_errors": {
+      "financials/2328": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2328', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/2337": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2337', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/2368": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2368', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/2376": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2376', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/2377": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2377', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/2401": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2401', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/2603": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2603', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/2618": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '2618', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3017": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3017', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3105": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3105', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3231": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3231', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3323": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3323', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3324": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3324', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3374": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3374', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3443": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3443', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3661": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3661', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/3711": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '3711', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/4721": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '4721', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/4908": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '4908', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/5426": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '5426', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6150": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6150', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6182": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6182', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6237": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6237', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6456": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6456', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6462": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6462', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6488": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6488', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6531": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6531', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/6546": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '6546', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/8046": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '8046', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/8054": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '8054', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/8096": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '8096', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/8227": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '8227', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/8299": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '8299', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "financials/8358": "Missing cached request {'dataset': 'TaiwanStockFinancialStatements', 'data_id': '8358', 'start_date': '2013-12-01', 'end_date': '2026-09-30'}",
+      "revenue/2328": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2328', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/2337": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2337', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/2368": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2368', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/2376": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2376', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/2377": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2377', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/2401": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2401', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/2603": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2603', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/2618": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '2618', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3017": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3017', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3105": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3105', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3231": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3231', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3323": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3323', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3324": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3324', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3374": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3374', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3443": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3443', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3661": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3661', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/3711": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '3711', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/4721": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '4721', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/4908": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '4908', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/5426": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '5426', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6150": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6150', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6182": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6182', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6237": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6237', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6456": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6456', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6462": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6462', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6488": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6488', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6531": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6531', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/6546": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '6546', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/8046": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '8046', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/8054": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '8054', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/8096": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '8096', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/8227": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '8227', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/8299": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '8299', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}",
+      "revenue/8358": "Missing cached request {'dataset': 'TaiwanStockMonthRevenue', 'data_id': '8358', 'start_date': '2014-02-01', 'end_date': '2026-12-03'}"
+    }
+  },
+  "stride": 5,
+  "symbols": [
+    "1216",
+    "1303",
+    "1476",
+    "1301",
+    "1504",
+    "1326",
+    "1736",
+    "1533",
+    "2881",
+    "2833",
+    "2330",
+    "2454",
+    "3673",
+    "2317",
+    "3008",
+    "4938",
+    "2303",
+    "2498",
+    "3034",
+    "2357",
+    "2308",
+    "2474",
+    "3474",
+    "3037",
+    "2356",
+    "2382",
+    "9938",
+    "2412",
+    "3045",
+    "2002",
+    "2379",
+    "9904",
+    "2393",
+    "8016",
+    "3019",
+    "3227",
+    "6147",
+    "3691",
+    "4966",
+    "6104",
+    "5478",
+    "5347",
+    "8086",
+    "5483",
+    "2328",
+    "2337",
+    "2368",
+    "2376",
+    "2377",
+    "2401",
+    "2603",
+    "2618",
+    "3017",
+    "3105",
+    "3231",
+    "3323",
+    "3324",
+    "3374",
+    "3443",
+    "3661",
+    "3711",
+    "4721",
+    "4908",
+    "5426",
+    "6150",
+    "6182",
+    "6237",
+    "6456",
+    "6462",
+    "6488",
+    "6531",
+    "6546",
+    "8046",
+    "8054",
+    "8096",
+    "8227",
+    "8299",
+    "8358"
+  ],
+  "synthetic": false
+}

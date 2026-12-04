@@ -23,4 +23,8 @@ artifacts/development/**/dataset/*.parquet
 !artifacts/v3/*.md
 !artifacts/v3/*.json
 artifacts/v3/replay/
+!artifacts/v32/
+!artifacts/v32/*.md
+!artifacts/v32/*.json
+artifacts/v32/*.npz
 *.sqlite*

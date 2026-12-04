@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import asdict
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -392,13 +392,13 @@ def serialize(market):
     }
 
 
-def save_snapshot(root: Path, market: Market, manifest: dict) -> Path:
+def save_snapshot(root: Path, market: Market, manifest: dict, *, authorized_end=None) -> Path:
     payload = json.dumps(manifest, sort_keys=True, ensure_ascii=False).encode()
     snapshot = sha256(payload).hexdigest()[:20]
     destination = root / snapshot
     root.mkdir(parents=True, exist_ok=True)
     if (destination / "manifest.json").exists():
-        read_snapshot(destination)
+        read_snapshot(destination, authorized_end=authorized_end)
         write_json(root / "latest.json", {"snapshot": snapshot})
         return destination
     # A private TemporaryDirectory applies an owner-only DACL on Windows.
@@ -416,7 +416,7 @@ def save_snapshot(root: Path, market: Market, manifest: dict) -> Path:
         try:
             stage.rename(destination)
         except FileExistsError:
-            read_snapshot(destination)
+            read_snapshot(destination, authorized_end=authorized_end)
     finally:
         if stage.exists():
             for file in stage.iterdir():
@@ -426,9 +426,10 @@ def save_snapshot(root: Path, market: Market, manifest: dict) -> Path:
     return destination
 
 
-def read_snapshot(path: Path):
+def read_snapshot(path: Path, *, authorized_end=None):
     manifest = json.loads((path / "manifest.json").read_bytes())
-    if (manifest["schema_version"] != 1 or date.fromisoformat(manifest["end"]) >= HOLDOUT):
+    cutoff = HOLDOUT - timedelta(days=1) if authorized_end is None else authorized_end
+    if manifest["schema_version"] != 1 or date.fromisoformat(manifest["end"]) > cutoff:
         raise ValueError("Unsupported or sealed snapshot")
     tables = {}
     for name, record in manifest["parquet"].items():
@@ -444,7 +445,7 @@ def read_snapshot(path: Path):
             yield (d, s), Bar(**row, exchange_limits=(low, high) if low is not None else None)
 
     calendar = tuple(row["session"] for row in tables["calendar"])
-    if not calendar or calendar[0] < DEVELOPMENT_START or calendar[-1] >= HOLDOUT:
+    if not calendar or calendar[0] < DEVELOPMENT_START or calendar[-1] > cutoff:
         raise ValueError("Snapshot calendar contains data outside the development period")
     market = Market(
         calendar, tuple(manifest["symbols"]),
