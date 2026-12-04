@@ -19,4 +19,8 @@ artifacts/development/**/dataset/*.parquet
 !artifacts/oos/
 !artifacts/oos/*.md
 !artifacts/oos/*.json
+!artifacts/v3/
+!artifacts/v3/*.md
+!artifacts/v3/*.json
+artifacts/v3/replay/
 *.sqlite*

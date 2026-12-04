@@ -440,6 +440,15 @@ class Executor:
                 proposed = price_on_tick(bar.high - trade.trailing_distance, up=True)
                 trade.next_stop = max(trade.next_stop, proposed)
 
+    def validate_share_change(self, day, symbol, trade, action):
+        if trade.locked_shares and trade.delivery > day:
+            raise ValueError(f"{day} {symbol}: overlapping share delivery requires reconciliation")
+        new_count = trade.remaining * action.shares_per_old
+        if new_count != int(new_count) and action.fractional_price is None:
+            raise ValueError(f"{day} {symbol}: fractional shares require cash-in-lieu reconciliation")
+        if int(new_count) == 0:
+            raise ValueError(f"{day} {symbol}: complete conversion to fractional cash requires reconciliation")
+
     def step(self, day: date, signals: list[Signal]):
         """Consume one session. Signals belong to the immediately preceding session."""
         if not self.cfg.admits_session(day) or day not in self.sessions:
@@ -456,13 +465,7 @@ class Executor:
         for symbol, trade in self.positions.items():
             action = self.market.actions.get((day, symbol))
             if action and action.shares_per_old != 1:
-                if trade.locked_shares and trade.delivery > day:
-                    raise ValueError(f"{day} {symbol}: overlapping share delivery requires reconciliation")
-                new_count = trade.remaining * action.shares_per_old
-                if new_count != int(new_count) and action.fractional_price is None:
-                    raise ValueError(f"{day} {symbol}: fractional shares require cash-in-lieu reconciliation")
-                if int(new_count) == 0:
-                    raise ValueError(f"{day} {symbol}: complete conversion to fractional cash requires reconciliation")
+                self.validate_share_change(day, symbol, trade, action)
         self.settlement.advance(index)
         prior_marks = self.marks.copy()
         if prior is not None:

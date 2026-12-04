@@ -117,11 +117,12 @@ def blank_evidence(symbols, reason):
                 exchange_reference_rows=0, provider_requests=0)
 
 
-def verify(cfg, development, manifest, folder, *, forward=False, quality_path=QUALITY):
+def verify(cfg, development, manifest, folder, *, forward=False, quality_path=QUALITY, persist=True):
     exchange_path, reviewed_path = (folder / f"{name}.json" for name in ("exchange", "reviewed"))
     if not (folder / "download.json").is_file():
         evidence = blank_evidence(development.symbols, "樣本外來源快取未建置。")
-        write_quality(evidence, quality_path)
+        if persist:
+            write_quality(evidence, quality_path)
         return None, {}, evidence
     bundle = load_download(folder)
     requested = date.fromisoformat(bundle["end"])
@@ -182,7 +183,8 @@ def verify(cfg, development, manifest, folder, *, forward=False, quality_path=QU
                     notes=notes, development_snapshot=manifest["snapshot"],
                     input_hashes={p.name: file_hash(p) for p in
                                   (folder / "download.json", exchange_path, reviewed_path, BASE_REVIEW) if p.is_file()})
-    write_quality(evidence, quality_path)
-    write_json(folder / "quality.json", evidence)
-    print(f"Quality: {len(q['critical'])} blockers. {quality_path}", flush=True)
+    if persist:
+        write_quality(evidence, quality_path)
+        write_json(folder / "quality.json", evidence)
+        print(f"Quality: {len(q['critical'])} blockers. {quality_path}", flush=True)
     return market, revenue, evidence

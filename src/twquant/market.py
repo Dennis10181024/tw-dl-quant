@@ -32,20 +32,21 @@ def price_on_tick(price: Decimal, *, up: bool = False) -> Decimal:
     return (price / step).to_integral_value(rounding=rounding) * step
 
 
-def limits(day: date, reference: Decimal) -> tuple[Decimal, Decimal]:
+def limits(day: date, reference: Decimal, *, round_price=price_on_tick) -> tuple[Decimal, Decimal]:
     width = dec("0.07" if day < LIMIT_CHANGE else "0.10")
-    lower = price_on_tick(reference * (1 - width), up=True)
-    upper = price_on_tick(reference * (1 + width))
-    base = price_on_tick(reference)
+    lower = round_price(reference * (1 - width), up=True)
+    upper = round_price(reference * (1 + width))
+    base = round_price(reference)
     if lower >= base:
-        lower = price_on_tick(base - CENT)
+        lower = round_price(base - CENT)
     if upper <= base:
-        upper = price_on_tick(base + CENT, up=True)
+        upper = round_price(base + CENT, up=True)
     return lower, upper
 
 
 @dataclass(frozen=True)
 class Bar:
+    round_price = staticmethod(price_on_tick)
     open: Decimal
     high: Decimal
     low: Decimal
@@ -65,7 +66,7 @@ class Bar:
         if (self.volume <= 0 or not self.turnover.is_finite() or self.turnover <= 0
                 or not self.low <= min(self.open, self.close) <= max(self.open, self.close) <= self.high):
             raise ValueError("Invalid OHLCV")
-        if any(p != price_on_tick(p) for p in prices[:4]):
+        if any(p != self.round_price(p) for p in prices[:4]):
             raise ValueError("Raw bar price is off the stock tick ladder")
         if self.exchange_limits and (self.limit_exempt or not
             ZERO < self.exchange_limits[0] <= self.reference <= self.exchange_limits[1]
@@ -77,7 +78,7 @@ class Bar:
             return ZERO, Decimal("Infinity")
         if self.exchange_limits:
             return self.exchange_limits
-        return limits(session, self.reference)
+        return limits(session, self.reference, round_price=self.round_price)
 
 
 @dataclass(frozen=True)

@@ -10,5 +10,10 @@ if ($args.Count -gt 0 -and $args[0] -eq "dashboard") {
     & $local -X utf8 -m streamlit run dashboard/app.py --server.address 127.0.0.1 @dashboardArgs
     exit $LASTEXITCODE
 }
+if ($args.Count -gt 0 -and $args[0] -eq "v3-check") {
+    $checkArgs = @($args | Select-Object -Skip 1)
+    & $local -X utf8 scripts/v3_daily_checklist.py @checkArgs
+    exit $LASTEXITCODE
+}
 & $local -m twquant.cli @args
 exit $LASTEXITCODE
