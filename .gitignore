@@ -15,5 +15,5 @@ artifacts/*
 !artifacts/development/
 !artifacts/development/**
 artifacts/development/**/equity_curve.csv
-artifacts/development/dataset/*.parquet
+artifacts/development/**/dataset/*.parquet
 *.sqlite*

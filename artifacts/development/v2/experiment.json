@@ -1,0 +1,61 @@
+{
+  "b2_fills": {
+    "tp1": 14,
+    "tp2": 9
+  },
+  "b2_lots": {
+    "one": 25,
+    "three_plus": 61,
+    "two": 11
+  },
+  "candidate_status": {
+    "complete": 190,
+    "open_at_cutoff": 7,
+    "reference_size_or_cash_limit": 5,
+    "risk_below_minimum": 5,
+    "size_or_cash_limit": 4
+  },
+  "complete_labels": 190,
+  "folds": [
+    {
+      "train": 57,
+      "validation": 30,
+      "year": 2019
+    },
+    {
+      "train": 86,
+      "validation": 34,
+      "year": 2020
+    },
+    {
+      "train": 125,
+      "validation": 24,
+      "year": 2021
+    },
+    {
+      "train": 157,
+      "validation": 1,
+      "year": 2022
+    },
+    {
+      "train": 163,
+      "validation": 26,
+      "year": 2023
+    }
+  ],
+  "incomplete_status_text": "`open_at_cutoff` 7 筆、`reference_size_or_cash_limit` 5 筆、`risk_below_minimum` 5 筆、`size_or_cash_limit` 4 筆",
+  "matched": {
+    "candidates": 149,
+    "matched_closed": 133,
+    "net_expectancy": {
+      "A2": 8056.399097744361,
+      "B2": 5159.3162406015035,
+      "C2": 5753.3276691729325
+    }
+  },
+  "signals": 211,
+  "snapshot": "740590ab7ad54886d15c",
+  "training_note": "目前 V2 樣本未達門檻。Phase 2 應先依點時資料把通過品質檢查的股票池擴至約 120–150 檔，再按實際訊號密度重算各折。若僅按本輪平均密度作等比例估算，120–150 檔約有 518–648 筆可用標籤。此為容量估算，仍低於 1,200 筆門檻。",
+  "unknown_institutional": 0,
+  "usable_labels": 190
+}

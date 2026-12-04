@@ -66,6 +66,10 @@ def parse_args(argv):
     train = commands.add_parser("prepare-training", help="Validate folds and choose PyTorch training device")
     train.add_argument("--dataset", required=True, type=Path)
     train.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
+    phase18 = commands.add_parser("phase18", help="Audit V1 and evaluate Momentum–VCP on the frozen snapshot")
+    phase18.add_argument("--snapshot", type=Path, default=Path("data/processed/740590ab7ad54886d15c"))
+    phase18.add_argument("--out", type=Path, default=Path("artifacts/development"))
+    phase18.add_argument("--baseline", type=Path, default=Path("artifacts/development"))
     return parser.parse_args(argv)
 
 
@@ -250,6 +254,11 @@ def main(argv=None):
         if args.command == "prepare-training":
             from .training import prepare_training
             print(json.dumps(prepare_training(args.dataset, args.device), ensure_ascii=False))
+            return 0
+        if args.command == "phase18":
+            from .phase18 import experiment as phase18_experiment
+            cfg = execution_config(cfg, load_universe(args.universe_config), "whole_lot")
+            print(json.dumps(phase18_experiment(cfg, args.snapshot, args.out, args.baseline), ensure_ascii=False))
             return 0
         if args.command == "demo":
             market = example(cfg)

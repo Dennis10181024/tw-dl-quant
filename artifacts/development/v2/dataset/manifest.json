@@ -1,0 +1,23 @@
+{
+  "cfg_sha256": "0750a06b60ea9f76c4c730e1d83f7bc2dc4bd0438b8415233f8eb47a552a36c9",
+  "complete_label_features": 190,
+  "complete_labels": 190,
+  "development_end": "2023-12-31",
+  "development_start": "2015-01-01",
+  "snapshot": "740590ab7ad54886d15c",
+  "synthetic": false,
+  "tables": {
+    "candidates": {
+      "rows": 211,
+      "sha256": "e0409f218e3b8e2afb111ac6ec05b325cd4d27427bc293a0d8356b6e39ecc7c1"
+    },
+    "outcomes": {
+      "rows": 211,
+      "sha256": "0b449174e628c929a9f760b299a4e3ddf9ec597ed6d534e8ee7bde04297f0b04"
+    },
+    "sequences": {
+      "rows": 4220,
+      "sha256": "cf7bba4b1ffa30f5bf06738949efd4019b4e449b1a4034fdc9d558e193bd27a6"
+    }
+  }
+}

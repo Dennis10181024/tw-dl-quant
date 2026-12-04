@@ -1,6 +1,6 @@
 """Outcome tables and point-in-time input sequences for candidate trades."""
 
-from datetime import date, datetime, time
+from datetime import date
 from math import ceil
 
 from .config import HOLDOUT
@@ -8,9 +8,9 @@ from .engine import Executor
 from .strategy import FEATURES
 
 
-def potential_trade(cfg, market, signal, mode, sessions, end, *, reference_lots=None):
+def potential_trade(cfg, market, signal, mode, sessions, end, *, reference_lots=None, policy=None):
     offset = sessions[signal.timestamp.date()] + 1
-    executor = Executor(cfg, market, mode, isolated=True, reference_lots=reference_lots)
+    executor = Executor(cfg, market, mode, isolated=True, reference_lots=reference_lots, policy=policy)
     for day in market.calendar[offset:]:
         if day > end:
             break
@@ -36,7 +36,8 @@ def outcome(trade):
                 meta_label=int(trade.net_pnl > 0))
 
 
-def build_dataset(cfg, market, features, signals, mode, start, end, *, portfolio=None):
+def build_dataset(cfg, market, features, signals, mode, start, end, *, portfolio=None,
+                  policy=None, reference_policy=None, reference_lots=None):
     cfg.check(start, end)
     sessions = {day: n for n, day in enumerate(market.calendar)}
     signal_rows, outcomes, sequences = [], [], []
@@ -47,15 +48,20 @@ def build_dataset(cfg, market, features, signals, mode, start, end, *, portfolio
             continue
         for signal in sorted(candidates, key=lambda s: s.symbol):
             ident = f"{day}-{signal.symbol}"
-            trade, reason = potential_trade(cfg, market, signal, mode, sessions, end)
-            tb_trade = trade if mode == "A" else potential_trade(cfg, market, signal, "A", sessions, end)[0]
+            trade, reason = potential_trade(cfg, market, signal, mode, sessions, end,
+                                            policy=policy, reference_lots=reference_lots)
+            reference_mode = reference_policy.mode if reference_policy else "A"
+            tb_trade = trade if mode == reference_mode else potential_trade(
+                cfg, market, signal, reference_mode, sessions, end,
+                policy=reference_policy, reference_lots=reference_lots,
+            )[0]
             meta = outcome(trade)
             tb = outcome(tb_trade)
             code = None
             if tb is not None:
                 first = tb["exit_reasons"][0]
                 code = -1 if first.startswith("stop") else 1 if first == "target" else (
-                    0 if first == "timeout" else None
+                    0 if first in {"timeout", "stale_exit"} else None
                 )
             index = sessions[day] + 1
             window = market.calendar[max(0, index - length):index]

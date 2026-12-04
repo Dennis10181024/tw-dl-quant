@@ -2,6 +2,14 @@
 
 本專題用相同的訊號、交易成本及資金限制，比較台股波段交易的出場規則。第一階段提供 FinMind 資料管線、事件驅動回測、整筆淨損益標籤及時間切割。模型訓練等公司行動及樣本量驗收後開始。
 
+## Phase 1.8
+
+用通過品質檢查的 44 檔快照重放 V1 並比較 Momentum–VCP 的 A2／B2／C2 出場。績效區間為 2019–2023 年，標籤區間為 2015–2023 年。重現時需先備妥本機快照 `740590ab7ad54886d15c` 及 Phase 1.5 標籤 Parquet。 [V1 成本診斷](artifacts/development/v1_diagnosis.md) · [V2 回測報告](artifacts/development/v2_backtest_report.md)
+
+```powershell
+.\scripts\run.ps1 phase18
+```
+
 ## Phase 1.5
 
 五檔受阻案件已用 TWSE 比對與 MOPS 公告逐筆核對。清理五檔與建立歷史擴充池使用同一驗收閘門。2024 年起的行情仍封存。 [資料驗收](artifacts/verification/data_quality.md) · [公司行動證據](docs/phase15_source_review.md)

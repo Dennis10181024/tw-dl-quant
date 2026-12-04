@@ -54,6 +54,24 @@ class MovingAverage:
         return self.value
 
 
+def point_in_time_bars(market, symbol, days, decision_time):
+    """Forward-chain effective events, equivalent to rebasing history at each cutoff."""
+    scale, anchor = dec(1), None
+    for day in days:
+        as_of = datetime.combine(day, decision_time)
+        key = day, symbol
+        action = market.actions.get(key)
+        if action and anchor is not None:
+            scale *= anchor / action.reference
+            anchor = action.reference
+        bar = market.bars.get(key)
+        if bar is not None and bar.available_at is not None and bar.available_at <= as_of:
+            anchor = bar.close
+            yield day, as_of, bar, scale
+        else:
+            yield day, as_of, None, scale
+
+
 def build_features(cfg: Config, market: Market) -> dict[tuple[date, str], Features]:
     from math import log1p
 
@@ -82,17 +100,11 @@ def build_features(cfg: Config, market: Market) -> dict[tuple[date, str], Featur
         loss = MovingAverage(s.rsi_period, 1 / s.rsi_period)
         turnover_window = deque(maxlen=s.liquidity_days)
         flow_window = deque(maxlen=s.flow_days)
-        scale, anchor, prior = dec(1), None, None
-        for day in days:
-            as_of = datetime.combine(day, s.decision_time)
+        prior = None
+        for day, as_of, bar, scale in point_in_time_bars(market, symbol, days, s.decision_time):
             key = day, symbol
-            action = market.actions.get(key)
-            if action and anchor is not None:
-                scale *= anchor / action.reference
-                anchor = action.reference
-            bar = market.bars.get(key)
             flow = market.flows.get(key)
-            if bar is None or bar.available_at is None or bar.available_at > as_of:
+            if bar is None:
                 turnover_window.clear()
                 flow_window.clear()
                 continue
@@ -101,7 +113,6 @@ def build_features(cfg: Config, market: Market) -> dict[tuple[date, str], Featur
             turnover_window.append(bar.turnover)
             flow_window.append(flow)
             o, h, l, c = (float(price * scale) for price in (bar.open, bar.high, bar.low, bar.close))
-            anchor = bar.close
             last, prior = prior, c
             ema_fast, ema_slow = fast.update(c), slow.update(c)
             current_atr = atr.update(max(h - l, abs(h - last), abs(l - last)) if last else h - l)

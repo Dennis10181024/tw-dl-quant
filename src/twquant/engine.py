@@ -3,10 +3,14 @@
 from dataclasses import dataclass, field
 from datetime import date, datetime, time
 from decimal import Decimal, ROUND_FLOOR
+from typing import TYPE_CHECKING
 
 from .config import HOLDOUT, Config
 from .market import ZERO, Action, Bar, Market, dec, money, price_on_tick
 from .settlement import Settlement
+
+if TYPE_CHECKING:
+    from strategies.momentum_vcp import MomentumPosition
 
 
 @dataclass(frozen=True)
@@ -18,10 +22,13 @@ class Signal:
     reason: str
     probability: float | None = None
     model: str = "rules-v1"
+    setup_low: Decimal | None = None
 
     def __post_init__(self):
         if (not time(13, 30) <= self.timestamp.time() <= time(21, 30)
                 or not all(value.is_finite() and value > 0 for value in (self.atr, self.turnover))
+                or (self.setup_low is not None and
+                    (not self.setup_low.is_finite() or self.setup_low <= 0))
                 or (self.probability is not None and not 0 <= self.probability <= 1)):
             raise ValueError("Invalid signal")
 
@@ -54,6 +61,14 @@ class Fill:
         return (self.gross if self.side in {"sell", "redeem"} else -self.gross) - self.cost
 
 
+@dataclass(frozen=True)
+class EntryLevels:
+    stop: Decimal
+    risk_unit: Decimal
+    first_target: Decimal | None
+    second_target: Decimal | None
+
+
 @dataclass
 class Trade:
     entry: Fill
@@ -61,11 +76,11 @@ class Trade:
     remaining: int
     initial_stop: Decimal
     first_target: Decimal | None
-    final_target: Decimal
+    final_target: Decimal | None
     planned_risk: Decimal
     stop: Decimal
     target1: Decimal | None
-    target2: Decimal
+    target2: Decimal | None
     atr: Decimal
     next_stop: Decimal
     trailing_distance: Decimal | None
@@ -82,6 +97,10 @@ class Trade:
     delivery: date | None = None
     mae: Decimal = ZERO
     mfe: Decimal = ZERO
+    risk_unit: Decimal | None = None
+    initial_stop_live: Decimal | None = None
+    stop_trigger: str | None = None
+    exit_state: "MomentumPosition | None" = None
 
     @property
     def costs(self):
@@ -126,10 +145,11 @@ class Result:
 
 class Executor:
     def __init__(self, cfg: Config, market: Market, mode: str, *, isolated: bool = False,
-                 reference_lots: int | None = None):
-        if mode not in {"A", "B", "C"}:
+                 reference_lots: int | None = None, policy=None):
+        if (policy is None and mode not in {"A", "B", "C"}) or (policy and policy.mode != mode):
             raise ValueError("Unknown exit policy")
         self.cfg, self.market, self.mode = cfg, market, mode
+        self.policy = policy
         self.isolated = isolated
         self.reference_lots = reference_lots or (2 if mode == "B" else 1)
         self.sessions = {day: index for index, day in enumerate(market.calendar)}
@@ -204,15 +224,23 @@ class Executor:
             scale = action.reference / prior_marks[symbol] if action else dec(1)
             atr = signal.atr * scale
             entry = bar.open
-            stop = price_on_tick(entry - dec(e.stop_atr) * atr, up=True)
+            if self.policy:
+                levels = self.policy.entry_levels(signal, entry, scale)
+                if levels is None:
+                    self.event(day, symbol, "risk_below_minimum")
+                    continue
+                stop, risk = levels.stop, levels.risk_unit
+                target1, target2 = levels.first_target, levels.second_target
+            else:
+                stop = price_on_tick(entry - dec(e.stop_atr) * atr, up=True)
+                risk = entry - stop
+                target1 = price_on_tick(entry + dec(e.tp1_r) * risk, up=True) if self.mode == "B" else None
+                target2 = price_on_tick(entry + dec(
+                    e.tp2_r if self.mode == "B" else e.single_target_r
+                ) * risk, up=True)
             if stop >= entry:
                 self.event(day, symbol, "no_valid_stop")
                 continue
-            risk = entry - stop
-            target1 = price_on_tick(entry + dec(e.tp1_r) * risk, up=True) if self.mode == "B" else None
-            target2 = price_on_tick(entry + dec(
-                e.tp2_r if self.mode == "B" else e.single_target_r
-            ) * risk, up=True)
             budget = min(opening_equity * dec(r.max_weight), signal.turnover * dec(r.max_turnover_fraction))
             risk_budget = opening_equity * dec(r.risk_fraction)
             lot = r.lot_size
@@ -230,7 +258,10 @@ class Executor:
                 shares = lots * lot
                 buy = self.quote(trade_id, symbol, day, "open", "buy", shares, entry, signal.reason)
                 sell = self.quote(trade_id, symbol, day, "intraday", "sell", shares, stop, "initial_stop")
-                return buy, -buy.cash_change - sell.cash_change
+                planned = -buy.cash_change - sell.cash_change
+                if self.policy:
+                    planned = max(planned, self.policy.risk_with_cost_buffer(entry, risk) * shares)
+                return buy, planned
 
             def affordable(lots: int) -> bool:
                 buy, planned = quotes(lots)
@@ -253,12 +284,15 @@ class Executor:
                 continue
             fill, planned = quotes(low)
             count1 = max(1, int(low * dec(e.tp1_fraction))) * lot if self.mode == "B" and low >= 2 else 0
-            if not count1:
+            if not count1 and self.policy is None:
                 target1 = None
             trailing = dec(e.trailing_atr) * atr if self.mode == "C" else None
             trade = Trade(fill, signal, fill.shares, stop, target1, target2, planned, stop,
                           target1, target2, atr, stop, trailing, count1,
-                          dec(count1) / fill.shares, e.max_sessions, -fill.cash_change, entry)
+                          dec(count1) / fill.shares, e.max_sessions, -fill.cash_change, entry,
+                          risk_unit=risk, initial_stop_live=stop)
+            if self.policy:
+                self.policy.on_entry(self, trade)
             self.positions[symbol] = trade
             self.marks[symbol] = entry
             self.settlement.record(fill.cash_change)
@@ -311,13 +345,17 @@ class Executor:
         scale = action.reference / self.marks[symbol]
         trade.stop = price_on_tick(trade.stop * scale, up=True)
         trade.next_stop = price_on_tick(trade.next_stop * scale, up=True)
-        trade.target2 = price_on_tick(trade.target2 * scale, up=True)
+        trade.initial_stop_live = price_on_tick(trade.initial_stop_live * scale, up=True)
+        if trade.target2 is not None:
+            trade.target2 = price_on_tick(trade.target2 * scale, up=True)
         if trade.target1 is not None:
             trade.target1 = price_on_tick(trade.target1 * scale, up=True)
         trade.anchor *= scale
         trade.atr *= scale
         if trade.trailing_distance is not None:
             trade.trailing_distance *= scale
+        if self.policy:
+            self.policy.on_action(trade, scale, action.shares_per_old)
 
     def sell(self, day, phase, trade: Trade, price, reason, requested=None) -> bool:
         symbol = trade.entry.symbol
@@ -345,6 +383,9 @@ class Executor:
         trade.mfe = max(trade.mfe, change)
 
     def stop_order(self, day, phase, trade, price, lower, reason):
+        if reason in {"stop", "stop_gap"} and trade.stop_trigger is None:
+            trade.stop_trigger = ("trailing" if self.mode == "C" and trade.stop > trade.initial_stop_live
+                                  else "initial_or_protective")
         if price <= lower:
             trade.pending = reason
             self.event(day, trade.entry.symbol, "sell_locked_at_limit", trade.entry.trade_id)
@@ -369,7 +410,10 @@ class Executor:
         trade.stop = trade.next_stop
         self.observe(trade, bar.open)
         if trade.pending or bar.open <= trade.stop:
-            self.stop_order(day, "open", trade, bar.open, lower, trade.pending or "stop_gap")
+            reason = self.policy.stop_reason(trade, gap=True) if self.policy else "stop_gap"
+            self.stop_order(day, "open", trade, bar.open, lower, trade.pending or reason)
+        elif self.policy:
+            self.policy.on_targets(self, day, "open", trade, bar)
         else:
             self.targets(day, "open", trade, bar.open)
 
@@ -377,16 +421,22 @@ class Executor:
         lower, _ = bar.bounds(day)
         if not trade.pending and bar.low <= trade.stop:
             self.observe(trade, trade.stop)
-            self.stop_order(day, "intraday", trade, trade.stop, lower, "stop")
+            reason = self.policy.stop_reason(trade) if self.policy else "stop"
+            self.stop_order(day, "intraday", trade, trade.stop, lower, reason)
         if not trade.pending and trade.remaining:
             self.observe(trade, bar.low)
-            self.targets(day, "intraday", trade, bar.high)
+            if self.policy:
+                self.policy.on_targets(self, day, "intraday", trade, bar)
+            else:
+                self.targets(day, "intraday", trade, bar.high)
         if trade.remaining:
             self.observe(trade, bar.low)
             self.observe(trade, bar.high)
             if trade.sessions >= trade.max_sessions and trade.pending is None:
                 self.stop_order(day, "close", trade, bar.close, lower, "timeout")
-            if trade.trailing_distance is not None:
+            if self.policy and trade.remaining and trade.pending is None:
+                self.policy.on_close(trade, day, bar)
+            elif trade.trailing_distance is not None:
                 proposed = price_on_tick(bar.high - trade.trailing_distance, up=True)
                 trade.next_stop = max(trade.next_stop, proposed)
 
@@ -456,10 +506,11 @@ class Executor:
 
 
 def run(cfg: Config, market: Market, signals: dict[date, list[Signal]], mode: str,
-        *, start: date | None = None, end: date | None = None, isolated: bool = False) -> Result:
+        *, start: date | None = None, end: date | None = None, isolated: bool = False,
+        policy=None) -> Result:
     start, end = start or market.calendar[0], end or market.calendar[-1]
     cfg.check(start, end)
-    executor = Executor(cfg, market, mode, isolated=isolated)
+    executor = Executor(cfg, market, mode, isolated=isolated, policy=policy)
     previous = None
     for day in market.calendar:
         if start <= day <= end:
