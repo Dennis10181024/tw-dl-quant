@@ -232,7 +232,7 @@ def _curve(data, val, steps, curves):
     return output
 
 
-def _net_fold(data, fold, architecture, device, training, *, tabular=None):
+def _net_fold(data, fold, architecture, device, training, *, tabular=None, save_weights=None):
     train, val, predict = (np.asarray(fold[key]) for key in ("train", "validation", "predict"))
     seq, tab = data["X_seq"], data["X_tab"]
     mean, std = fit_sequence_scaler(seq, train)
@@ -277,6 +277,8 @@ def _net_fold(data, fold, architecture, device, training, *, tabular=None):
                 history.append((float(torch.stack(trainings).mean()), float(valid_loss), raw[val_mask].cpu().numpy()))
         with torch.no_grad():
             predictions.append(torch.cat([model(seq[rows], tab[rows]) for rows in predict_rows.split(1024)]).cpu().numpy())
+        if save_weights is not None:
+            save_weights(seed, {key: value.detach().cpu() for key, value in model.state_dict().items()})
         curves.append(history)
     diagnostics = _curve(data, val, range(1, training.epochs + 1), curves)
     return np.mean(predictions, axis=0), diagnostics, diagnostics[-1]["train_loss"]
@@ -292,16 +294,23 @@ def tabular_v25(data, train):
     if not np.isfinite(daily).all():
         raise ValueError("Missing macro training values")
     std = np.where(std > 0, std, 1.0)
-    tab[:, MACRO_SLICE] = (tab[:, MACRO_SLICE] - mean) / std
     revenue = tab[:, REVENUE_SLICE]
-    observed = np.isfinite(revenue)
     rev_mean, rev_std = fit_sequence_scaler(revenue[:, None, :], train)
-    net = np.nan_to_num(tab, nan=0.5)
-    net[:, REVENUE_SLICE] = np.where(observed, ((revenue - rev_mean) / rev_std).clip(-12, 12), 0)
-    net = np.column_stack((net, observed))
     audit = dict(dates=len(daily), macro_mean=mean.tolist(), macro_std=std.tolist(),
                  revenue_mean=rev_mean.tolist(), revenue_std=rev_std.tolist())
+    tab, net = apply_tabular_v25(tab, audit)
     return tab, net, audit
+
+
+def apply_tabular_v25(tab, audit):
+    tab = tab.astype(np.float64, copy=True)
+    tab[:, MACRO_SLICE] = (tab[:, MACRO_SLICE] - np.asarray(audit["macro_mean"])) / audit["macro_std"]
+    revenue = tab[:, REVENUE_SLICE]
+    observed = np.isfinite(revenue)
+    standardized = ((revenue - np.asarray(audit["revenue_mean"])) / audit["revenue_std"]).clip(-12, 12)
+    net = np.nan_to_num(tab, nan=0.5)
+    net[:, REVENUE_SLICE] = np.where(observed, standardized, 0)
+    return tab, np.column_stack((net, observed))
 
 
 def ensemble_ranks(data, rows, left, right):
@@ -314,14 +323,15 @@ def ensemble_ranks(data, rows, left, right):
     return result
 
 
-def train_bundle(bundle: Path, out: Path, device="auto", training=Training(), *, phase25=False):
+def train_bundle(bundle: Path, out: Path, device="auto", training=Training(), *, phase25=False,
+                 prepared=None, primary_checkpoint=None):
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:2")
     selected = select_device(device)
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
     loader = load_bundle_v25 if phase25 else load_bundle
-    data, folds, meta = loader(bundle)
+    data, folds, meta = loader(bundle) if prepared is None else prepared
     out.mkdir(parents=True, exist_ok=True)
     sequence_stats = sequence_summary(data["X_seq"])
     table = None if phase25 else np.column_stack((data["X_tab"], sequence_stats))
@@ -345,8 +355,19 @@ def train_bundle(bundle: Path, out: Path, device="auto", training=Training(), *,
                                  for name, architecture in zip(V25_NAMES[1:], (TCNRankerNet, GRURankerNet), strict=True)}
             run["tree_metric"] = "1-NDCG@8"
         for name, architecture in zip(model_names, (None, TCNRankerNet, GRURankerNet), strict=True):
+            save_weights = None
+            if primary_checkpoint is not None and fold is folds[-1] and name == "DL2_v25":
+                primary_checkpoint.mkdir(parents=True, exist_ok=True)
+                mean, std = fit_sequence_scaler(data["X_seq"], fold["train"])
+                scaler = dict(audit, seq_mean=mean.tolist(), seq_std=std.tolist(), dl_width=net.shape[1])
+                (primary_checkpoint / "scaler.json").write_text(json.dumps(scaler, sort_keys=True), encoding="utf-8")
+
+                def save_weights(seed, state):
+                    torch.save(state, primary_checkpoint / f"seed_{seed}.pt")
+
             if architecture:
-                scores, curve, loss = _net_fold(data, fold, architecture, selected, training, tabular=net)
+                scores, curve, loss = _net_fold(data, fold, architecture, selected, training, tabular=net,
+                                                save_weights=save_weights)
             else:
                 scores, curve, loss = _tree_fold(data, table, fold, training, ranker=phase25)
             if not np.isfinite(scores).all():

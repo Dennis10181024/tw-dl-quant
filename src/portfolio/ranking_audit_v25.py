@@ -105,34 +105,38 @@ def _boot_cumulative(daily, blocks):
     return np.expm1(np.log1p(daily[blocks]).sum(axis=1))
 
 
-def track(cfg, market, base_panel, panel, old_scores, scores, random, capital, evidence):
+def track(cfg, market, base_panel, panel, old_scores, scores, random, capital, evidence, *,
+          start=START, end=END, schedule=None):
     cfg = replace(cfg, risk=SimpleNamespace(**(vars(cfg.risk) | {"initial_cash": capital})))
     initial = dec(capital)
-    days = [day for day in market.calendar if START <= day <= END]
+    names = NAMES if old_scores is not None else tuple(name for name in NAMES if name != PRIOR)
+    days = [day for day in market.calendar if start <= day <= end]
     b1, sleeve, unopened = equal_weight_buy_hold(market, days, initial)
-    base = {"B0": benchmark_result(market, START, END, initial), "B1": b1}
+    base = {"B0": benchmark_result(market, start, end, initial), "B1": b1}
     plans, sensitivity, samples, representative, observation = {}, {}, {}, {}, {}
     index = {day: i for i, day in enumerate(panel.calendar)}
     bull = np.array([panel.taiex[index[day]] > panel.taiex_sma200[index[day]] for day in days])
     for bps in COSTS:
         profile = with_slippage(cfg, bps)
         print(f"Track {capital:,} at {bps} bps, 5 Phase 2.5 strategies and {CONTROLS} controls", flush=True)
-        prior, prior_plans = replay(profile, market, base_panel, old_scores.__getitem__, PRIOR, START, END, Rules())
         case = {name: _net(result, initial) for name, result in base.items() if name in ("B0", "B1")}
-        case[PRIOR] = _net(prior, initial)
-        if bps == 10:
-            base[PRIOR], plans[PRIOR] = prior, prior_plans
+        if old_scores is not None:
+            prior, prior_plans = replay(profile, market, base_panel, old_scores.__getitem__, PRIOR, start, end, Rules())
+            case[PRIOR] = _net(prior, initial)
+            if bps == 10:
+                base[PRIOR], plans[PRIOR] = prior, prior_plans
         for name, score in scores.items():
             records = [] if bps == 10 else None
-            result, orders = replay(profile, market, panel, score.__getitem__, f"{V25_VERSION}/{name}", START, END,
-                                    V25_RULES, lot_audit=records)
+            result, orders = replay(profile, market, panel, score.__getitem__, f"{V25_VERSION}/{name}", start, end,
+                                    V25_RULES, lot_audit=records, schedule=schedule)
             case[name] = _net(result, initial)
             if records is not None:
                 classify_lots(market, records, orders, cfg.risk.lot_size)
                 base[name], plans[name], observation[name] = result, orders, records
         paths, returns = [], []
         for seed, score in enumerate(random):
-            result, orders = replay(profile, market, panel, score.__getitem__, f"random-v25/{seed}", START, END, V25_RULES)
+            result, orders = replay(profile, market, panel, score.__getitem__, f"random-v25/{seed}", start, end,
+                                    V25_RULES, schedule=schedule)
             returns.append(_net(result, initial))
             if bps == 10:
                 paths.append((result, orders))
@@ -147,9 +151,9 @@ def track(cfg, market, base_panel, panel, old_scores, scores, random, capital, e
     days_returns = {name: daily_returns(result, initial) for name, result in base.items()}
     blocks = bootstrap_indices(len(days), block=BLOCK)
     bootstrap_bench = [_boot_cumulative(days_returns[name], blocks) for name in ("B0", "B1", RANDOM_NAMES[0])]
-    threshold = dsr_threshold([days_returns[name] for name in (PRIOR, *STRATEGIES)])
+    threshold = dsr_threshold([days_returns[name] for name in names if name in (PRIOR, *STRATEGIES)])
     performance = {}
-    for name in NAMES:
+    for name in names:
         result = base[name]
         row = audit_metrics(result, initial, name, sleeve if name == "B1" else None)
         exposure = np.array([float(day.market_value / day.equity) for day in result.equity])

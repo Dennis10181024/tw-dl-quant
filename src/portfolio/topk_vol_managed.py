@@ -378,53 +378,49 @@ def rebalance_targets(executor, panel, i, scores, exposure):
     return ranks, exits, weights
 
 
-def replay(cfg, market, panel, score, model_version, start, end, rules=Rules(), *, lot_audit=None):
-    """score receives a close date and returns a symbol -> score mapping for that close."""
-    cfg.check(start, end)
-    if start < date(2019, 1, 1):
-        raise ValueError("Portfolio replay must follow the completed 2015–2018 volatility calibration")
-    executor = PortfolioExecutor(cfg, market, rules)
-    if lot_audit is not None:
-        executor.lot_attempts = {}
-    schedule = set(rebalance_indices(panel.calendar, start, end, rules))
-    target_vol = volatility_target(panel) if rules.crisis_vol is None else None
-    regime_average = getattr(panel, f"taiex_sma{rules.regime_days}")
-    peaks = {}
-    previous_scores = {}
-    columns = {s: j for j, s in enumerate(panel.symbols)}
+class ClosePlanner:
+    """The frozen close-phase rules, shared by portfolio replay and paper trading."""
 
-    def plan(i, symbol, side, target, reason, scores, ranks, stop):
-        day = panel.calendar[i]
+    def __init__(self, executor, panel, model_version, end=None, *, peaks=None, scores=None):
+        self.executor, self.panel, self.model_version, self.end = executor, panel, model_version, end
+        self.target_vol = volatility_target(panel) if executor.rules.crisis_vol is None else None
+        self.peaks = {} if peaks is None else peaks
+        self.previous_scores = {} if scores is None else scores
+        self.columns = {s: j for j, s in enumerate(panel.symbols)}
+
+    def plan(self, i, symbol, side, target, reason, scores, ranks, stop):
+        executor, rules = self.executor, self.executor.rules
+        day = self.panel.calendar[i]
         trade = executor.positions.get(symbol)
         mark = executor.marks[symbol]
         equity = executor.result.equity[-1].equity
         notional = equity * dec(target)
         current = trade.remaining if trade else 0
-        lots = int(abs(notional / mark - current)) // cfg.risk.lot_size
-        shares = lots * cfg.risk.lot_size
+        lots = int(abs(notional / mark - current)) // executor.cfg.risk.lot_size
+        shares = lots * executor.cfg.risk.lot_size
         price_side = "buy" if side == "buy" else "sell"
         cost = (executor.quote("estimate", symbol, day, "close", price_side, shares, mark, reason).cost
                 if shares else ZERO)
         scheduled = executor.next_session(day)
         exit_rule = reason if side == "exit" else (
             f"rank_above_{rules.exit_rank}_or_below_sma{rules.trend_days}_or_untradable;catastrophe_trailing")
-        executor.submit(TradePlan(symbol, day, scheduled if scheduled and scheduled <= end else None,
+        if scheduled is not None and self.end is not None and scheduled > self.end:
+            scheduled = None
+        executor.submit(TradePlan(symbol, day, scheduled,
                                   scores.get(symbol), ranks.get(symbol), target, stop, exit_rule, side,
-                                  cost, model_version, notional, order_reason=reason))
+                                  cost, self.model_version, notional, order_reason=reason))
 
-    for i, day in enumerate(panel.calendar):
-        if not start <= day <= end:
-            continue
-        executor.step(day, [])
+    def after_close(self, i, scores, *, rebalance, lot_audit=None):
+        executor, panel, rules = self.executor, self.panel, self.executor.rules
+        day = panel.calendar[i]
         # A stock may be closed and reopened at the same open. Key peak history by trade ID.
         current_peaks = {}
         stops = {}
-        scores = score(day) if i in schedule else {}
-        if i in schedule and not scores:
+        if rebalance and not scores:
             raise ValueError(f"No cross-sectional predictions on scheduled close {day}")
-        if i in schedule:
-            scores = smooth_scores(scores, previous_scores, rules.score_alpha)
-            previous_scores = scores
+        if rebalance:
+            scores = smooth_scores(scores, self.previous_scores, rules.score_alpha)
+            self.previous_scores = scores
         provisional_ranks = {s: rank for rank, s in enumerate(
             sorted((s for s in scores if isfinite(scores[s])), key=lambda s: (-scores[s], s)), 1)}
         for j, symbol in enumerate(panel.symbols):
@@ -432,31 +428,34 @@ def replay(cfg, market, panel, score, model_version, start, end, rules=Rules(), 
                 continue
             trade_id = trade.entry.trade_id
             price = panel.close[i, j]
-            peak = peaks.get(trade_id, price)
-            current_peaks[trade_id] = float(np.fmax(peak, price))
+            peak = self.peaks.get(trade_id, price)
+            current = float(np.fmax(peak, price))
+            if isfinite(current):
+                current_peaks[trade_id] = current
             if not (isfinite(price) and isfinite(panel.atr20[i, j])):
                 continue
             stop = catastrophe_stop(current_peaks[trade_id], price, panel.atr20[i, j], rules)
             stops[symbol] = max(0.0, stop / panel.raw_scale[i, j])
             old = executor.orders.get(symbol)
             if not trade.pending and not (old and old.side == "exit") and price < stop:
-                plan(i, symbol, "exit", 0, "catastrophe_trailing", scores, provisional_ranks, stops[symbol])
-        peaks = current_peaks
-        if i not in schedule:
-            continue
-        exposure = gross_exposure(target_vol, panel.taiex_vol20[i], panel.taiex[i], regime_average[i], rules)
+                self.plan(i, symbol, "exit", 0, "catastrophe_trailing", scores, provisional_ranks, stops[symbol])
+        self.peaks = current_peaks
+        if not rebalance:
+            return stops
+        regime = getattr(panel, f"taiex_sma{rules.regime_days}")
+        exposure = gross_exposure(self.target_vol, panel.taiex_vol20[i], panel.taiex[i], regime[i], rules)
         if exposure is None:
             executor.event(day, None, "index_history_unavailable")
-            continue
+            return stops
         ranks, exits, weights = rebalance_targets(executor, panel, i, scores, exposure)
         if lot_audit is not None:
             equity = float(executor.result.equity[-1].equity)
             trend = getattr(panel, f"sma{rules.trend_days}")[i]
-            uncapped = inverse_vol_weights({s: panel.vol20[i, columns[s]] for s in weights}, exposure, 1.0)
+            uncapped = inverse_vol_weights({s: panel.vol20[i, self.columns[s]] for s in weights}, exposure, 1.0)
             for symbol, rank in ranks.items():
                 if rank > rules.k:
                     break
-                j = columns[symbol]
+                j = self.columns[symbol]
                 held = executor.positions.get(symbol)
                 lot_audit.append(dict(signal_date=day, symbol=symbol, rank=rank, target_weight=weights.get(symbol),
                                       uncapped_weight=uncapped.get(symbol),
@@ -466,7 +465,7 @@ def replay(cfg, market, panel, score, model_version, start, end, rules=Rules(), 
                                                           and isfinite(panel.vol20[i, j])),
                                       planned_open=executor.next_session(day)))
         for symbol, reason in exits.items():
-            plan(i, symbol, "exit", 0, reason, scores, ranks, stops.get(symbol))
+            self.plan(i, symbol, "exit", 0, reason, scores, ranks, stops.get(symbol))
         for symbol, weight in weights.items():
             trade = executor.positions.get(symbol)
             equity = executor.result.equity[-1].equity
@@ -474,12 +473,30 @@ def replay(cfg, market, panel, score, model_version, start, end, rules=Rules(), 
             if trade and abs(weight - current) < rules.trade_band:
                 continue
             side = "buy" if weight > current else "trim"
-            j = panel.symbols.index(symbol)
+            j = self.columns[symbol]
             stop = stops.get(symbol)
             if stop is None and isfinite(panel.atr20[i, j]):
                 price = panel.close[i, j]
                 stop = max(0.0, catastrophe_stop(price, price, panel.atr20[i, j], rules) / panel.raw_scale[i, j])
-            plan(i, symbol, side, weight, "rebalance_resize" if trade else "new_position", scores, ranks, stop)
+            self.plan(i, symbol, side, weight, "rebalance_resize" if trade else "new_position", scores, ranks, stop)
+        return stops
+
+
+def replay(cfg, market, panel, score, model_version, start, end, rules=Rules(), *, lot_audit=None,
+           schedule=None):
+    """score receives a close date and returns a symbol -> score mapping for that close."""
+    cfg.check(start, end)
+    if start < date(2019, 1, 1):
+        raise ValueError("Portfolio replay must follow the completed 2015–2018 volatility calibration")
+    executor = PortfolioExecutor(cfg, market, rules)
+    if lot_audit is not None:
+        executor.lot_attempts = {}
+    schedule = set(rebalance_indices(panel.calendar, start, end, rules) if schedule is None else schedule)
+    planner = ClosePlanner(executor, panel, model_version, end)
+    for i, day in enumerate(panel.calendar):
+        if start <= day <= end:
+            executor.step(day, [])
+            planner.after_close(i, score(day) if i in schedule else {}, rebalance=i in schedule, lot_audit=lot_audit)
     for plan in executor.orders.values():
         plan.status = "open_at_end"
     if lot_audit is not None:

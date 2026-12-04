@@ -31,8 +31,8 @@ def load_universe(path: Path):
     return config
 
 
-def exchange_quotes(client, market, session):
-    if session >= HOLDOUT:
+def exchange_quotes(client, market, session, *, authorized_end=None):
+    if session >= HOLDOUT and (authorized_end is None or session > authorized_end):
         raise ValueError("Holdout exchange requests are sealed")
     if market == "TWSE":
         params = dict(date=session.strftime("%Y%m%d"), type="ALLBUT0999", response="json")
@@ -118,9 +118,9 @@ def load_lifecycle(path: Path, start: date, end: date):
     return list(records.values())
 
 
-def delistings(client, start, end):
+def delistings(client, start, end, *, authorized_end=None):
     from .sources import SourceError
-    if not start <= end < HOLDOUT:
+    if not (start <= end and (end < HOLDOUT or authorized_end is not None and end <= authorized_end)):
         raise ValueError("Termination requests must remain before the holdout")
     for market, endpoint in DELISTINGS.items():
         for year in range(start.year, end.year + 1):

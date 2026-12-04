@@ -1,0 +1,48 @@
+{
+  "reschedules": [
+    {"date":"2024-07-25","effective":"2024-07-26","stock_id":"2002","reference":"22.80","source":"https://www.twse.com.tw/zh/about/suspended_faq.html"},
+    {"date":"2024-07-25","effective":"2024-07-26","stock_id":"5483","reference":"210.00","source":"https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2024%2F07%2F25&endDate=2024%2F07%2F26&response=json"},
+    {"date":"2026-07-10","effective":"2026-07-13","stock_id":"3034","reference":"519.00","source":"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260701&response=html"}
+  ],
+  "actions": [
+    {
+      "session":"2024-09-09","symbol":"2881","announced_at":"2024-08-23T09:58:04","reference":"88.10",
+      "shares_per_old":"1.05","delivery_date":"2024-10-15","kind":"stock_dividend","lower":"79.30","upper":"96.80",
+      "fractional_price":"10","source":"https://mopsov.twse.com.tw/mops/web/ajax_t108sb22?parameters=a49f4972879ed0704382b74bbf566c7aa6f3e7c368f122d0ee991ed86e9ac89da947c8bbbf1ffbc601cb76736e9e5e79482edc8fafbb7395009b24ba43295240d47df8ea420867d8ff8cd17207e575d18416e2fa1e7c2af49be71dcb10d4578819f2e9635d558979d4a72fa17e578fb6"
+    },
+    {
+      "session":"2025-03-04","symbol":"4966","announced_at":"2025-02-14T23:59:59","reference":"655.00",
+      "cash_per_old":"7.18806219","pay_date":"2025-03-28","kind":"dividend","lower":"590.00","upper":"720.00",
+      "source":"https://mopsov.twse.com.tw/mops/web/ajax_t108sb22?parameters=4debefc3e8ef5a3721364f467a57bf02a6f3e7c368f122d0ee991ed86e9ac89da947c8bbbf1ffbc601cb76736e9e5e79482edc8fafbb7395009b24ba4329524058a4140f4742e6f1302da1ef6e15b625364397574a402723a90bc0eb101895804d3920cc49f5d6ce6aeca4d3f69626bd"
+    },
+    {
+      "session":"2025-09-25","symbol":"2881","announced_at":"2025-09-09T17:11:55","reference":"86.80",
+      "shares_per_old":"1.025","delivery_date":"2025-11-14","kind":"stock_dividend","lower":"78.20","upper":"95.50",
+      "fractional_price":"10","source":"https://mopsov.twse.com.tw/mops/web/ajax_t108sb22?parameters=a49f4972879ed0704382b74bbf566c7aa6f3e7c368f122d0ee991ed86e9ac89da947c8bbbf1ffbc601cb76736e9e5e79482edc8fafbb7395009b24ba43295240d47df8ea420867d8ff8cd17207e575d1364397574a402723a90bc0eb10189580c0a2c7e1a03c03972fdc598b6c50a125"
+    }
+  ],
+  "status": [
+    {"date":"2024-06-05","stock_id":"5347","status":"halt","source":"https://www.tpex.org.tw/storage/eb_data/11306/11302014061.html"},
+    {"date":"2025-07-30","stock_id":"1504","status":"halt","source":"https://wwwc.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d697fc438f01985adee78701b8.pdf"},
+    {"date":"2025-07-30","stock_id":"2317","status":"halt","source":"https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d697fc438f01985582a3690192.pdf"}
+  ],
+  "references": [
+    {"date":"2025-07-31","stock_id":"1504","reference":"46.40","ignore_spread":true,"source":"https://www.twse.com.tw/exchangeReport/MI_INDEX?date=20250731&response=html&type=ALLBUT0999"},
+    {"date":"2025-07-31","stock_id":"2317","reference":"171.50","ignore_spread":true,"source":"https://www.twse.com.tw/exchangeReport/MI_INDEX?date=20250731&response=html&type=ALLBUT0999"}
+  ],
+  "crosscheck": {
+    "2002":[["113/07/26","36383643","832601448","23.05","23.05","22.80","22.90"]],
+    "5483":[["113/07/26","6493631","1296026680","197.00","204.50","195.50","199.50"]],
+    "1504":[["114/07/31","5733085","292387335","51.00","51.00","51.00","51.00"]],
+    "2317":[["114/07/31","90529600","16087437011","178.00","179.00","176.00","178.00"]],
+    "3034":[["115/07/13","13046938","6228743770","494.00","505.00","467.50","467.50"]]
+  },
+  "notes": [
+    "原先的 11 個阻擋包含三件休市順延、兩件配股、譜瑞一件缺供應商公告的現金股利，以及兩件復牌的開盤基準無法由當日價差還原。已保留覆核設定與官方交易日、價量和公告來源。",
+    "2002、5483 的 2024-07-25 及 3034 的 2026-07-10 休市除息順延至下一個交易日。開盤參考價由兩所原日期表取得，另比對順延日的官方原價 OHLCV。",
+    "TWSE 2025-07-31 交易表的 1504、2317 價差欄標為 X。參考價延用停牌前正式收盤價 46.40 元、171.50 元。1504 復牌日開盤 51 元在法定漲停，仍按原引擎鎖漲停規則處理。 [TWSE 鴻海復牌](https://wwwc.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d697fc438f01985ae1745301be.pdf)",
+    "2881 兩筆配股的比率據兩所競價與 MOPS 原始公告，交付日以發行人正式新股公告核對。畸零按面額折付，未查得確切支付日，仍列不能用於交割的未定期應收。 [2024 發行人公告轉載](https://m.esunsec.com.tw/news/instant-detail.aspx?id=%7BF61EF278-230A-4488-8C78-AC48385DF1CB%7D) · [2025 證交所掛牌通知轉載](https://news.cnyes.com/news/print/6232074)",
+    "4966 以 MOPS 核對 2025-03-04 每股現金股利 7.18806219 元、2025-03-28 發放。開盤競價基準 655 元由 TPEx 核對。",
+    "減資資料集未回傳這批股票在區間內的減資事件。兩所終止清單與開發期既有 44 檔身分核對，區間內無新增終止案例。"
+  ]
+}

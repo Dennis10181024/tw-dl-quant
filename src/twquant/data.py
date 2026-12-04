@@ -114,7 +114,7 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
     for row in review.get("issuer_notices", []):
         if not row["source"].startswith("https://mopsov.twse.com.tw/"):
             raise ValueError("Alternate issuer notices must identify an official MOPS archive")
-        if any(row.get(name) and date.fromisoformat(row[name][:10]) >= HOLDOUT
+        if any(row.get(name) and not cfg.admits_session(date.fromisoformat(row[name][:10]))
                for name in ("AnnouncementDate", "CashExDividendTradingDate", "StockExDividendTradingDate")):
             raise ValueError("Alternate issuer declaration contains a sealed event")
         event_dates = {row[key] for key in ("CashExDividendTradingDate", "StockExDividendTradingDate")
@@ -312,6 +312,11 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
 
     verified = {}
     for symbol in symbols:
+        eligible = by_symbol.get(symbol)
+        if eligible and not any(item.eligible(datetime.combine(day, time(21, 30)))
+                                for day in calendar for item in eligible):
+            verified[symbol] = dict(matches=0, mismatches=[], inactive=True)
+            continue
         matches, mismatches = 0, []
         seen = set()
         for row in crosscheck.get(symbol, []):

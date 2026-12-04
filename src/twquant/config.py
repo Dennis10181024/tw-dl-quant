@@ -30,6 +30,9 @@ class Config:
     label: SimpleNamespace
     execution: Execution = Execution()
 
+    def admits_session(self, day: date) -> bool:
+        return day < HOLDOUT
+
     def check(self, start: date, end: date) -> None:
         if not DEVELOPMENT_START <= self.periods.start <= start <= end <= self.periods.development_end:
             raise ValueError("Requested dates are outside the configured development range")

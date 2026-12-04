@@ -10,6 +10,31 @@
 .\scripts\run.ps1 phase18
 ```
 
+## Phase 3
+
+一次性樣本外研究沿用 `f43dae1`，主模型固定為 GRU（DL2_v25）。先核對資料，再由固定程式跑 2024、2025、2026 三折，保留兩種整張本金、成本與隨機對照。 [預先登記](artifacts/oos/preregistered_protocol.md) · [資料查核](artifacts/oos/oos_data_quality.md) · [最終樣本外報告](artifacts/oos/final_oos_report.md)
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m pip install -r requirements-phase3.txt
+.\.venv\Scripts\python.exe -X utf8 scripts/run_phase3.py collect
+.\.venv\Scripts\python.exe -X utf8 scripts/collect_phase3_exchange.py --details
+.\.venv\Scripts\python.exe -X utf8 scripts/run_phase3.py verify
+.\.venv\Scripts\python.exe -X utf8 scripts/run_phase3.py evaluate
+.\scripts\run.ps1 paper-init --capital 3000000 --model DL2_v25
+.\scripts\run.ps1 paper-daily --dry-run
+.\scripts\run.ps1 paper-daily
+.\scripts\run.ps1 dashboard
+```
+
+先安裝本機 CUDA 版 PyTorch 與 RTX 5070 支援輪檔。正式 OOS 已完整寫出時，`evaluate` 僅讀取同一份成果。資料品質不符會留下逐項紀錄，不產生正式績效。行情、權重與 SQLite 帳戶僅存本機。紙上盤後命令在台北時間 21:30 以後才採用當日行情，並核對來源日期與既有帳本。乾跑撤銷 SQLite 交易。若漏掉一個實際交易日或輸入修訂先前行情，流程會停下來等待對帳。下一交易日尚未公告時，計畫保留未定日期，下一筆實際交易日才依委託規則處理。
+
+下方第一行只預覽排程。確認 Windows 時區為台北、資料與模型就緒後，可自行執行第二行，週一至週五 21:45 盤後更新。盤後流程只有虛擬成交。 [紙上交易驗收](artifacts/verification/paper_trading_smoke.md)
+
+```powershell
+.\scripts\register_paper_task.ps1
+.\scripts\register_paper_task.ps1 -Register
+```
+
 ## Phase 2.5
 
 排名樣本使用 60 日可交易目標、點時月營收及五個 walk-forward 驗證折。固定使用已驗證的 44 檔歷史快照。回放需有 Phase 2 的原始排名資料包及其 OOF 預測，供同本金基準核對。 [Phase 2.5 回測](artifacts/development/v25_ranking_report.md) · [月營收驗收](artifacts/verification/revenue_data_quality.md)

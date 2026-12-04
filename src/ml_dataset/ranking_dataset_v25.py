@@ -35,9 +35,9 @@ def available_index(calendar, month):
     return bisect_right(calendar, deadline)
 
 
-def revenue_features(calendar, values):
+def revenue_features(calendar, values, *, cfg=None):
     """Align each feature to the latest *scheduled* month, including missing months."""
-    if not calendar or calendar[-1] >= HOLDOUT:
+    if not calendar or (not cfg.admits_session(calendar[-1]) if cfg else calendar[-1] >= HOLDOUT):
         raise ValueError("Revenue features require a sealed development calendar")
 
     def at(month, offset=0):
@@ -48,7 +48,8 @@ def revenue_features(calendar, values):
 
     result = np.full((len(calendar), 6), np.nan)
     result[:, -1] = 1
-    count = (LAST_MONTH.year - FIRST_MONTH.year) * 12 + LAST_MONTH.month - FIRST_MONTH.month + 1
+    last = max(LAST_MONTH, calendar[-1].replace(day=1))
+    count = (last.year - FIRST_MONTH.year) * 12 + last.month - FIRST_MONTH.month + 1
     for i in range(count):
         month = shift_month(FIRST_MONTH, i)
         start = available_index(calendar, month)
@@ -95,7 +96,7 @@ def build_panel_v25(cfg, market, revenue):
         sma120.append(rolling(close, 120, np.mean))
         momentum240.append(close / lagged(close, 240) - 1)
         trend120.append(clenow_scores(close, 120))
-        fundamental.append(revenue_features(panel.calendar, revenue.get(symbol, {})))
+        fundamental.append(revenue_features(panel.calendar, revenue.get(symbol, {}), cfg=cfg))
     fundamental = np.stack(fundamental, axis=1)
     sma200 = rolling(panel.taiex, 200, np.mean)
     valid = panel.tradable & np.isfinite(panel.sma100) & np.isfinite(panel.close)
@@ -118,10 +119,10 @@ def build_panel_v25(cfg, market, revenue):
     return upgraded
 
 
-def walk_forward_v25(calendar, signal, target, ranks):
+def walk_forward_v25(calendar, signal, target, ranks, *, years=range(2019, 2024)):
     labelled = np.isfinite(ranks)
     folds = []
-    for year in range(2019, 2024):
+    for year in years:
         start = next(i for i, d in enumerate(calendar) if d.year == year)
         end = next((i for i, d in enumerate(calendar) if d.year > year), len(calendar))
         predict = (signal >= start) & (signal < end)
@@ -133,7 +134,7 @@ def walk_forward_v25(calendar, signal, target, ranks):
     return folds
 
 
-def build_dataset_v25(cfg, market, panel):
+def build_dataset_v25(cfg, market, panel, *, years=range(2019, 2024)):
     from portfolio.topk_vol_managed import label_opens
 
     records = []
@@ -164,7 +165,8 @@ def build_dataset_v25(cfg, market, panel):
         data[name] = data[name].astype(np.float32)
     data.update(dates=np.asarray(panel.calendar, dtype="datetime64[D]").astype(str),
                 symbols=np.asarray(panel.symbols))
-    return data, walk_forward_v25(panel.calendar, data["signal_index"], data["target_end_index"], data["y_rank_60d"])
+    return data, walk_forward_v25(panel.calendar, data["signal_index"], data["target_end_index"],
+                                  data["y_rank_60d"], years=years)
 
 
 def save_bundle_v25(folder, data, folds, manifest, revenue_audit):

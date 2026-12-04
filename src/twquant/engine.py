@@ -5,7 +5,7 @@ from datetime import date, datetime, time
 from decimal import Decimal, ROUND_FLOOR
 from typing import TYPE_CHECKING
 
-from .config import HOLDOUT, Config
+from .config import Config
 from .market import ZERO, Action, Bar, Market, dec, money, price_on_tick
 from .settlement import Settlement
 
@@ -442,7 +442,7 @@ class Executor:
 
     def step(self, day: date, signals: list[Signal]):
         """Consume one session. Signals belong to the immediately preceding session."""
-        if day >= HOLDOUT or day not in self.sessions:
+        if not self.cfg.admits_session(day) or day not in self.sessions:
             raise ValueError("Session outside the executable development calendar")
         index = self.sessions[day]
         if self.previous is not None:
@@ -503,6 +503,7 @@ class Executor:
                            for symbol in self.market.symbols if (day, symbol) in self.market.bars})
         self.result.equity.append(self.equity(day))
         self.previous = day
+
 
 
 def run(cfg: Config, market: Market, signals: dict[date, list[Signal]], mode: str,

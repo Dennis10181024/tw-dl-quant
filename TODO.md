@@ -44,3 +44,13 @@
 | Colab 輸入與 notebook | LOCAL PASS | 從 Phase 2.5 輸入 ZIP 解壓、在本機 CUDA 執行 notebook 各程式碼單元，OOF 與訓練紀錄雜湊均一致。雲端執行尚未驗證。 |
 | Gemini 審查 | READY | 使用 `scripts/package_phase25_review.py` 從本機提交封裝報告、驗收紀錄與原始碼。 |
 | 樣本外與外推 | SEALED | 2024-01-01 起維持封存。月營收原始申報版本與較晚更正未逐筆查證。 |
+
+## Phase 3｜一次性樣本外與紙上交易
+
+| 工作包 | 狀態 | 查核結果 |
+|---|---|---|
+| 樣本外資料 | PASS | 固定 44 檔，2024-01-02 至 2026-12-03 共 707 個交易日。以交易所及 MOPS 核對 11 項阻擋後歸零。先前已停止交易的 2833、3474 保留在母體。 [資料驗收](artifacts/oos/oos_data_quality.md) |
+| 凍結協定與雙軌 | COMPLETE | 依 `f43dae1` 完成三折與每軌三種滑價、各 100 個控制種子。預先登記主模型 GRU 的淨報酬為 +42.6294%／+51.7741%，兩軌研究門檻均未通過，實盤 No-Go。 [樣本外結果](artifacts/oos/final_oos_report.md) |
+| 生產權重 | VERIFIED | 模型 `DL2_v25-2026-3b3438fafafd`，最後訓練標籤終點 2025-09-25。三種子權重、尺度和凍結版本皆有指紋。 |
+| 紙上交易 | PASS | SQLite 追加式帳本，虛擬開盤成交與 T+2。乾跑撤銷寫入，盤後重跑保留既有紀錄。排程只預覽。 [紙上交易驗收](artifacts/verification/paper_trading_smoke.md) |
+| 儀表板與回歸 | PASS | 本機 Streamlit 啟動，Plotly 圖表、表格與 SQLite 讀取通過測試。原有 89 項與新增 6 項測試共 95 項全數通過。 [測試紀錄](artifacts/verification/pytest.txt) |

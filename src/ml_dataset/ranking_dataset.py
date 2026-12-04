@@ -132,7 +132,7 @@ def _instrument(cfg, market, symbol):
 
 def build_panel(cfg, market) -> Panel:
     cfg.check(market.calendar[0], market.calendar[-1])
-    if any(not DEVELOPMENT_START <= day < HOLDOUT for day in market.calendar):
+    if any(not DEVELOPMENT_START <= day or not cfg.admits_session(day) for day in market.calendar):
         raise ValueError("Panel includes a sealed session")
     taiex = np.full(len(market.calendar), np.nan)
     for i, day in enumerate(market.calendar):

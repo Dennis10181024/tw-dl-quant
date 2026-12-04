@@ -8,7 +8,10 @@ from datetime import date
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from collect_public_notices import roc_date
+if __package__:
+    from .collect_public_notices import roc_date
+else:
+    from collect_public_notices import roc_date
 from twquant.config import load_config
 from twquant.market import dec
 from twquant.sources import Client, write_json
