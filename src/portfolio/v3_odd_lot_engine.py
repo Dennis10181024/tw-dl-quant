@@ -84,6 +84,7 @@ class OddLotExecutor(PortfolioExecutor):
         self.smoothed = {}
         self.prior_regime = None
         self.last_score_day = None
+        self.stock_slots = K
 
     def execution_bar(self, day, symbol):
         return self.execution_prices.get((day, symbol))
@@ -148,11 +149,14 @@ class OddLotExecutor(PortfolioExecutor):
             if not self.sell(day, "open", trade, bar.open, trade.pending):
                 break
 
+    def entry_peak(self, fill):
+        return fill.price
+
     def _buy_toward(self, day, symbol, target, shares):
         trade = self.positions.get(symbol)
         if trade and trade.pending:
             return False
-        if symbol not in ETF and trade is None and sum(s not in ETF for s in self.positions) >= K:
+        if symbol not in ETF and trade is None and sum(s not in ETF for s in self.positions) >= self.stock_slots:
             self.event(day, symbol, "portfolio_limit")
             return False
         bar = self.execution_bar(day, symbol)
@@ -176,7 +180,7 @@ class OddLotExecutor(PortfolioExecutor):
             fill = self.quote(quote.trade_id, symbol, day, "open", "buy", lo, bar.open, target.reason)
             self.buy(fill, self.previous, self.model)
             if trade is None:
-                self.peaks[symbol] = fill.price
+                self.peaks[symbol] = self.entry_peak(fill)
                 trade = self.positions[symbol]
                 if symbol == INVERSE:
                     self.red_entries.append(fill.trade_id)

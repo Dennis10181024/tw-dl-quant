@@ -1,0 +1,9 @@
+{
+  "bundle_sha256": "b1c5d9c686acbe35d0a5709976ee80794e0c7e2eadd5123acb174b34167444ed",
+  "end": "2026-12-03",
+  "model_diagnostics": null,
+  "readiness": "NO-GO",
+  "results": null,
+  "status": "ready_for_training",
+  "universe": 133
+}

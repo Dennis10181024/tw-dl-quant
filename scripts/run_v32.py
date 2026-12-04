@@ -16,6 +16,7 @@ from data_collector.v32_financials import (
     FINANCIAL_END, FINANCIAL_START, MOPS_INCOME, MOPS_SAMPLE, finmind_filings, mops_spot_checks, parse_mops,
 )
 from data_collector.v32_mops_archive import collect_archive, read_archive
+from data_collector.v32_rights import review_missing_rights
 from data_collector.v32_universe import (
     ARTIFACTS, ROOT, FINAL, START, candidate_source, collect_and_verify, collect_formation, filing_rows,
     load_json, merge_accepted, prior_requests,
@@ -102,6 +103,8 @@ def universe_report(base, market, book, state, source_errors, *, bundle=None):
     done = {s: state.get(s, {"result": "pending", "reason": ["尚未完成資料取得或驗收"]})
             for s in book.get("candidates", {})}
     new = sorted(s for s, row in done.items() if row["result"] == "accepted")
+    rights_reviews = [row for row in load_json(ROOT / "reviewed.json", {}).get("actions", [])
+                      if row.get("kind") == "rights_offering" and row["symbol"] in new]
     terminated = sorted({record.symbol for record in market.memberships if record.last_session is not None})
     levels = Counter(row["result"] for row in done.values())
     lines = ["# V3.2a｜歷史候選母體與資料品質", "",
@@ -115,6 +118,8 @@ def universe_report(base, market, book, state, source_errors, *, bundle=None):
              f"等待來源／配額或驗收 {levels['pending'] + levels['deferred']} 檔。", "",
              f"新增股有 {sum(bool(done[s].get('flow_issue')) for s in new)} 檔缺少完整法人來源。"
              "可證的行情及公司行動仍入庫，缺少的法人值保持 NaN。", "",
+             f"已通過的新增股票中有 {len(rights_reviews)} 筆逐事件核對的有償增資。"
+             "公告網址、原股東現金股利與價格界線見 v32_universe_audit.json。", "",
              "## 最初可見日與流動性", "",
              "每個形成年度以第一個 20 交易日窗的最後一日擷取兩所普通股歷史報價。"
              "先按官方當日成交金額各取上市 30 檔、上櫃 22 檔候選，移除原 44 檔後計入名次。"
@@ -148,6 +153,7 @@ def universe_report(base, market, book, state, source_errors, *, bundle=None):
                      f"{text.replace('|', '/').replace(chr(10), ' ')} |")
     lines.extend(["", "完整逐檔阻擋列表與錨點見 v32_universe_audit.json。"
                   "開盤參考價依官方除權息資料或已核對前收，現金股利仍要核對發行人金額及支付日。"
+                  "有償增資經兩所歷史公告與發行人資料對照，回放依未認購處理，已核對的同日現金股利照常入帳。"
                   "缺法人或財報仍保留缺值記號。", ""])
     if source_errors:
         lines.extend(["## 官方資料缺段", "", *[f"- {key} {error}" for key, error in source_errors.items()], ""])
@@ -173,7 +179,7 @@ def universe_report(base, market, book, state, source_errors, *, bundle=None):
     write_json(ARTIFACTS / "v32_universe_audit.json",
                dict(accepted=len(market.symbols), original_44=list(base.symbols), newly_added=new,
                     terminated=terminated, venue_coverage=book.get("coverage", {}), errors=source_errors | book.get("errors", {}),
-                    candidates=done, quota=quota))
+                    candidates=done, quota=quota, reviewed_paid_rights=rights_reviews))
 
 
 def financials_report(market, finance, revenue, errors, status):
@@ -237,7 +243,7 @@ def financials_report(market, finance, revenue, errors, status):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("formation", "collect-universe", "collect-fundamentals",
+    parser.add_argument("action", choices=("formation", "collect-universe", "review-rights", "collect-fundamentals",
                                            "collect-mops-archive", "build", "reports"))
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--max-candidates", type=int)
@@ -245,6 +251,9 @@ def main():
     if args.max_candidates is not None and args.max_candidates < 1:
         parser.error("--max-candidates must be positive")
     cfg, base = verified_market()
+    if args.action == "review-rights":
+        review_missing_rights(cfg, offline=args.offline)
+        return
     if args.action == "formation":
         print(len(collect_formation(cfg, base, offline=args.offline)))
         return

@@ -179,7 +179,7 @@ def ranking_summary(daily):
                 spread=stats("spread")[0])
 
 
-def _tree_fold(data, table, fold, training, *, ranker=False):
+def _tree_fold(data, table, fold, training, *, ranker=False, save_booster=None):
     import lightgbm as lgb
 
     train, val, predict = (np.asarray(fold[key]) for key in ("train", "validation", "predict"))
@@ -212,6 +212,8 @@ def _tree_fold(data, table, fold, training, *, ranker=False):
                             valid_sets=[training_set, validation_set],
                             valid_names=["train", "validation"], callbacks=[lgb.record_evaluation(progress)])
         predictions.append(booster.predict(table[predict], num_threads=4))
+        if save_booster is not None:
+            save_booster(seed, booster)
         train_curve, val_curve = (np.asarray(progress[name][metric]) for name in ("train", "validation"))
         if ranker:
             train_curve, val_curve = 1 - train_curve, 1 - val_curve

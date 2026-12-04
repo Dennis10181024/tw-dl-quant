@@ -160,7 +160,7 @@ def measure(executor, capital):
     return row
 
 
-def buy_hold(cfg, market, odd, days, capital):
+def buy_hold(cfg, market, odd, days, capital, *, return_executor=False):
     executor = OddLotExecutor(cfg, market, odd, mode="0050 Buy-and-Hold")
     for i, day in enumerate(days):
         executor.step(day, [])
@@ -169,7 +169,7 @@ def buy_hold(cfg, market, odd, days, capital):
             executor._target(day, CORE, dec(capital), "etf_buy_hold")
         if i >= 3:
             executor._complete_target(CORE)
-    return measure(executor, capital)
+    return executor if return_executor else measure(executor, capital)
 
 
 def run_evaluation():

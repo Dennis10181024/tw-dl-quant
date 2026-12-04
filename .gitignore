@@ -27,4 +27,6 @@ artifacts/v3/replay/
 !artifacts/v32/*.md
 !artifacts/v32/*.json
 artifacts/v32/*.npz
+artifacts/v32/models/
+artifacts/v32/replay/
 *.sqlite*

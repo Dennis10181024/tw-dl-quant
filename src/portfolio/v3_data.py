@@ -54,7 +54,7 @@ def verified_market():
     return cfg, full
 
 
-def etf_market(market, rows):
+def etf_market(market, rows, *, instruments=ETF):
     bars, actions, status = market.bars.copy(), market.actions.copy(), market.status.copy()
     counts = Counter()
     for key, (ratio, _) in STOCK_FRACTIONS.items():
@@ -66,7 +66,7 @@ def etf_market(market, rows):
             actions[key] = replace(action, fractional_price=dec(10), fractional_round_down=True)
     for row in rows.itertuples(index=False):
         key = row.session, row.symbol
-        if row.session not in market.index or row.symbol not in ETF or key in bars:
+        if row.session not in market.index or row.symbol not in instruments or key in bars:
             raise ValueError(f"ETF row outside the frozen trading calendar or duplicated: {key}")
         bar = ETFBar(*(dec(x) for x in (row.open, row.high, row.low, row.close)),
                      int(row.volume), dec(row.turnover), dec(row.reference),
@@ -91,7 +91,7 @@ def etf_market(market, rows):
                                   fractional_pay_date=date(2024, 12, 20) if inverse else None)
             counts[row.symbol + "_splits"] += 1
     blockers = []
-    for symbol in ETF:
+    for symbol in instruments:
         old, resumed, *_ = SPLITS[symbol]
         for day in market.calendar:
             if (day, symbol) not in bars:
@@ -103,8 +103,9 @@ def etf_market(market, rows):
         if counts[symbol + "_splits"] != 1:
             blockers.append(f"{symbol}: split coverage incomplete")
     first = market.calendar[0]
-    members = market.memberships + tuple(Membership(s, first, None, datetime.combine(first, time.min)) for s in ETF)
-    return replace(market, symbols=market.symbols + ETF, bars=bars, actions=actions, status=status,
+    members = market.memberships + tuple(Membership(s, first, None, datetime.combine(first, time.min))
+                                        for s in instruments)
+    return replace(market, symbols=market.symbols + instruments, bars=bars, actions=actions, status=status,
                    memberships=members), counts, blockers
 
 

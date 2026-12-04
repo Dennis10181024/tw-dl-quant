@@ -1,5 +1,5 @@
 {
-  "accepted": 78,
+  "accepted": 133,
   "candidates": {
     "1101": {
       "anchors": [
@@ -63,10 +63,19 @@
           "venue_rank": 26
         }
       ],
+      "average_turnover": "777300334.3",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '1314', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "1314 2019-06-27: unresolved corporate action (share change or missing exchange reference)",
+        "1314 2026-04-09: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "1314 2019-06-27: unresolved corporate action (share change or missing exchange reference)",
+          "1314 2026-04-09: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "1513": {
       "anchors": [
@@ -87,10 +96,34 @@
           "venue_rank": 16
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '1513', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "841554690.2",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "1513"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "f63c7bc6c9ed157fa487"
     },
     "1519": {
       "anchors": [
@@ -148,10 +181,34 @@
           "venue_rank": 19
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '1565', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "148365572.55",
+      "counts": {
+        "actions": 12,
+        "bars": 2903,
+        "benchmark": 2904,
+        "flows": 2903,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "1565"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2891,
+        "reviewed_open_reference": 12
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "d801150ebb57bddd7f51"
     },
     "1590": {
       "anchors": [
@@ -172,10 +229,35 @@
           "venue_rank": 14
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '1590', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1135958445.6",
+      "counts": {
+        "actions": 8,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 0,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '1590', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "1590"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1668,
+        "reviewed_open_reference": 8
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "69664b1be5ac60fb820d"
     },
     "1597": {
       "anchors": [
@@ -196,10 +278,23 @@
           "venue_rank": 18
         }
       ],
+      "average_turnover": "581371881.15",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '1597', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "1597 2018-07-30: unresolved corporate action (share change or missing exchange reference)",
+        "1597 2019-08-26: unresolved corporate action (share change or missing exchange reference)",
+        "1597 2022-08-29: unresolved corporate action (share change or missing exchange reference)",
+        "1597 2020-12-23: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "1597 2018-07-30: unresolved corporate action (share change or missing exchange reference)",
+          "1597 2019-08-26: unresolved corporate action (share change or missing exchange reference)",
+          "1597 2022-08-29: unresolved corporate action (share change or missing exchange reference)",
+          "1597 2020-12-23: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "2049": {
       "anchors": [
@@ -252,10 +347,35 @@
           "venue_rank": 25
         }
       ],
+      "average_turnover": "1377514531.9",
+      "qualified_at": "2021-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2049', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "2049 2020-08-12: unresolved corporate action (share change or missing exchange reference)",
+        "2049 2021-09-16: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2049 2015-08-07: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2016-08-26: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2017-08-16: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2018-07-23: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2019-08-07: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2020-08-12: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2021-09-16: unresolved corporate action (share change or missing exchange reference)"
+        ],
+        "2018-01-29": [
+          "2049 2017-08-16: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2018-07-23: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2019-08-07: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2020-08-12: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2021-09-16: unresolved corporate action (share change or missing exchange reference)"
+        ],
+        "2021-01-29": [
+          "2049 2020-08-12: unresolved corporate action (share change or missing exchange reference)",
+          "2049 2021-09-16: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "2059": {
       "anchors": [
@@ -276,10 +396,34 @@
           "venue_rank": 29
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2059', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1594171180.85",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2059"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "baee483a3649c58a0d53"
     },
     "2105": {
       "anchors": [
@@ -300,10 +444,34 @@
           "venue_rank": 28
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2105', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "324715811",
+      "counts": {
+        "actions": 12,
+        "bars": 2903,
+        "benchmark": 2904,
+        "flows": 2903,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2105"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2891,
+        "reviewed_open_reference": 12
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "a89d27775504ec314d1f"
     },
     "2301": {
       "anchors": [
@@ -340,10 +508,39 @@
           "venue_rank": 26
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2301', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1526535262.55",
+      "counts": {
+        "actions": 8,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2301"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 939,
+        "reviewed_open_reference": 8
+      },
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2301 2015-08-10: unresolved corporate action (share change or missing exchange reference)",
+          "2301 2016-08-24: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "accepted",
+      "snapshot": "b7c220227781cdc76ea6"
     },
     "2311": {
       "anchors": [
@@ -433,20 +630,35 @@
           "venue_rank": 30
         }
       ],
-      "average_turnover": "1270238273.05",
-      "qualified_at": "2024-01-29",
-      "reason": [
-        "2313 2026-06-22: unresolved corporate action (share change or missing exchange reference)"
-      ],
-      "rejected_anchors": {
-        "2018-01-29": [
-          "2313 2026-06-22: unresolved corporate action (share change or missing exchange reference)"
-        ],
-        "2024-01-29": [
-          "2313 2026-06-22: unresolved corporate action (share change or missing exchange reference)"
-        ]
+      "average_turnover": "672994402.75",
+      "counts": {
+        "actions": 11,
+        "bars": 2410,
+        "benchmark": 2411,
+        "flows": 0,
+        "index": 2411,
+        "sessions": 2411
       },
-      "result": "excluded"
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2313', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2313"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2399,
+        "reviewed_open_reference": 11
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "0184f5d97572eb362cf6"
     },
     "2325": {
       "anchors": [
@@ -698,7 +910,7 @@
         "actions": 5,
         "bars": 1676,
         "benchmark": 1677,
-        "flows": 0,
+        "flows": 1676,
         "index": 1677,
         "sessions": 1677
       },
@@ -706,7 +918,6 @@
         "matches": 1,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2337', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2021-02-01",
         "known_at": "2021-01-29T21:30:00",
@@ -729,7 +940,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "9ad6497ea26813b9e19a"
+      "snapshot": "7748c9198bc01922e894"
     },
     "2344": {
       "anchors": [
@@ -766,10 +977,36 @@
           "venue_rank": 17
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2344', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "960187650.15",
+      "counts": {
+        "actions": 10,
+        "bars": 2212,
+        "benchmark": 2213,
+        "flows": 0,
+        "index": 2213,
+        "sessions": 2213
+      },
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "first_clean_warmup_session": "2017-11-01",
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2344', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2344"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2202,
+        "reviewed_open_reference": 10
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "4c58f1b84e34fd36c333"
     },
     "2345": {
       "anchors": [
@@ -806,10 +1043,34 @@
           "venue_rank": 18
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2345', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "926828408.4",
+      "counts": {
+        "actions": 10,
+        "bars": 2410,
+        "benchmark": 2411,
+        "flows": 2410,
+        "index": 2411,
+        "sessions": 2411
+      },
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2345"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2400,
+        "reviewed_open_reference": 10
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "2062ca04b75192353669"
     },
     "2353": {
       "anchors": [
@@ -878,10 +1139,35 @@
           "venue_rank": 23
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2353', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "282701057.4",
+      "counts": {
+        "actions": 11,
+        "bars": 2902,
+        "benchmark": 2903,
+        "flows": 2902,
+        "index": 2903,
+        "sessions": 2903
+      },
+      "crosscheck": {
+        "matches": 4,
+        "mismatches": []
+      },
+      "first_clean_warmup_session": "2015-01-06",
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2353"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2891,
+        "reviewed_open_reference": 11
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "379655ae2b76a9f5df2a"
     },
     "2354": {
       "anchors": [
@@ -902,10 +1188,34 @@
           "venue_rank": 30
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2354', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "2686795742.45",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2354"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "8276295918ad327bcdc0"
     },
     "2368": {
       "anchors": [
@@ -947,7 +1257,7 @@
         "actions": 4,
         "bars": 947,
         "benchmark": 948,
-        "flows": 240,
+        "flows": 947,
         "index": 948,
         "sessions": 948
       },
@@ -955,7 +1265,6 @@
         "matches": 1,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2368', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2024-01-30",
         "known_at": "2024-01-29T21:30:00",
@@ -982,7 +1291,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "9876c166236dd85eb275"
+      "snapshot": "5bc9d91a02aed7cfce6c"
     },
     "2375": {
       "anchors": [
@@ -1003,10 +1312,35 @@
           "venue_rank": 20
         }
       ],
+      "average_turnover": "1357809708.05",
+      "qualified_at": "2021-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2375', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
+        "2375 2020-08-17: unresolved corporate action (share change or missing exchange reference)",
+        "2375 2022-09-12: unresolved corporate action (share change or missing exchange reference)",
+        "2375 2020-08-17: OHLC beyond bounds 31.10/38.00",
+        "2375 2022-09-01: missing raw bar without verified status",
+        "2375 2022-09-02: missing raw bar without verified status",
+        "2375 2022-09-05: missing raw bar without verified status",
+        "2375 2022-09-06: missing raw bar without verified status",
+        "2375 2022-09-07: missing raw bar without verified status",
+        "2375 2022-09-08: missing raw bar without verified status",
+        "2375 2022-09-12: OHLC beyond bounds 52.50/64.10"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2021-01-29": [
+          "2375 2020-08-17: unresolved corporate action (share change or missing exchange reference)",
+          "2375 2022-09-12: unresolved corporate action (share change or missing exchange reference)",
+          "2375 2020-08-17: OHLC beyond bounds 31.10/38.00",
+          "2375 2022-09-01: missing raw bar without verified status",
+          "2375 2022-09-02: missing raw bar without verified status",
+          "2375 2022-09-05: missing raw bar without verified status",
+          "2375 2022-09-06: missing raw bar without verified status",
+          "2375 2022-09-07: missing raw bar without verified status",
+          "2375 2022-09-08: missing raw bar without verified status",
+          "2375 2022-09-12: OHLC beyond bounds 52.50/64.10"
+        ]
+      },
+      "result": "excluded"
     },
     "2376": {
       "anchors": [
@@ -1048,7 +1382,7 @@
         "actions": 3,
         "bars": 808,
         "benchmark": 809,
-        "flows": 0,
+        "flows": 808,
         "index": 809,
         "sessions": 809
       },
@@ -1057,7 +1391,6 @@
         "mismatches": []
       },
       "first_clean_warmup_session": "2023-08-07",
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2376', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2024-01-30",
         "known_at": "2024-01-29T21:30:00",
@@ -1077,7 +1410,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "f58a0624b8fcedb46a1f"
+      "snapshot": "503ce24e809b5679ae21"
     },
     "2377": {
       "anchors": [
@@ -1145,10 +1478,34 @@
           "venue_rank": 17
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2383', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1936759092.8",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2383"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "88efb95a3358684c8fac"
     },
     "2395": {
       "anchors": [
@@ -1169,10 +1526,21 @@
           "venue_rank": 19
         }
       ],
+      "average_turnover": "268677350.95",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2395', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
+        "2395 2017-06-30: unresolved corporate action (share change or missing exchange reference)",
+        "2395 2020-07-31: unresolved corporate action (share change or missing exchange reference)",
+        "2395 2023-07-04: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2395 2017-06-30: unresolved corporate action (share change or missing exchange reference)",
+          "2395 2020-07-31: unresolved corporate action (share change or missing exchange reference)",
+          "2395 2023-07-04: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "2401": {
       "anchors": [
@@ -1240,10 +1608,34 @@
           "venue_rank": 27
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2408', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1731344310.5",
+      "counts": {
+        "actions": 5,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2408"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1671,
+        "reviewed_open_reference": 5
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "cddc917408d9f95f0afd"
     },
     "2409": {
       "anchors": [
@@ -1312,16 +1704,34 @@
         }
       ],
       "average_turnover": "1620833920.1",
-      "qualified_at": "2024-01-29",
-      "reason": [
-        "2421 2026-02-24: unresolved corporate action (share change or missing exchange reference)"
-      ],
-      "rejected_anchors": {
-        "2024-01-29": [
-          "2421 2026-02-24: unresolved corporate action (share change or missing exchange reference)"
-        ]
+      "counts": {
+        "actions": 5,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 0,
+        "index": 948,
+        "sessions": 948
       },
-      "result": "excluded"
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2421', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2421"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 942,
+        "reviewed_open_reference": 5
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "77a831ea0e27ce219242"
     },
     "2439": {
       "anchors": [
@@ -1362,19 +1772,16 @@
       "qualified_at": "2018-01-29",
       "reason": [
         "2439 2018-12-26: unresolved corporate action (share change or missing exchange reference)",
-        "2439 2021-09-28: unresolved corporate action (share change or missing exchange reference)",
-        "2439 2024-08-30: unresolved corporate action (share change or missing exchange reference)"
+        "2439 2021-09-28: unresolved corporate action (share change or missing exchange reference)"
       ],
       "rejected_anchors": {
         "2015-01-30": [
           "2439 2018-12-26: unresolved corporate action (share change or missing exchange reference)",
-          "2439 2021-09-28: unresolved corporate action (share change or missing exchange reference)",
-          "2439 2024-08-30: unresolved corporate action (share change or missing exchange reference)"
+          "2439 2021-09-28: unresolved corporate action (share change or missing exchange reference)"
         ],
         "2018-01-29": [
           "2439 2018-12-26: unresolved corporate action (share change or missing exchange reference)",
-          "2439 2021-09-28: unresolved corporate action (share change or missing exchange reference)",
-          "2439 2024-08-30: unresolved corporate action (share change or missing exchange reference)"
+          "2439 2021-09-28: unresolved corporate action (share change or missing exchange reference)"
         ]
       },
       "result": "excluded"
@@ -1479,10 +1886,57 @@
           "venue_rank": 14
         }
       ],
+      "average_turnover": "82646791",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2456', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
+        "2456 2015-07-09: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2456 2016-07-05: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2456 2017-07-27: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2456 2018-07-05: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2456 2018-10-12: unresolved corporate action (share change or missing exchange reference)",
+        "2456 2019-07-04: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2456 2020-07-07: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2456 2021-08-05: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2456 2017-01-24: published spread implies a different opening reference",
+        "2456 2018-01-04: published spread implies a different opening reference",
+        "2456 2018-10-04: missing raw bar without verified status",
+        "2456 2018-10-05: missing raw bar without verified status",
+        "2456 2018-10-08: missing raw bar without verified status",
+        "2456 2018-10-09: missing raw bar without verified status",
+        "2456 2018-10-11: missing raw bar without verified status",
+        "2456 2018-10-12: OHLC beyond bounds 78.70/96.10",
+        "2456 2021-07-01: published spread implies a different opening reference",
+        "2456 2021-12-29: missing raw bar without verified status",
+        "2456 2021-12-30: missing raw bar without verified status",
+        "2456 2022-01-03: missing raw bar without verified status",
+        "2456 2022-01-04: missing raw bar without verified status"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2456 2015-07-09: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2456 2016-07-05: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2456 2017-07-27: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2456 2018-07-05: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2456 2018-10-12: unresolved corporate action (share change or missing exchange reference)",
+          "2456 2019-07-04: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2456 2020-07-07: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2456 2021-08-05: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2456 2017-01-24: published spread implies a different opening reference",
+          "2456 2018-01-04: published spread implies a different opening reference",
+          "2456 2018-10-04: missing raw bar without verified status",
+          "2456 2018-10-05: missing raw bar without verified status",
+          "2456 2018-10-08: missing raw bar without verified status",
+          "2456 2018-10-09: missing raw bar without verified status",
+          "2456 2018-10-11: missing raw bar without verified status",
+          "2456 2018-10-12: OHLC beyond bounds 78.70/96.10",
+          "2456 2021-07-01: published spread implies a different opening reference",
+          "2456 2021-12-29: missing raw bar without verified status",
+          "2456 2021-12-30: missing raw bar without verified status",
+          "2456 2022-01-03: missing raw bar without verified status",
+          "2456 2022-01-04: missing raw bar without verified status"
+        ]
+      },
+      "result": "excluded"
     },
     "2458": {
       "anchors": [
@@ -1503,10 +1957,37 @@
           "venue_rank": 16
         }
       ],
+      "average_turnover": "171002469.45",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2458', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
+        "2458 2018-10-22: unresolved corporate action (share change or missing exchange reference)",
+        "2458 2019-08-09: corporate announcement references a non-session; check rescheduling",
+        "2458 2018-10-11: missing raw bar without verified status",
+        "2458 2018-10-12: missing raw bar without verified status",
+        "2458 2018-10-15: missing raw bar without verified status",
+        "2458 2018-10-16: missing raw bar without verified status",
+        "2458 2018-10-17: missing raw bar without verified status",
+        "2458 2018-10-18: missing raw bar without verified status",
+        "2458 2018-10-19: missing raw bar without verified status",
+        "2458 2018-10-22: OHLC beyond bounds 38.95/47.55",
+        "2458 2019-08-12: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2458 2018-10-22: unresolved corporate action (share change or missing exchange reference)",
+          "2458 2019-08-09: corporate announcement references a non-session; check rescheduling",
+          "2458 2018-10-11: missing raw bar without verified status",
+          "2458 2018-10-12: missing raw bar without verified status",
+          "2458 2018-10-15: missing raw bar without verified status",
+          "2458 2018-10-16: missing raw bar without verified status",
+          "2458 2018-10-17: missing raw bar without verified status",
+          "2458 2018-10-18: missing raw bar without verified status",
+          "2458 2018-10-19: missing raw bar without verified status",
+          "2458 2018-10-22: OHLC beyond bounds 38.95/47.55",
+          "2458 2019-08-12: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "2481": {
       "anchors": [
@@ -1527,10 +2008,34 @@
           "venue_rank": 19
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2481', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "906134329.65",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2481"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "d0778f4d897851043f6a"
     },
     "2492": {
       "anchors": [
@@ -1567,10 +2072,35 @@
           "venue_rank": 26
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2492', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "897582635.9",
+      "counts": {
+        "actions": 9,
+        "bars": 2240,
+        "benchmark": 2241,
+        "flows": 2240,
+        "index": 2241,
+        "sessions": 2241
+      },
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "first_clean_warmup_session": "2017-09-20",
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2492"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2231,
+        "reviewed_open_reference": 9
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "fd141994b964efcbf132"
     },
     "2603": {
       "anchors": [
@@ -1628,7 +2158,7 @@
         "actions": 4,
         "bars": 947,
         "benchmark": 948,
-        "flows": 240,
+        "flows": 947,
         "index": 948,
         "sessions": 948
       },
@@ -1636,7 +2166,6 @@
         "matches": 1,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2603', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2024-01-30",
         "known_at": "2024-01-29T21:30:00",
@@ -1677,7 +2206,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "3ac86befcdf071c32d7b"
+      "snapshot": "4946604aaa024b077bea"
     },
     "2609": {
       "anchors": [
@@ -1698,10 +2227,34 @@
           "venue_rank": 15
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2609', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "2995561307.15",
+      "counts": {
+        "actions": 5,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "2609"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1671,
+        "reviewed_open_reference": 5
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "bbf46c2c5c9705e62740"
     },
     "2610": {
       "anchors": [
@@ -1722,10 +2275,19 @@
           "venue_rank": 26
         }
       ],
+      "average_turnover": "531973818.6",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2610', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "2610 2026-07-10: corporate announcement references a non-session; check rescheduling",
+        "2610 2026-07-13: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2610 2026-07-10: corporate announcement references a non-session; check rescheduling",
+          "2610 2026-07-13: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "2618": {
       "anchors": [
@@ -1767,7 +2329,7 @@
         "actions": 4,
         "bars": 947,
         "benchmark": 948,
-        "flows": 240,
+        "flows": 947,
         "index": 948,
         "sessions": 948
       },
@@ -1775,7 +2337,6 @@
         "matches": 1,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '2618', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2024-01-30",
         "known_at": "2024-01-29T21:30:00",
@@ -1797,7 +2358,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "e4d2f8054eeceaac3930"
+      "snapshot": "4bea769ba51e22419995"
     },
     "2823": {
       "anchors": [
@@ -1818,10 +2379,51 @@
           "venue_rank": 21
         }
       ],
+      "average_turnover": "171767748.3",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2823', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
+        "2823 2015-08-03: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2016-07-21: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2017-09-14: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2018-08-03: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2019-06-03: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2020-07-16: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2020-10-30: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2021-08-13: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2021-10-25: unresolved corporate action (missing or ambiguous issuer announcement)",
+        "2823 2017-10-20: published spread implies a different opening reference",
+        "2823 2021-12-20: missing raw bar without verified status",
+        "2823 2021-12-21: missing raw bar without verified status",
+        "2823 2021-12-22: missing raw bar without verified status",
+        "2823 2021-12-23: missing raw bar without verified status",
+        "2823 2021-12-24: missing raw bar without verified status",
+        "2823 2021-12-27: missing raw bar without verified status",
+        "2823 2021-12-28: missing raw bar without verified status",
+        "2823 2021-12-29: missing raw bar without verified status"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2823 2015-08-03: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2016-07-21: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2017-09-14: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2018-08-03: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2019-06-03: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2020-07-16: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2020-10-30: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2021-08-13: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2021-10-25: unresolved corporate action (missing or ambiguous issuer announcement)",
+          "2823 2017-10-20: published spread implies a different opening reference",
+          "2823 2021-12-20: missing raw bar without verified status",
+          "2823 2021-12-21: missing raw bar without verified status",
+          "2823 2021-12-22: missing raw bar without verified status",
+          "2823 2021-12-23: missing raw bar without verified status",
+          "2823 2021-12-24: missing raw bar without verified status",
+          "2823 2021-12-27: missing raw bar without verified status",
+          "2823 2021-12-28: missing raw bar without verified status",
+          "2823 2021-12-29: missing raw bar without verified status"
+        ]
+      },
+      "result": "excluded"
     },
     "2882": {
       "anchors": [
@@ -1899,10 +2501,33 @@
           "venue_rank": 23
         }
       ],
+      "average_turnover": "733869341.05",
+      "qualified_at": "2021-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2884', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
+        "2884 2020-07-28: unresolved corporate action (share change or missing exchange reference)",
+        "2884 2021-08-31: unresolved corporate action (share change or missing exchange reference)",
+        "2884 2022-07-28: unresolved corporate action (share change or missing exchange reference)",
+        "2884 2023-04-07: unresolved corporate action (share change or missing exchange reference)",
+        "2884 2023-07-27: unresolved corporate action (share change or missing exchange reference)",
+        "2884 2024-07-25: corporate announcement references a non-session; check rescheduling",
+        "2884 2025-07-22: unresolved corporate action (share change or missing exchange reference)",
+        "2884 2024-07-26: OHLC beyond bounds 26.85/32.75",
+        "2884 2025-11-06: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2021-01-29": [
+          "2884 2020-07-28: unresolved corporate action (share change or missing exchange reference)",
+          "2884 2021-08-31: unresolved corporate action (share change or missing exchange reference)",
+          "2884 2022-07-28: unresolved corporate action (share change or missing exchange reference)",
+          "2884 2023-04-07: unresolved corporate action (share change or missing exchange reference)",
+          "2884 2023-07-27: unresolved corporate action (share change or missing exchange reference)",
+          "2884 2024-07-25: corporate announcement references a non-session; check rescheduling",
+          "2884 2025-07-22: unresolved corporate action (share change or missing exchange reference)",
+          "2884 2024-07-26: OHLC beyond bounds 26.85/32.75",
+          "2884 2025-11-06: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "2886": {
       "anchors": [
@@ -2025,10 +2650,21 @@
           "venue_rank": 17
         }
       ],
+      "average_turnover": "286094156.75",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '2912', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
+        "2912 2023-08-03: corporate announcement references a non-session; check rescheduling",
+        "2912 2017-07-28: published spread implies a different opening reference",
+        "2912 2023-08-04: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "2912 2023-08-03: corporate announcement references a non-session; check rescheduling",
+          "2912 2017-07-28: published spread implies a different opening reference",
+          "2912 2023-08-04: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "3017": {
       "anchors": [
@@ -2054,7 +2690,7 @@
         "actions": 4,
         "bars": 919,
         "benchmark": 920,
-        "flows": 0,
+        "flows": 919,
         "index": 920,
         "sessions": 920
       },
@@ -2063,7 +2699,6 @@
         "mismatches": []
       },
       "first_clean_warmup_session": "2023-02-20",
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3017', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2024-01-30",
         "known_at": "2024-01-29T21:30:00",
@@ -2078,7 +2713,7 @@
       },
       "rejected_anchors": {},
       "result": "accepted",
-      "snapshot": "6a59bd2e6ecd06d35cdc"
+      "snapshot": "dc074f8d6674a2c10019"
     },
     "3026": {
       "anchors": [
@@ -2099,10 +2734,21 @@
           "venue_rank": 14
         }
       ],
+      "average_turnover": "1400247844.65",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3026', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "3026 2017-10-30: unresolved corporate action (share change or missing exchange reference)",
+        "3026 2023-07-20: unresolved corporate action (share change or missing exchange reference)",
+        "3026 2017-10-30: OHLC beyond bounds 40.50/49.40"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "3026 2017-10-30: unresolved corporate action (share change or missing exchange reference)",
+          "3026 2023-07-20: unresolved corporate action (share change or missing exchange reference)",
+          "3026 2017-10-30: OHLC beyond bounds 40.50/49.40"
+        ]
+      },
+      "result": "excluded"
     },
     "3035": {
       "anchors": [
@@ -2139,20 +2785,35 @@
           "venue_rank": 5
         }
       ],
-      "average_turnover": "8865405829.35",
-      "qualified_at": "2024-01-29",
-      "reason": [
-        "3035 2024-03-12: unresolved corporate action (share change or missing exchange reference)"
-      ],
-      "rejected_anchors": {
-        "2018-01-29": [
-          "3035 2024-03-12: unresolved corporate action (share change or missing exchange reference)"
-        ],
-        "2024-01-29": [
-          "3035 2024-03-12: unresolved corporate action (share change or missing exchange reference)"
-        ]
+      "average_turnover": "887688768.95",
+      "counts": {
+        "actions": 11,
+        "bars": 2410,
+        "benchmark": 2411,
+        "flows": 0,
+        "index": 2411,
+        "sessions": 2411
       },
-      "result": "excluded"
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3035', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3035"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2399,
+        "reviewed_open_reference": 11
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "55974d7f6a7d0287e87d"
     },
     "3036": {
       "anchors": [
@@ -2173,10 +2834,19 @@
           "venue_rank": 13
         }
       ],
+      "average_turnover": "2611770448.2",
+      "qualified_at": "2024-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3036', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
+        "3036 2023-09-15: published spread implies a different opening reference",
+        "3036 2025-07-16: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2024-01-29": [
+          "3036 2023-09-15: published spread implies a different opening reference",
+          "3036 2025-07-16: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "3059": {
       "anchors": [
@@ -2197,10 +2867,35 @@
           "venue_rank": 24
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3059', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "650958692.3",
+      "counts": {
+        "actions": 8,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 0,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3059', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3059"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1668,
+        "reviewed_open_reference": 8
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "7febee9c6704562901fa"
     },
     "3081": {
       "anchors": [
@@ -2221,10 +2916,17 @@
           "venue_rank": 20
         }
       ],
+      "average_turnover": "634813763.35",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3081', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "3081 2026-07-15: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "3081 2026-07-15: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "3105": {
       "anchors": [
@@ -2282,7 +2984,7 @@
         "actions": 9,
         "bars": 2410,
         "benchmark": 2411,
-        "flows": 1684,
+        "flows": 2391,
         "index": 2411,
         "sessions": 2411
       },
@@ -2290,7 +2992,6 @@
         "matches": 2,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3105', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2018-01-30",
         "known_at": "2018-01-29T21:30:00",
@@ -2328,7 +3029,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "7d215630aca17a349ea4"
+      "snapshot": "134f533b4db94903cde5"
     },
     "3152": {
       "anchors": [
@@ -2349,10 +3050,29 @@
           "venue_rank": 19
         }
       ],
+      "average_turnover": "384286347.2",
+      "qualified_at": "2021-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3152', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
+        "3152 2026-06-30: unresolved corporate action (share change or missing exchange reference)",
+        "3152 2026-06-23: missing raw bar without verified status",
+        "3152 2026-06-24: missing raw bar without verified status",
+        "3152 2026-06-25: missing raw bar without verified status",
+        "3152 2026-06-26: missing raw bar without verified status",
+        "3152 2026-06-29: missing raw bar without verified status",
+        "3152 2026-06-30: OHLC beyond bounds 187.50/228.50"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2021-01-29": [
+          "3152 2026-06-30: unresolved corporate action (share change or missing exchange reference)",
+          "3152 2026-06-23: missing raw bar without verified status",
+          "3152 2026-06-24: missing raw bar without verified status",
+          "3152 2026-06-25: missing raw bar without verified status",
+          "3152 2026-06-26: missing raw bar without verified status",
+          "3152 2026-06-29: missing raw bar without verified status",
+          "3152 2026-06-30: OHLC beyond bounds 187.50/228.50"
+        ]
+      },
+      "result": "excluded"
     },
     "3176": {
       "anchors": [
@@ -2373,10 +3093,33 @@
           "venue_rank": 15
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3176', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "204757789.1",
+      "counts": {
+        "actions": 0,
+        "bars": 2903,
+        "benchmark": 2904,
+        "flows": 2834,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3176"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2903
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "9fa4f45255a17aad13e5"
     },
     "3178": {
       "anchors": [
@@ -2428,10 +3171,35 @@
           "venue_rank": 29
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3189', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "236469708.9",
+      "counts": {
+        "actions": 13,
+        "bars": 2903,
+        "benchmark": 2904,
+        "flows": 0,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3189', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3189"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2890,
+        "reviewed_open_reference": 13
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "6cb608613d89bfff3754"
     },
     "3228": {
       "anchors": [
@@ -2452,10 +3220,34 @@
           "venue_rank": 21
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3228', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "647405954.6",
+      "counts": {
+        "actions": 0,
+        "bars": 799,
+        "benchmark": 800,
+        "flows": 799,
+        "index": 800,
+        "sessions": 800
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "first_clean_warmup_session": "2023-08-18",
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3228"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 799
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "d81c7bbb488f101b9b16"
     },
     "3231": {
       "anchors": [
@@ -2578,10 +3370,35 @@
           "venue_rank": 15
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3260', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "220792996.05",
+      "counts": {
+        "actions": 13,
+        "bars": 2409,
+        "benchmark": 2411,
+        "flows": 0,
+        "index": 2411,
+        "sessions": 2411
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3260', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3260"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2396,
+        "reviewed_open_reference": 13
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "d740ca839ecedd3659ff"
     },
     "3289": {
       "anchors": [
@@ -2602,10 +3419,34 @@
           "venue_rank": 16
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3289', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "141280860.95",
+      "counts": {
+        "actions": 25,
+        "bars": 2410,
+        "benchmark": 2411,
+        "flows": 2410,
+        "index": 2411,
+        "sessions": 2411
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3289"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2385,
+        "reviewed_open_reference": 25
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "dd019e95041b50d8a7d9"
     },
     "3293": {
       "anchors": [
@@ -2825,10 +3666,34 @@
           "venue_rank": 19
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3360', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "80200788.8",
+      "counts": {
+        "actions": 1,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 927,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3360"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 946,
+        "reviewed_open_reference": 1
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "e6576e64e911a96da613"
     },
     "3362": {
       "anchors": [
@@ -2849,10 +3714,34 @@
           "venue_rank": 18
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3362', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "505778749.1",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3362"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "f3134d200bd8338212f8"
     },
     "3374": {
       "anchors": [
@@ -2937,16 +3826,34 @@
         }
       ],
       "average_turnover": "645649299.2",
-      "qualified_at": "2024-01-29",
-      "reason": [
-        "3376 2024-07-30: unresolved corporate action (share change or missing exchange reference)"
-      ],
-      "rejected_anchors": {
-        "2024-01-29": [
-          "3376 2024-07-30: unresolved corporate action (share change or missing exchange reference)"
-        ]
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 0,
+        "index": 948,
+        "sessions": 948
       },
-      "result": "excluded"
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3376', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3376"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "518b5a0f922111c80891"
     },
     "3406": {
       "anchors": [
@@ -2983,10 +3890,35 @@
           "venue_rank": 16
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3406', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "476165764.2",
+      "counts": {
+        "actions": 10,
+        "bars": 2903,
+        "benchmark": 2904,
+        "flows": 0,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3406', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3406"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2893,
+        "reviewed_open_reference": 10
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "02bc2a9655515da50136"
     },
     "3443": {
       "anchors": [
@@ -3182,10 +4114,17 @@
           "venue_rank": 20
         }
       ],
+      "average_turnover": "617229507.95",
+      "qualified_at": "2024-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3483', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
+        "3483 2025-09-09: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2024-01-29": [
+          "3483 2025-09-09: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "3490": {
       "anchors": [
@@ -3255,10 +4194,34 @@
           "venue_rank": 20
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3504', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "191082464.25",
+      "counts": {
+        "actions": 1,
+        "bars": 2410,
+        "benchmark": 2411,
+        "flows": 2407,
+        "index": 2411,
+        "sessions": 2411
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3504"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2409,
+        "reviewed_open_reference": 1
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "85950bf77af594db4f34"
     },
     "3529": {
       "anchors": [
@@ -3295,10 +4258,34 @@
           "venue_rank": 15
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3529', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1123220948.8",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3529"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "70827aa1bba08b676b67"
     },
     "3532": {
       "anchors": [
@@ -3319,10 +4306,37 @@
           "venue_rank": 28
         }
       ],
+      "average_turnover": "1032025235.2",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3532', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "3532 2018-09-25: unresolved corporate action (share change or missing exchange reference)",
+        "3532 2024-07-24: corporate announcement references a non-session; check rescheduling",
+        "3532 2018-09-13: missing raw bar without verified status",
+        "3532 2018-09-14: missing raw bar without verified status",
+        "3532 2018-09-17: missing raw bar without verified status",
+        "3532 2018-09-18: missing raw bar without verified status",
+        "3532 2018-09-19: missing raw bar without verified status",
+        "3532 2018-09-20: missing raw bar without verified status",
+        "3532 2018-09-21: missing raw bar without verified status",
+        "3532 2018-09-25: OHLC beyond bounds 71.40/87.20",
+        "3532 2024-07-26: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "3532 2018-09-25: unresolved corporate action (share change or missing exchange reference)",
+          "3532 2024-07-24: corporate announcement references a non-session; check rescheduling",
+          "3532 2018-09-13: missing raw bar without verified status",
+          "3532 2018-09-14: missing raw bar without verified status",
+          "3532 2018-09-17: missing raw bar without verified status",
+          "3532 2018-09-18: missing raw bar without verified status",
+          "3532 2018-09-19: missing raw bar without verified status",
+          "3532 2018-09-20: missing raw bar without verified status",
+          "3532 2018-09-21: missing raw bar without verified status",
+          "3532 2018-09-25: OHLC beyond bounds 71.40/87.20",
+          "3532 2024-07-26: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "3540": {
       "anchors": [
@@ -3343,10 +4357,17 @@
           "venue_rank": 14
         }
       ],
+      "average_turnover": "117005167.55",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3540', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "3540 2021-09-22: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "3540 2021-09-22: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "3545": {
       "anchors": [
@@ -3367,10 +4388,53 @@
           "venue_rank": 27
         }
       ],
+      "average_turnover": "191325210.6",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3545', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "3545 2015-12-15: unresolved corporate action (share change or missing exchange reference)",
+        "3545 2020-10-26: unresolved corporate action (share change or missing exchange reference)",
+        "3545 2015-12-03: missing raw bar without verified status",
+        "3545 2015-12-04: missing raw bar without verified status",
+        "3545 2015-12-07: missing raw bar without verified status",
+        "3545 2015-12-08: missing raw bar without verified status",
+        "3545 2015-12-09: missing raw bar without verified status",
+        "3545 2015-12-10: missing raw bar without verified status",
+        "3545 2015-12-11: missing raw bar without verified status",
+        "3545 2015-12-14: missing raw bar without verified status",
+        "3545 2015-12-15: OHLC beyond bounds 24.65/30.05",
+        "3545 2020-10-15: missing raw bar without verified status",
+        "3545 2020-10-16: missing raw bar without verified status",
+        "3545 2020-10-19: missing raw bar without verified status",
+        "3545 2020-10-20: missing raw bar without verified status",
+        "3545 2020-10-21: missing raw bar without verified status",
+        "3545 2020-10-22: missing raw bar without verified status",
+        "3545 2020-10-23: missing raw bar without verified status",
+        "3545 2020-10-26: OHLC beyond bounds 30.15/36.85"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "3545 2015-12-15: unresolved corporate action (share change or missing exchange reference)",
+          "3545 2020-10-26: unresolved corporate action (share change or missing exchange reference)",
+          "3545 2015-12-03: missing raw bar without verified status",
+          "3545 2015-12-04: missing raw bar without verified status",
+          "3545 2015-12-07: missing raw bar without verified status",
+          "3545 2015-12-08: missing raw bar without verified status",
+          "3545 2015-12-09: missing raw bar without verified status",
+          "3545 2015-12-10: missing raw bar without verified status",
+          "3545 2015-12-11: missing raw bar without verified status",
+          "3545 2015-12-14: missing raw bar without verified status",
+          "3545 2015-12-15: OHLC beyond bounds 24.65/30.05",
+          "3545 2020-10-15: missing raw bar without verified status",
+          "3545 2020-10-16: missing raw bar without verified status",
+          "3545 2020-10-19: missing raw bar without verified status",
+          "3545 2020-10-20: missing raw bar without verified status",
+          "3545 2020-10-21: missing raw bar without verified status",
+          "3545 2020-10-22: missing raw bar without verified status",
+          "3545 2020-10-23: missing raw bar without verified status",
+          "3545 2020-10-26: OHLC beyond bounds 30.15/36.85"
+        ]
+      },
+      "result": "excluded"
     },
     "3548": {
       "anchors": [
@@ -3438,10 +4502,29 @@
           "venue_rank": 1
         }
       ],
+      "average_turnover": "3686547169.4",
+      "qualified_at": "2021-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3552', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "3552 2024-07-25: corporate announcement references a non-session; check rescheduling",
+        "3552 2024-08-19: unresolved corporate action (share change or missing exchange reference)",
+        "3552 2025-08-22: unresolved corporate action (share change or missing exchange reference)",
+        "3552 2024-07-26: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "3552 2024-07-25: corporate announcement references a non-session; check rescheduling",
+          "3552 2024-08-19: unresolved corporate action (share change or missing exchange reference)",
+          "3552 2025-08-22: unresolved corporate action (share change or missing exchange reference)",
+          "3552 2024-07-26: published spread implies a different opening reference"
+        ],
+        "2021-01-29": [
+          "3552 2024-07-25: corporate announcement references a non-session; check rescheduling",
+          "3552 2024-08-19: unresolved corporate action (share change or missing exchange reference)",
+          "3552 2025-08-22: unresolved corporate action (share change or missing exchange reference)",
+          "3552 2024-07-26: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "3563": {
       "anchors": [
@@ -3465,14 +4548,12 @@
       "average_turnover": "609619330",
       "qualified_at": "2018-01-29",
       "reason": [
-        "3563 2020-03-27: unresolved corporate action (share change or missing exchange reference)",
         "3563 2023-11-20: unresolved corporate action (missing or ambiguous issuer announcement)",
         "3563 2025-11-04: unresolved corporate action (share change or missing exchange reference)",
         "3563 2019-04-02: published spread implies a different opening reference"
       ],
       "rejected_anchors": {
         "2018-01-29": [
-          "3563 2020-03-27: unresolved corporate action (share change or missing exchange reference)",
           "3563 2023-11-20: unresolved corporate action (missing or ambiguous issuer announcement)",
           "3563 2025-11-04: unresolved corporate action (share change or missing exchange reference)",
           "3563 2019-04-02: published spread implies a different opening reference"
@@ -4135,10 +5216,35 @@
           "venue_rank": 16
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3693', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "161505036.35",
+      "counts": {
+        "actions": 9,
+        "bars": 2900,
+        "benchmark": 2904,
+        "flows": 0,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3693', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "3693"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2891,
+        "reviewed_open_reference": 9
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "4803963ac9a8b4de8392"
     },
     "3694": {
       "anchors": [
@@ -4159,10 +5265,34 @@
           "venue_rank": 28
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3694', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "686504883",
+      "counts": {
+        "actions": 3,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3694"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 944,
+        "reviewed_open_reference": 3
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "0a536100dbbaf3099126"
     },
     "3702": {
       "anchors": [
@@ -4183,10 +5313,39 @@
           "venue_rank": 18
         }
       ],
+      "average_turnover": "182468158.9",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3702', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}"
+        "3702 2018-10-01: unresolved corporate action (share change or missing exchange reference)",
+        "3702 2019-08-20: unresolved corporate action (share change or missing exchange reference)",
+        "3702 2024-07-25: corporate announcement references a non-session; check rescheduling",
+        "3702 2018-09-20: missing raw bar without verified status",
+        "3702 2018-09-21: missing raw bar without verified status",
+        "3702 2018-09-25: missing raw bar without verified status",
+        "3702 2018-09-26: missing raw bar without verified status",
+        "3702 2018-09-27: missing raw bar without verified status",
+        "3702 2018-09-28: missing raw bar without verified status",
+        "3702 2018-10-01: OHLC beyond bounds 34.15/41.65",
+        "3702 2019-11-13: published spread implies a different opening reference",
+        "3702 2024-07-26: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "3702 2018-10-01: unresolved corporate action (share change or missing exchange reference)",
+          "3702 2019-08-20: unresolved corporate action (share change or missing exchange reference)",
+          "3702 2024-07-25: corporate announcement references a non-session; check rescheduling",
+          "3702 2018-09-20: missing raw bar without verified status",
+          "3702 2018-09-21: missing raw bar without verified status",
+          "3702 2018-09-25: missing raw bar without verified status",
+          "3702 2018-09-26: missing raw bar without verified status",
+          "3702 2018-09-27: missing raw bar without verified status",
+          "3702 2018-09-28: missing raw bar without verified status",
+          "3702 2018-10-01: OHLC beyond bounds 34.15/41.65",
+          "3702 2019-11-13: published spread implies a different opening reference",
+          "3702 2024-07-26: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "3711": {
       "anchors": [
@@ -4254,10 +5413,35 @@
           "venue_rank": 20
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '3715', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "675020583.25",
+      "counts": {
+        "actions": 5,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 0,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '3715', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "3715"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 942,
+        "reviewed_open_reference": 5
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "15e9cf1a0c80a31fb5ae"
     },
     "4432": {
       "anchors": [
@@ -4349,10 +5533,36 @@
           "venue_rank": 15
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '4739', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "330209868.25",
+      "counts": {
+        "actions": 14,
+        "bars": 2247,
+        "benchmark": 2248,
+        "flows": 0,
+        "index": 2248,
+        "sessions": 2248
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "first_clean_warmup_session": "2017-09-11",
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '4739', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "4739"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2233,
+        "reviewed_open_reference": 14
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "d7ee18bcd28e35588a3a"
     },
     "4743": {
       "anchors": [
@@ -4373,10 +5583,21 @@
           "venue_rank": 22
         }
       ],
+      "average_turnover": "847934085",
+      "qualified_at": "2021-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '4743', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
+        "4743 2023-06-16: unresolved corporate action (share change or missing exchange reference)",
+        "4743 2024-07-25: corporate announcement references a non-session; check rescheduling",
+        "4743 2024-07-26: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2021-01-29": [
+          "4743 2023-06-16: unresolved corporate action (share change or missing exchange reference)",
+          "4743 2024-07-25: corporate announcement references a non-session; check rescheduling",
+          "4743 2024-07-26: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "4763": {
       "anchors": [
@@ -4397,10 +5618,35 @@
           "venue_rank": 15
         }
       ],
+      "average_turnover": "2895487141.9",
+      "qualified_at": "2024-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '4763', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
+        "4763 2023-10-03: unresolved corporate action (share change or missing exchange reference)",
+        "4763 2024-09-12: unresolved corporate action (share change or missing exchange reference)",
+        "4763 2025-06-19: missing raw bar without verified status",
+        "4763 2025-06-20: missing raw bar without verified status",
+        "4763 2025-06-23: missing raw bar without verified status",
+        "4763 2025-06-24: missing raw bar without verified status",
+        "4763 2025-06-25: missing raw bar without verified status",
+        "4763 2025-06-26: missing raw bar without verified status",
+        "4763 2025-06-27: missing raw bar without verified status",
+        "4763 2025-06-30: OHLC beyond bounds 797/973"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2024-01-29": [
+          "4763 2023-10-03: unresolved corporate action (share change or missing exchange reference)",
+          "4763 2024-09-12: unresolved corporate action (share change or missing exchange reference)",
+          "4763 2025-06-19: missing raw bar without verified status",
+          "4763 2025-06-20: missing raw bar without verified status",
+          "4763 2025-06-23: missing raw bar without verified status",
+          "4763 2025-06-24: missing raw bar without verified status",
+          "4763 2025-06-25: missing raw bar without verified status",
+          "4763 2025-06-26: missing raw bar without verified status",
+          "4763 2025-06-27: missing raw bar without verified status",
+          "4763 2025-06-30: OHLC beyond bounds 797/973"
+        ]
+      },
+      "result": "excluded"
     },
     "4904": {
       "anchors": [
@@ -4421,10 +5667,34 @@
           "venue_rank": 20
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '4904', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "306062911.7",
+      "counts": {
+        "actions": 12,
+        "bars": 2903,
+        "benchmark": 2904,
+        "flows": 2902,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "4904"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2891,
+        "reviewed_open_reference": 12
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "a5d0f46cb42b1b89cc5a"
     },
     "4908": {
       "anchors": [
@@ -4492,10 +5762,34 @@
           "venue_rank": 22
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '4915', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "623390021.05",
+      "counts": {
+        "actions": 12,
+        "bars": 2903,
+        "benchmark": 2904,
+        "flows": 2903,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "4915"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2891,
+        "reviewed_open_reference": 12
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "d4f5b5fd0a71205500ca"
     },
     "4919": {
       "anchors": [
@@ -4519,14 +5813,10 @@
       "average_turnover": "209213787.65",
       "qualified_at": "2018-01-29",
       "reason": [
-        "4919 2019-09-10: unresolved corporate action (share change or missing exchange reference)",
-        "4919 2020-10-28: unresolved corporate action (share change or missing exchange reference)",
         "4919 2019-11-29: published spread implies a different opening reference"
       ],
       "rejected_anchors": {
         "2018-01-29": [
-          "4919 2019-09-10: unresolved corporate action (share change or missing exchange reference)",
-          "4919 2020-10-28: unresolved corporate action (share change or missing exchange reference)",
           "4919 2019-11-29: published spread implies a different opening reference"
         ]
       },
@@ -4603,7 +5893,6 @@
       "average_turnover": "2107596843.6",
       "qualified_at": "2021-01-29",
       "reason": [
-        "4961 2021-07-14: unresolved corporate action (share change or missing exchange reference)",
         "4961 2023-09-18: unresolved corporate action (share change or missing exchange reference)",
         "4961 2023-09-07: missing raw bar without verified status",
         "4961 2023-09-08: missing raw bar without verified status",
@@ -4616,7 +5905,6 @@
       ],
       "rejected_anchors": {
         "2021-01-29": [
-          "4961 2021-07-14: unresolved corporate action (share change or missing exchange reference)",
           "4961 2023-09-18: unresolved corporate action (share change or missing exchange reference)",
           "4961 2023-09-07: missing raw bar without verified status",
           "4961 2023-09-08: missing raw bar without verified status",
@@ -4704,10 +5992,35 @@
           "venue_rank": 21
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '4976', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1729556993.6",
+      "counts": {
+        "actions": 1,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 0,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '4976', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "4976"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1675,
+        "reviewed_open_reference": 1
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "4b09832cdac107cd254c"
     },
     "5223": {
       "anchors": [
@@ -4769,10 +6082,29 @@
           "venue_rank": 23
         }
       ],
+      "average_turnover": "223481604.85",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '5264', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "5264 2020-08-14: published spread implies a different opening reference",
+        "5264 2021-01-07: missing raw bar without verified status",
+        "5264 2021-01-08: missing raw bar without verified status",
+        "5264 2021-01-11: missing raw bar without verified status",
+        "5264 2021-01-12: missing raw bar without verified status",
+        "5264 2021-01-13: missing raw bar without verified status",
+        "5264 2021-01-14: missing raw bar without verified status"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "5264 2020-08-14: published spread implies a different opening reference",
+          "5264 2021-01-07: missing raw bar without verified status",
+          "5264 2021-01-08: missing raw bar without verified status",
+          "5264 2021-01-11: missing raw bar without verified status",
+          "5264 2021-01-12: missing raw bar without verified status",
+          "5264 2021-01-13: missing raw bar without verified status",
+          "5264 2021-01-14: missing raw bar without verified status"
+        ]
+      },
+      "result": "excluded"
     },
     "5269": {
       "anchors": [
@@ -4809,10 +6141,35 @@
           "venue_rank": 22
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '5269', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1819123229.75",
+      "counts": {
+        "actions": 7,
+        "bars": 1649,
+        "benchmark": 1650,
+        "flows": 1649,
+        "index": 1650,
+        "sessions": 1650
+      },
+      "crosscheck": {
+        "matches": 2,
+        "mismatches": []
+      },
+      "first_clean_warmup_session": "2020-02-25",
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "5269"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1642,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "8c3007375d880137263c"
     },
     "5274": {
       "anchors": [
@@ -4915,10 +6272,34 @@
           "venue_rank": 17
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '5425', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "400374310.85",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "5425"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "55998e9d9e1386947212"
     },
     "5426": {
       "anchors": [
@@ -4986,10 +6367,35 @@
           "venue_rank": 16
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '5439', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "188529681.85",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 0,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '5439', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "5439"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "1bbd4a86295dfddb7c7b"
     },
     "5466": {
       "anchors": [
@@ -5011,9 +6417,9 @@
         }
       ],
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '5466', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "未通過收盤 15 元、20 日均額 5,000 萬元或近 20 交易日缺價"
       ],
-      "result": "deferred"
+      "result": "excluded"
     },
     "5474": {
       "anchors": [
@@ -5034,10 +6440,17 @@
           "venue_rank": 20
         }
       ],
+      "average_turnover": "90015960.75",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '5474', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "5474 2021-08-20: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "5474 2021-08-20: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "5505": {
       "anchors": [
@@ -5173,10 +6586,35 @@
           "venue_rank": 25
         }
       ],
+      "average_turnover": "619474756.7",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '5871', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "5871 2018-07-31: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2019-07-31: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2020-06-23: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2020-08-13: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2021-08-05: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2022-06-22: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2023-08-01: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2024-07-18: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2025-07-30: unresolved corporate action (share change or missing exchange reference)",
+        "5871 2026-07-29: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "5871 2018-07-31: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2019-07-31: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2020-06-23: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2020-08-13: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2021-08-05: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2022-06-22: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2023-08-01: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2024-07-18: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2025-07-30: unresolved corporate action (share change or missing exchange reference)",
+          "5871 2026-07-29: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "6121": {
       "anchors": [
@@ -5197,10 +6635,39 @@
           "venue_rank": 22
         }
       ],
+      "average_turnover": "152126411.85",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6121', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "6121 2017-09-28: unresolved corporate action (share change or missing exchange reference)",
+        "6121 2017-09-14: missing raw bar without verified status",
+        "6121 2017-09-15: missing raw bar without verified status",
+        "6121 2017-09-18: missing raw bar without verified status",
+        "6121 2017-09-19: missing raw bar without verified status",
+        "6121 2017-09-20: missing raw bar without verified status",
+        "6121 2017-09-21: missing raw bar without verified status",
+        "6121 2017-09-22: missing raw bar without verified status",
+        "6121 2017-09-25: missing raw bar without verified status",
+        "6121 2017-09-26: missing raw bar without verified status",
+        "6121 2017-09-27: missing raw bar without verified status",
+        "6121 2017-09-28: OHLC beyond bounds 96.30/117.50"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "6121 2017-09-28: unresolved corporate action (share change or missing exchange reference)",
+          "6121 2017-09-14: missing raw bar without verified status",
+          "6121 2017-09-15: missing raw bar without verified status",
+          "6121 2017-09-18: missing raw bar without verified status",
+          "6121 2017-09-19: missing raw bar without verified status",
+          "6121 2017-09-20: missing raw bar without verified status",
+          "6121 2017-09-21: missing raw bar without verified status",
+          "6121 2017-09-22: missing raw bar without verified status",
+          "6121 2017-09-25: missing raw bar without verified status",
+          "6121 2017-09-26: missing raw bar without verified status",
+          "6121 2017-09-27: missing raw bar without verified status",
+          "6121 2017-09-28: OHLC beyond bounds 96.30/117.50"
+        ]
+      },
+      "result": "excluded"
     },
     "6123": {
       "anchors": [
@@ -5221,10 +6688,19 @@
           "venue_rank": 21
         }
       ],
+      "average_turnover": "80026189.7",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6123', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "6123 2017-08-02: unresolved corporate action (share change or missing exchange reference)",
+        "6123 2019-07-15: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "6123 2017-08-02: unresolved corporate action (share change or missing exchange reference)",
+          "6123 2019-07-15: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "6138": {
       "anchors": [
@@ -5245,10 +6721,31 @@
           "venue_rank": 19
         }
       ],
+      "average_turnover": "107221676.5",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6138', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "6138 2018-10-01: unresolved corporate action (share change or missing exchange reference)",
+        "6138 2018-09-20: missing raw bar without verified status",
+        "6138 2018-09-21: missing raw bar without verified status",
+        "6138 2018-09-25: missing raw bar without verified status",
+        "6138 2018-09-26: missing raw bar without verified status",
+        "6138 2018-09-27: missing raw bar without verified status",
+        "6138 2018-09-28: missing raw bar without verified status",
+        "6138 2018-10-01: OHLC beyond bounds 48.25/58.90"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "6138 2018-10-01: unresolved corporate action (share change or missing exchange reference)",
+          "6138 2018-09-20: missing raw bar without verified status",
+          "6138 2018-09-21: missing raw bar without verified status",
+          "6138 2018-09-25: missing raw bar without verified status",
+          "6138 2018-09-26: missing raw bar without verified status",
+          "6138 2018-09-27: missing raw bar without verified status",
+          "6138 2018-09-28: missing raw bar without verified status",
+          "6138 2018-10-01: OHLC beyond bounds 48.25/58.90"
+        ]
+      },
+      "result": "excluded"
     },
     "6150": {
       "anchors": [
@@ -5290,7 +6787,7 @@
         "actions": 3,
         "bars": 1676,
         "benchmark": 1677,
-        "flows": 0,
+        "flows": 1673,
         "index": 1677,
         "sessions": 1677
       },
@@ -5298,7 +6795,6 @@
         "matches": 1,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '6150', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2021-02-01",
         "known_at": "2021-01-29T21:30:00",
@@ -5317,7 +6813,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "58ace7321d154c2cfccc"
+      "snapshot": "7b81b6ce3ccb299efb0b"
     },
     "6176": {
       "anchors": [
@@ -5338,10 +6834,33 @@
           "venue_rank": 29
         }
       ],
+      "average_turnover": "311948987.8",
+      "qualified_at": "2018-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6176', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
+        "6176 2026-08-24: unresolved corporate action (share change or missing exchange reference)",
+        "6176 2026-08-13: missing raw bar without verified status",
+        "6176 2026-08-14: missing raw bar without verified status",
+        "6176 2026-08-17: missing raw bar without verified status",
+        "6176 2026-08-18: missing raw bar without verified status",
+        "6176 2026-08-19: missing raw bar without verified status",
+        "6176 2026-08-20: missing raw bar without verified status",
+        "6176 2026-08-21: missing raw bar without verified status",
+        "6176 2026-08-24: OHLC beyond bounds 73.20/89.40"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2018-01-29": [
+          "6176 2026-08-24: unresolved corporate action (share change or missing exchange reference)",
+          "6176 2026-08-13: missing raw bar without verified status",
+          "6176 2026-08-14: missing raw bar without verified status",
+          "6176 2026-08-17: missing raw bar without verified status",
+          "6176 2026-08-18: missing raw bar without verified status",
+          "6176 2026-08-19: missing raw bar without verified status",
+          "6176 2026-08-20: missing raw bar without verified status",
+          "6176 2026-08-21: missing raw bar without verified status",
+          "6176 2026-08-24: OHLC beyond bounds 73.20/89.40"
+        ]
+      },
+      "result": "excluded"
     },
     "6180": {
       "anchors": [
@@ -5362,10 +6881,34 @@
           "venue_rank": 17
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6180', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1305329848.7",
+      "counts": {
+        "actions": 9,
+        "bars": 2410,
+        "benchmark": 2411,
+        "flows": 2408,
+        "index": 2411,
+        "sessions": 2411
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "6180"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2401,
+        "reviewed_open_reference": 9
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "4da92b62132e94c2caea"
     },
     "6182": {
       "anchors": [
@@ -5433,10 +6976,35 @@
           "venue_rank": 20
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6187', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "985803619.85",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 0,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '6187', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "6187"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "5d78feb22324647cbd84"
     },
     "6202": {
       "anchors": [
@@ -5457,10 +7025,34 @@
           "venue_rank": 21
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6202', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "179204246.1",
+      "counts": {
+        "actions": 9,
+        "bars": 2410,
+        "benchmark": 2411,
+        "flows": 2408,
+        "index": 2411,
+        "sessions": 2411
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "6202"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2401,
+        "reviewed_open_reference": 9
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "703272fd46f0894ec5b8"
     },
     "6220": {
       "anchors": [
@@ -5481,10 +7073,35 @@
           "venue_rank": 17
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6220', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "63139240.6",
+      "counts": {
+        "actions": 13,
+        "bars": 2902,
+        "benchmark": 2904,
+        "flows": 0,
+        "index": 2904,
+        "sessions": 2904
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '6220', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2015-02-02",
+        "known_at": "2015-01-30T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "6220"
+      },
+      "qualified_at": "2015-01-30",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2889,
+        "reviewed_open_reference": 13
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "ab9d727e11acbde19de7"
     },
     "6229": {
       "anchors": [
@@ -5505,10 +7122,34 @@
           "venue_rank": 13
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6229', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "71305070.9",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 929,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "6229"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "2c55366671461a39b9d7"
     },
     "6237": {
       "anchors": [
@@ -5576,10 +7217,34 @@
           "venue_rank": 27
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6239', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1187315000.75",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "6239"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "961c97ce0d1e0890567d"
     },
     "6244": {
       "anchors": [
@@ -5649,10 +7314,35 @@
           "venue_rank": 18
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6269', 'start_date': '2017-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "491098231.7",
+      "counts": {
+        "actions": 7,
+        "bars": 2273,
+        "benchmark": 2274,
+        "flows": 2273,
+        "index": 2274,
+        "sessions": 2274
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "first_clean_warmup_session": "2017-08-04",
+      "membership": {
+        "first_session": "2018-01-30",
+        "known_at": "2018-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "6269"
+      },
+      "qualified_at": "2018-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 2266,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "1d9e1a02ea39b40b2e59"
     },
     "6274": {
       "anchors": [
@@ -5673,10 +7363,34 @@
           "venue_rank": 16
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6274', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1087852022.9",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "6274"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "0ba7cd4658d4b1d77aff"
     },
     "6279": {
       "anchors": [
@@ -5786,10 +7500,27 @@
           "venue_rank": 29
         }
       ],
+      "average_turnover": "1378442747.15",
+      "qualified_at": "2021-01-29",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6415', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
+        "6415 2022-07-06: missing raw bar without verified status",
+        "6415 2022-07-07: missing raw bar without verified status",
+        "6415 2022-07-08: missing raw bar without verified status",
+        "6415 2022-07-11: missing raw bar without verified status",
+        "6415 2022-07-12: missing raw bar without verified status",
+        "6415 2022-07-13: OHLC beyond bounds 2240/2730"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2021-01-29": [
+          "6415 2022-07-06: missing raw bar without verified status",
+          "6415 2022-07-07: missing raw bar without verified status",
+          "6415 2022-07-08: missing raw bar without verified status",
+          "6415 2022-07-11: missing raw bar without verified status",
+          "6415 2022-07-12: missing raw bar without verified status",
+          "6415 2022-07-13: OHLC beyond bounds 2240/2730"
+        ]
+      },
+      "result": "excluded"
     },
     "6456": {
       "anchors": [
@@ -5967,10 +7698,34 @@
           "venue_rank": 18
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6510', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1034819831.95",
+      "counts": {
+        "actions": 7,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 1676,
+        "index": 1677,
+        "sessions": 1677
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "6510"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1669,
+        "reviewed_open_reference": 7
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "405b0821d5b5ed030d9b"
     },
     "6531": {
       "anchors": [
@@ -6012,7 +7767,7 @@
         "actions": 4,
         "bars": 947,
         "benchmark": 948,
-        "flows": 0,
+        "flows": 947,
         "index": 948,
         "sessions": 948
       },
@@ -6020,7 +7775,6 @@
         "matches": 1,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '6531', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2024-01-30",
         "known_at": "2024-01-29T21:30:00",
@@ -6045,7 +7799,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "c5d76fa249498a6c6813"
+      "snapshot": "e40f684d0372da24cf81"
     },
     "6533": {
       "anchors": [
@@ -6067,18 +7821,34 @@
         }
       ],
       "average_turnover": "2593760934.9",
-      "qualified_at": "2021-01-29",
-      "reason": [
-        "6533 2025-10-07: unresolved corporate action (share change or missing exchange reference)",
-        "6533 2026-09-07: unresolved corporate action (share change or missing exchange reference)"
-      ],
-      "rejected_anchors": {
-        "2021-01-29": [
-          "6533 2025-10-07: unresolved corporate action (share change or missing exchange reference)",
-          "6533 2026-09-07: unresolved corporate action (share change or missing exchange reference)"
-        ]
+      "counts": {
+        "actions": 6,
+        "bars": 1676,
+        "benchmark": 1677,
+        "flows": 0,
+        "index": 1677,
+        "sessions": 1677
       },
-      "result": "excluded"
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '6533', 'start_date': '2020-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2021-02-01",
+        "known_at": "2021-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "6533"
+      },
+      "qualified_at": "2021-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 1670,
+        "reviewed_open_reference": 6
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "9bf7405b6e8d1adf3c17"
     },
     "6546": {
       "anchors": [
@@ -6210,10 +7980,33 @@
           "venue_rank": 25
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6695', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "2171091380.1",
+      "counts": {
+        "actions": 0,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 945,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "6695"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 947
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "da27163e04a54bab9840"
     },
     "6732": {
       "anchors": [
@@ -6234,10 +8027,34 @@
           "venue_rank": 17
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '6732', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "252929664.6",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "6732"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "3e22ea39db2390490183"
     },
     "8044": {
       "anchors": [
@@ -6460,10 +8277,34 @@
           "venue_rank": 14
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '8085', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "315123544.4",
+      "counts": {
+        "actions": 1,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes",
+        "symbol": "8085"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 946,
+        "reviewed_open_reference": 1
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "a751b997ef8b0cddbdf2"
     },
     "8096": {
       "anchors": [
@@ -6489,7 +8330,7 @@
         "actions": 2,
         "bars": 796,
         "benchmark": 797,
-        "flows": 0,
+        "flows": 796,
         "index": 797,
         "sessions": 797
       },
@@ -6498,7 +8339,6 @@
         "mismatches": []
       },
       "first_clean_warmup_session": "2023-08-23",
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '8096', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2024-01-30",
         "known_at": "2024-01-29T21:30:00",
@@ -6513,7 +8353,7 @@
       },
       "rejected_anchors": {},
       "result": "accepted",
-      "snapshot": "e6718bff49434a480495"
+      "snapshot": "c6819c94d92fb3563209"
     },
     "8109": {
       "anchors": [
@@ -6534,10 +8374,19 @@
           "venue_rank": 18
         }
       ],
+      "average_turnover": "63690104.15",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '8109', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "8109 2017-07-03: unresolved corporate action (share change or missing exchange reference)",
+        "8109 2019-07-26: unresolved corporate action (share change or missing exchange reference)"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "8109 2017-07-03: unresolved corporate action (share change or missing exchange reference)",
+          "8109 2019-07-26: unresolved corporate action (share change or missing exchange reference)"
+        ]
+      },
+      "result": "excluded"
     },
     "8150": {
       "anchors": [
@@ -6558,10 +8407,37 @@
           "venue_rank": 25
         }
       ],
+      "average_turnover": "119658090.35",
+      "qualified_at": "2015-01-30",
       "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '8150', 'start_date': '2015-01-01', 'end_date': '2026-12-03'}"
+        "8150 2018-10-18: unresolved corporate action (share change or missing exchange reference)",
+        "8150 2018-10-26: unresolved corporate action (share change or missing exchange reference)",
+        "8150 2016-01-22: published spread implies a different opening reference",
+        "8150 2016-12-01: published spread implies a different opening reference",
+        "8150 2018-10-18: missing raw bar without verified status",
+        "8150 2018-10-19: missing raw bar without verified status",
+        "8150 2018-10-22: missing raw bar without verified status",
+        "8150 2018-10-23: missing raw bar without verified status",
+        "8150 2018-10-24: missing raw bar without verified status",
+        "8150 2018-10-25: missing raw bar without verified status",
+        "8150 2018-10-26: published spread implies a different opening reference"
       ],
-      "result": "deferred"
+      "rejected_anchors": {
+        "2015-01-30": [
+          "8150 2018-10-18: unresolved corporate action (share change or missing exchange reference)",
+          "8150 2018-10-26: unresolved corporate action (share change or missing exchange reference)",
+          "8150 2016-01-22: published spread implies a different opening reference",
+          "8150 2016-12-01: published spread implies a different opening reference",
+          "8150 2018-10-18: missing raw bar without verified status",
+          "8150 2018-10-19: missing raw bar without verified status",
+          "8150 2018-10-22: missing raw bar without verified status",
+          "8150 2018-10-23: missing raw bar without verified status",
+          "8150 2018-10-24: missing raw bar without verified status",
+          "8150 2018-10-25: missing raw bar without verified status",
+          "8150 2018-10-26: published spread implies a different opening reference"
+        ]
+      },
+      "result": "excluded"
     },
     "8210": {
       "anchors": [
@@ -6582,10 +8458,34 @@
           "venue_rank": 19
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '8210', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "2408132692.75",
+      "counts": {
+        "actions": 4,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 947,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "8210"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 943,
+        "reviewed_open_reference": 4
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "9d3503a237e6e7287838"
     },
     "8227": {
       "anchors": [
@@ -6690,7 +8590,7 @@
         "actions": 15,
         "bars": 2410,
         "benchmark": 2411,
-        "flows": 1703,
+        "flows": 2410,
         "index": 2411,
         "sessions": 2411
       },
@@ -6698,7 +8598,6 @@
         "matches": 2,
         "mismatches": []
       },
-      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '8299', 'start_date': '2024-01-01', 'end_date': '2026-12-03'}",
       "membership": {
         "first_session": "2018-01-30",
         "known_at": "2018-01-29T21:30:00",
@@ -6718,7 +8617,7 @@
         ]
       },
       "result": "accepted",
-      "snapshot": "6b4e1bf5d9c5ff50faaf"
+      "snapshot": "c0cee913ee7c1966518a"
     },
     "8358": {
       "anchors": [
@@ -6849,48 +8748,128 @@
           "venue_rank": 21
         }
       ],
-      "reason": [
-        "Missing cached request {'dataset': 'TaiwanStockPrice', 'data_id': '9958', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}"
-      ],
-      "result": "deferred"
+      "average_turnover": "1488333008.4",
+      "counts": {
+        "actions": 5,
+        "bars": 947,
+        "benchmark": 948,
+        "flows": 0,
+        "index": 948,
+        "sessions": 948
+      },
+      "crosscheck": {
+        "matches": 1,
+        "mismatches": []
+      },
+      "flow_issue": "Missing cached request {'dataset': 'TaiwanStockInstitutionalInvestorsBuySell', 'data_id': '9958', 'start_date': '2022-01-01', 'end_date': '2026-12-03'}",
+      "membership": {
+        "first_session": "2024-01-30",
+        "known_at": "2024-01-29T21:30:00",
+        "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX",
+        "symbol": "9958"
+      },
+      "qualified_at": "2024-01-29",
+      "reason": [],
+      "reference_sources": {
+        "previous_close": 942,
+        "reviewed_open_reference": 5
+      },
+      "rejected_anchors": {},
+      "result": "accepted",
+      "snapshot": "c183edb9823da705349c"
     }
   },
   "errors": {},
   "newly_added": [
+    "1513",
+    "1565",
+    "1590",
+    "2059",
+    "2105",
+    "2301",
+    "2313",
     "2328",
     "2337",
+    "2344",
+    "2345",
+    "2353",
+    "2354",
     "2368",
     "2376",
     "2377",
+    "2383",
     "2401",
+    "2408",
+    "2421",
+    "2481",
+    "2492",
     "2603",
+    "2609",
     "2618",
     "3017",
+    "3035",
+    "3059",
     "3105",
+    "3176",
+    "3189",
+    "3228",
     "3231",
+    "3260",
+    "3289",
     "3323",
     "3324",
+    "3360",
+    "3362",
     "3374",
+    "3376",
+    "3406",
     "3443",
+    "3504",
+    "3529",
     "3661",
+    "3693",
+    "3694",
     "3711",
+    "3715",
     "4721",
+    "4739",
+    "4904",
     "4908",
+    "4915",
+    "4976",
+    "5269",
+    "5425",
     "5426",
+    "5439",
     "6150",
+    "6180",
     "6182",
+    "6187",
+    "6202",
+    "6220",
+    "6229",
     "6237",
+    "6239",
+    "6269",
+    "6274",
     "6456",
     "6462",
     "6488",
+    "6510",
     "6531",
+    "6533",
     "6546",
+    "6695",
+    "6732",
     "8046",
     "8054",
+    "8085",
     "8096",
+    "8210",
     "8227",
     "8299",
-    "8358"
+    "8358",
+    "9958"
   ],
   "original_44": [
     "1216",
@@ -6939,9 +8918,311 @@
     "5483"
   ],
   "quota": {
-    "reason": "FinMind returned HTTP 402; resume after the hourly quota resets",
-    "symbol": "3036"
+    "reason": "Local FinMind hourly quota exhausted. Cached requests can be resumed.",
+    "symbol": "2301"
   },
+  "reviewed_paid_rights": [
+    {
+      "announced_at": "2021-09-14T17:22:24",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "862.00",
+      "pay_date": null,
+      "reference": "971.00",
+      "session": "2021-09-23",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20210101&endDate=20211231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1590&T1=20210923&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "1590",
+      "upper": "1065.00"
+    },
+    {
+      "announced_at": "2026-06-12T16:50:41",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "232.00",
+      "pay_date": null,
+      "reference": "259.50",
+      "session": "2026-06-22",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260101&endDate=20261203&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2313&T1=20260622&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "2313",
+      "upper": "285.00"
+    },
+    {
+      "announced_at": "2023-10-05T16:00:12",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "25.25",
+      "pay_date": null,
+      "reference": "28.35",
+      "session": "2023-10-16",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20230101&endDate=20231231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2344&T1=20231016&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "2344",
+      "upper": "31.15"
+    },
+    {
+      "announced_at": "2024-06-25T17:48:42",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "22.80",
+      "pay_date": null,
+      "reference": "25.50",
+      "session": "2024-07-02",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20240101&endDate=20241231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2344&T1=20240702&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "2344",
+      "upper": "28.05"
+    },
+    {
+      "announced_at": "2026-02-09T14:55:52",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "131.50",
+      "pay_date": null,
+      "reference": "147.00",
+      "session": "2026-02-24",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260101&endDate=20261203&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2421&T1=20260224&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "2421",
+      "upper": "161.50"
+    },
+    {
+      "announced_at": "2024-03-05T15:48:56",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "324.50",
+      "pay_date": null,
+      "reference": "363.00",
+      "session": "2024-03-12",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20240101&endDate=20241231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=3035&T1=20240312&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3035",
+      "upper": "399.00"
+    },
+    {
+      "announced_at": "2024-11-27T16:43:52",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "28.55",
+      "pay_date": null,
+      "reference": "32.20",
+      "session": "2024-12-04",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20240101&endDate=20241231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=3059&T1=20241204&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3059",
+      "upper": "35.40"
+    },
+    {
+      "announced_at": "2026-01-19T15:46:15",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "184.50",
+      "pay_date": null,
+      "reference": "214.00",
+      "session": "2026-01-26",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260101&endDate=20261203&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=3189&T1=20260126&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3189",
+      "upper": "235.00"
+    },
+    {
+      "announced_at": "2026-09-14T17:00:04",
+      "cash_per_old": "18.00773559",
+      "kind": "rights_offering",
+      "lower": "336.50",
+      "pay_date": "2026-10-23",
+      "reference": "378.50",
+      "session": "2026-09-21",
+      "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026%2F01%2F01&endDate=2026%2F12%2F03&response=json&code= | https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026%2F01%2F01&endDate=2026%2F12%2F03&response=json&code= | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3260",
+      "upper": "416.00"
+    },
+    {
+      "announced_at": "2024-07-23T15:28:21",
+      "cash_per_old": "4.0",
+      "kind": "rights_offering",
+      "lower": "198.00",
+      "pay_date": "2024-08-28",
+      "reference": "222.00",
+      "session": "2024-07-30",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20240101&endDate=20241231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=3376&T1=20240730&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3376",
+      "upper": "244.00"
+    },
+    {
+      "announced_at": "2019-10-28T16:06:36",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "395.00",
+      "pay_date": null,
+      "reference": "447.00",
+      "session": "2019-11-04",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20190101&endDate=20191231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=3406&T1=20191104&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3406",
+      "upper": "491.50"
+    },
+    {
+      "announced_at": "2024-08-16T16:04:06",
+      "cash_per_old": "10.0",
+      "kind": "rights_offering",
+      "lower": "343.00",
+      "pay_date": "2024-09-20",
+      "reference": "387.00",
+      "session": "2024-08-23",
+      "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2024%2F01%2F01&endDate=2024%2F12%2F31&response=json&code= | https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2024%2F01%2F01&endDate=2024%2F12%2F31&response=json&code= | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3693",
+      "upper": "425.50"
+    },
+    {
+      "announced_at": "2025-12-02T16:41:41",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "105.50",
+      "pay_date": null,
+      "reference": "117.00",
+      "session": "2025-12-09",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20250101&endDate=20251231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=3715&T1=20251209&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "3715",
+      "upper": "128.50"
+    },
+    {
+      "announced_at": "2018-11-06T17:43:20",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "80.30",
+      "pay_date": null,
+      "reference": "90.20",
+      "session": "2018-11-13",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20180101&endDate=20181231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=4739&T1=20181113&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "4739",
+      "upper": "99.20"
+    },
+    {
+      "announced_at": "2020-12-23T16:35:13",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "61.00",
+      "pay_date": null,
+      "reference": "69.80",
+      "session": "2020-12-30",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20200101&endDate=20201231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=4739&T1=20201230&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "4739",
+      "upper": "76.70"
+    },
+    {
+      "announced_at": "2021-10-14T14:58:31",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "110.50",
+      "pay_date": null,
+      "reference": "124.00",
+      "session": "2021-10-21",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20210101&endDate=20211231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=4739&T1=20211021&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "4739",
+      "upper": "136.00"
+    },
+    {
+      "announced_at": "2023-08-22T15:59:34",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "66.30",
+      "pay_date": null,
+      "reference": "74.30",
+      "session": "2023-08-29",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20230101&endDate=20231231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=4739&T1=20230829&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "4739",
+      "upper": "81.70"
+    },
+    {
+      "announced_at": "2025-12-11T17:32:56",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "60.10",
+      "pay_date": null,
+      "reference": "67.20",
+      "session": "2025-12-18",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20250101&endDate=20251231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=4739&T1=20251218&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "4739",
+      "upper": "73.90"
+    },
+    {
+      "announced_at": "2021-06-18T17:12:31",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "72.90",
+      "pay_date": null,
+      "reference": "84.30",
+      "session": "2021-06-25",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20210101&endDate=20211231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=4976&T1=20210625&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "4976",
+      "upper": "92.70"
+    },
+    {
+      "announced_at": "2021-08-04T15:46:02",
+      "cash_per_old": "2.5",
+      "kind": "rights_offering",
+      "lower": "60.40",
+      "pay_date": "2021-09-07",
+      "reference": "68.00",
+      "session": "2021-08-11",
+      "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2021%2F01%2F01&endDate=2021%2F12%2F31&code=&response=json | https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2021%2F01%2F01&endDate=2021%2F12%2F31&code=&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "5439",
+      "upper": "74.80"
+    },
+    {
+      "announced_at": "2024-07-10T17:16:32",
+      "cash_per_old": "1.47283335",
+      "kind": "rights_offering",
+      "lower": "231.00",
+      "pay_date": "2024-08-02",
+      "reference": "258.50",
+      "session": "2024-07-17",
+      "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2024%2F01%2F01&endDate=2024%2F12%2F31&response=json&code= | https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2024%2F01%2F01&endDate=2024%2F12%2F31&response=json&code= | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "6187",
+      "upper": "284.00"
+    },
+    {
+      "announced_at": "2022-07-04T15:11:22",
+      "cash_per_old": "0.12881482",
+      "kind": "rights_offering",
+      "lower": "20.70",
+      "pay_date": "2022-08-11",
+      "reference": "23.10",
+      "session": "2022-07-11",
+      "source": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2022%2F01%2F01&endDate=2022%2F12%2F31&code=&response=json | https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2022%2F01%2F01&endDate=2022%2F12%2F31&code=&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "6220",
+      "upper": "25.40"
+    },
+    {
+      "announced_at": "2025-09-26T17:24:53",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "266.50",
+      "pay_date": null,
+      "reference": "299.00",
+      "session": "2025-10-07",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20250101&endDate=20251231&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=6533&T1=20251007&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "6533",
+      "upper": "328.50"
+    },
+    {
+      "announced_at": "2026-08-31T17:08:29",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "230.50",
+      "pay_date": null,
+      "reference": "264.00",
+      "session": "2026-09-07",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260101&endDate=20261203&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=6533&T1=20260907&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "6533",
+      "upper": "290.00"
+    },
+    {
+      "announced_at": "2026-08-17T10:20:09",
+      "cash_per_old": "0.0",
+      "kind": "rights_offering",
+      "lower": "90.60",
+      "pay_date": null,
+      "reference": "102.00",
+      "session": "2026-08-24",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20260101&endDate=20261203&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=9958&T1=20260824&response=json | FinMind TaiwanStockDividend issuer filing",
+      "symbol": "9958",
+      "upper": "112.00"
+    }
+  ],
   "terminated": [
     "2833",
     "3474"
