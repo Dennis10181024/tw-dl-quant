@@ -11,11 +11,11 @@ import pandas as pd
 
 from data_collector.v3_macro_etf import CACHE, INTRADAY, odd_rows
 from data_collector.v32_universe import ARTIFACTS, DEV_END, FINAL, ROOT, load_json, merge_accepted
-from ml_dataset.ranking_dataset import _instrument, rolling
+from ml_dataset.ranking_dataset import _instrument, lagged, rolling, smooth
 from ml_dataset.ranking_dataset_v32 import load_bundle_v32, sha_file
 from models.train_v32 import BLEND, MODELS, RULE, require_universe
 from portfolio.ranking_audit import _evidence, audit_metrics, equal_weight_buy_hold
-from portfolio.v3_data import etf_market, execution_bars, proxy_execution_bars, rotation_atr, verified_market
+from portfolio.v3_data import etf_market, execution_bars, proxy_execution_bars, verified_market
 from portfolio.v3_evaluation import buy_hold, num, pct, table, write_markdown
 from portfolio.v3_odd_lot_engine import OddLotExecutor
 from portfolio.v32_portfolio import (
@@ -55,13 +55,19 @@ def market_inputs(cfg, stocks):
     states = slow_bear({d: float(stocks.index[d][0]) if d in stocks.index
                         and stocks.index[d][1] <= datetime.combine(d, cfg.signal.decision_time) else float("nan")
                         for d in stocks.calendar})
-    above = defaultdict(set)
+    above, atr = defaultdict(set), defaultdict(dict)
     for symbol in stocks.symbols:
-        close = _instrument(cfg, stocks, symbol)[0][3]
+        (_, high, low, close), _, _, _, scale, _ = _instrument(cfg, stocks, symbol)
         average = rolling(close, 120, np.mean)
         for index in np.flatnonzero(close > average):
             above[stocks.calendar[index]].add(symbol)
-    return states, rotation_atr(cfg, stocks), above
+        prior = lagged(close, 1)
+        true_range = np.fmax(high - low, np.maximum(abs(high - prior), abs(low - prior)))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            raw_atr = smooth(true_range, 20, 1 / 20) / scale
+        for day, value in zip(stocks.calendar, raw_atr, strict=True):
+            atr[day][symbol] = value
+    return states, atr, above
 
 
 def verified_archive(market, start, end):

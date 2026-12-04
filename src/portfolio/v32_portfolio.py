@@ -196,7 +196,8 @@ class V32Executor(OddLotExecutor):
                 self._set_weight(day, CORE, core, nav, "core_target", 0, force=changed, risk_scale=risk_scale)
             return
         names = set(weights) | (set(self.positions) - {CORE})
-        stock_value = sum((self.targets[s].notional if s in self.targets else self.value(s) for s in names), ZERO)
+        stock_value = sum((self.targets[s].shares * self.marks.get(s, ZERO) if s in self.targets else self.value(s)
+                           for s in names), ZERO)
         total_target = BEAR_WEIGHT if bear else ACTIVE_WEIGHT
         parked = max(ZERO, total_target - stock_value / nav)
         current = self.value(CORE) / nav

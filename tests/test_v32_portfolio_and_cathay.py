@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,6 +10,7 @@ from data_collector.v32_rights import paid_notice, reviewed_action
 from models.train_v32 import UniverseGate, legacy_only_fold, production_fold, require_universe
 from portfolio.v3_odd_lot_engine import CORE, INVERSE
 from portfolio import v32_evaluation
+from portfolio.v3_data import rotation_atr
 from portfolio.v32_evaluation import concentration, equal_weight_cathay, measure, random_scores
 from portfolio.v32_portfolio import (
     MODES, MarketClose, Regime, V32Executor, catastrophe_stop, cathay_config, replay, scheduled_rebalance,
@@ -144,6 +145,19 @@ def test_catastrophe_stop_fixed_floor_or_volatility():
     assert catastrophe_stop(dec(100), dec(100), dec(21)) is None
 
 
+def test_full_active_parks_cash_when_top_ranked_stock_cannot_buy_one_share():
+    cfg, market, bars = fixture(3)
+    for day in market.calendar:
+        bars[day, "2330"] = Bar(*([dec(4595)] * 4), 1000, dec(4_595_000), dec(4595))
+    days = market.calendar
+    states = slow_bear(dict.fromkeys(days, 100.))
+    scores = {days[0]: dict(zip(NAMES, reversed(range(len(NAMES))), strict=True))}
+    executor = replay(cfg, market, bars, states, scores, {}, {}, days[0], days[-1], mode=MODES[3], anchor=0)
+    assert "2330" not in executor.positions
+    assert 0 < executor.positions[CORE].remaining < 30
+    assert executor.result.equity[-1].buying_power < 1000
+
+
 def test_drawdown_guard_halves_new_targets_without_repeated_daily_topups():
     cfg, market, bars = fixture(6)
     days = market.calendar
@@ -247,7 +261,11 @@ def test_evaluation_report_smoke_with_in_memory_synthetic_inputs(tmp_path, monke
 
 
 def test_real_market_entry_points_apply_the_date_cap_once(monkeypatch):
-    _, stocks, _ = fixture(10)
+    _, stocks, bars = fixture(30)
+    for i, day in enumerate(stocks.calendar):
+        p = dec(100 + i)
+        bars[day, "2330"] = Bar(p, p + 1, p - 2, p, 1000, 1000 * p, p,
+                                available_at=datetime.combine(day, time(17, 30)))
     base = load_config(Path("configs/phase1.toml"))
     monkeypatch.setattr(v32_evaluation, "verified_market", lambda: (base, stocks))
     monkeypatch.setattr(v32_evaluation, "merge_accepted", lambda market, _: market)
@@ -255,6 +273,7 @@ def test_real_market_entry_points_apply_the_date_cap_once(monkeypatch):
     states, atr, _ = v32_evaluation.market_inputs(cfg, market)
     latest = market.calendar[-1]
     assert latest in states and latest in atr
+    assert atr[latest]["2330"] == rotation_atr(base, stocks)[latest]["2330"] == pytest.approx(3)
     executable = cathay_config(cfg, latest, 10_000)
     assert executable.admits_session(latest)
     assert not executable.admits_session(latest + timedelta(days=1))
