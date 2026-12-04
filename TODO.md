@@ -31,3 +31,16 @@
 | 比較與穩健性 | PASS | 四個排名策略均未超越 B0 或 B1。已完成 10／20／30 bps、區塊重抽樣及 DSR。 [Phase 2 報告](artifacts/development/v2_ranking_report.md) |
 | Colab 可攜流程 | LOCAL PASS | 本機用相同共享程式訓練及回放，已檢查封裝與診斷圖。雲端執行尚未驗證。 |
 | 正式樣本外回放 | SEALED | 2024-01-01 起維持封存。 |
+
+## Phase 2.5｜60 日排名與整張雙軌回測
+
+| 工作包 | 狀態 | 結果與待處理項目 |
+|---|---|---|
+| 月營收點時資料 | PASS | 44 檔、4,998 筆，次月 10 日之後第一個交易日才可用。2330 兩個月的金額與 MOPS 一致。2023-12 的來源索引在 2024 年，整月留在封存區段。 [資料驗收](artifacts/verification/revenue_data_quality.md) |
+| 60 日目標與宏觀特徵 | PASS | 16,189 列、15,611 筆有效標籤。五折按標籤結束日 purge 並隔 60 個交易日。市場特徵尺度只以訓練日擬合。 |
+| 模型與集成 | PASS | LightGBM、TCN、GRU 完成五折三種子，並比較 R2、50/50 排名集成。TCN 和 GRU 使用本機 RTX 5070。 |
+| 3M／10M 整張回放 | PASS | DL2_v25 在 300 萬組淨報酬最高（+87.9414%），ENS1_v25 在 1,000 萬組最高（+92.4767%）。兩組最高都低於 B0、B1。各軌完成 100 種子與三檔成本敏感度。 [回測](artifacts/development/v25_ranking_report.md) · [整張稽核](artifacts/development/v25_lot_audit.md) |
+| 回歸與反洩漏 | PASS | 89 項測試全數通過。 [測試紀錄](artifacts/verification/pytest.txt) |
+| Colab 輸入與 notebook | LOCAL PASS | 從 Phase 2.5 輸入 ZIP 解壓、在本機 CUDA 執行 notebook 各程式碼單元，OOF 與訓練紀錄雜湊均一致。雲端執行尚未驗證。 |
+| Gemini 審查 | READY | 使用 `scripts/package_phase25_review.py` 從本機提交封裝報告、驗收紀錄與原始碼。 |
+| 樣本外與外推 | SEALED | 2024-01-01 起維持封存。月營收原始申報版本與較晚更正未逐筆查證。 |

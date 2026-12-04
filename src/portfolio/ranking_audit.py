@@ -132,20 +132,20 @@ def deflated_sharpe(returns, threshold):
     return float(norm.cdf((sharpe - threshold) * sqrt((len(returns) - 1) / variance))) if variance > 0 else None
 
 
-def _predictions(path, data, folds, meta):
+def _predictions(path, data, folds, meta, *, names=MODEL_NAMES, model_version=MODEL_VERSION):
     table = pq.ParquetFile(path).read()
     headers = table.schema.metadata or {}
-    if headers.get(b"bundle_sha256") != meta["bundle_sha256"].encode() or headers.get(b"model_version") != MODEL_VERSION.encode():
+    if headers.get(b"bundle_sha256") != meta["bundle_sha256"].encode() or headers.get(b"model_version") != model_version.encode():
         raise ValueError("Prediction file does not match the frozen data or model version")
-    predictions = {name: {} for name in MODEL_NAMES}
+    predictions = {name: {} for name in names}
     expected = {(date.fromisoformat(data["dates"][data["signal_index"][row]]),
                  str(data["symbols"][data["symbol_index"][row]])): fold["year"]
                 for fold in folds for row in fold["predict"]}
     for row in table.to_pylist():
         key = row["signal_date"], row["symbol"]
-        if expected.pop(key, None) != row["fold"] or not all(np.isfinite(row[n]) for n in MODEL_NAMES):
+        if expected.pop(key, None) != row["fold"] or not all(np.isfinite(row[n]) for n in names):
             raise ValueError(f"Invalid or duplicate OOF row {key}")
-        for name in MODEL_NAMES:
+        for name in names:
             predictions[name].setdefault(key[0], {})[key[1]] = row[name]
     if expected:
         raise ValueError("OOF prediction rows are missing")

@@ -17,10 +17,14 @@ from torch.nn import functional as F
 from torch.nn.utils.parametrizations import weight_norm
 
 from ml_dataset.ranking_dataset import LENGTH, SEQ, TAB, load_bundle
+from ml_dataset.ranking_dataset import percentile_rank
+from ml_dataset.ranking_dataset_v25 import MACRO_SLICE, REVENUE_SLICE, load_bundle_v25
 
 
 MODEL_NAMES = ("ML1", "DL1", "DL2")
 MODEL_VERSION = "phase2-ranking-v1"
+V25_NAMES = ("ML1_v25", "DL1_v25", "DL2_v25")
+V25_VERSION = "phase25-ranking-v1"
 
 
 @dataclass(frozen=True)
@@ -175,24 +179,43 @@ def ranking_summary(daily):
                 spread=stats("spread")[0])
 
 
-def _tree_fold(data, table, fold, training):
+def _tree_fold(data, table, fold, training, *, ranker=False):
     import lightgbm as lgb
 
     train, val, predict = (np.asarray(fold[key]) for key in ("train", "validation", "predict"))
     y = data["y_rank"]
+    if ranker:
+        grades = np.zeros(len(y), dtype=np.int32)
+        labelled = np.isfinite(y)
+        grades[labelled] = np.round(y[labelled] * 15).astype(np.int32)
+        groups = {key: list(map(len, grouped_indices(data, rows))) for key, rows in
+                  (("train", train), ("validation", val))}
+        target = grades
+        objective = dict(objective="lambdarank", metric="ndcg", eval_at=[8])
+        metric = "ndcg@8"
+    else:
+        target = y
+        groups = dict(train=None, validation=None)
+        objective = dict(objective="regression", metric="l2")
+        metric = "l2"
     predictions, curves = [], []
     checkpoints = sorted(set(range(10, training.rounds + 1, 10)) | {training.rounds})
     for seed in training.seeds:
         progress = {}
-        booster = lgb.train(dict(objective="regression", metric="l2", learning_rate=0.035, num_leaves=15,
+        training_set = lgb.Dataset(table[train], label=target[train], group=groups["train"])
+        validation_set = lgb.Dataset(table[val], label=target[val], group=groups["validation"])
+        booster = lgb.train(dict(**objective, learning_rate=0.035, num_leaves=15,
                                  min_data_in_leaf=50, feature_fraction=0.8, bagging_fraction=0.85,
                                  bagging_freq=1, lambda_l2=2, seed=seed, num_threads=4,
                                  deterministic=True, force_col_wise=True, verbosity=-1),
-                            lgb.Dataset(table[train], label=y[train]), num_boost_round=training.rounds,
-                            valid_sets=[lgb.Dataset(table[train], label=y[train]), lgb.Dataset(table[val], label=y[val])],
+                            training_set, num_boost_round=training.rounds,
+                            valid_sets=[training_set, validation_set],
                             valid_names=["train", "validation"], callbacks=[lgb.record_evaluation(progress)])
         predictions.append(booster.predict(table[predict], num_threads=4))
-        curves.append([(progress["train"]["l2"][step - 1], progress["validation"]["l2"][step - 1],
+        train_curve, val_curve = (np.asarray(progress[name][metric]) for name in ("train", "validation"))
+        if ranker:
+            train_curve, val_curve = 1 - train_curve, 1 - val_curve
+        curves.append([(train_curve[step - 1], val_curve[step - 1],
                         booster.predict(table[val], num_iteration=step, num_threads=4)) for step in checkpoints])
     diagnostics = _curve(data, val, checkpoints, curves)
     training_loss = np.mean([c[-1][0] for c in curves])
@@ -209,7 +232,7 @@ def _curve(data, val, steps, curves):
     return output
 
 
-def _net_fold(data, fold, architecture, device, training):
+def _net_fold(data, fold, architecture, device, training, *, tabular=None):
     train, val, predict = (np.asarray(fold[key]) for key in ("train", "validation", "predict"))
     seq, tab = data["X_seq"], data["X_tab"]
     mean, std = fit_sequence_scaler(seq, train)
@@ -218,7 +241,7 @@ def _net_fold(data, fold, architecture, device, training):
         return torch.as_tensor(values, device=device, dtype=torch.float32)
 
     seq = tensor(np.nan_to_num((seq - mean) / std, nan=0.0).clip(-12, 12))
-    tab = tensor(np.nan_to_num(tab, nan=0.5))
+    tab = tensor(np.nan_to_num(tab, nan=0.5) if tabular is None else tabular)
     target = tensor(np.nan_to_num(data["y_rank"], nan=0.0))
     train_rows, train_mask = _collate(data, train, device)
     val_rows, val_mask = _collate(data, val, device)
@@ -232,7 +255,7 @@ def _net_fold(data, fold, architecture, device, training):
         random.seed(seed)
         torch.manual_seed(seed)
         rng = np.random.default_rng(seed)
-        model = architecture().to(device)
+        model = (architecture() if tabular is None else architecture(tabular=tab.shape[1])).to(device)
         optimizer = torch.optim.AdamW(model.parameters(), lr=training.learning_rate, weight_decay=0.01)
         history = []
         for _ in range(training.epochs):
@@ -259,41 +282,90 @@ def _net_fold(data, fold, architecture, device, training):
     return np.mean(predictions, axis=0), diagnostics, diagnostics[-1]["train_loss"]
 
 
-def train_bundle(bundle: Path, out: Path, device="auto", training=Training()):
+def tabular_v25(data, train):
+    """Use one observation per training date for macro and mask revenue for DL."""
+    tab = data["X_tab"].astype(np.float64)
+    train = np.asarray(train)
+    _, first = np.unique(data["signal_index"][train], return_index=True)
+    daily = tab[train[first], MACRO_SLICE]
+    mean, std = daily.mean(axis=0), daily.std(axis=0)
+    if not np.isfinite(daily).all():
+        raise ValueError("Missing macro training values")
+    std = np.where(std > 0, std, 1.0)
+    tab[:, MACRO_SLICE] = (tab[:, MACRO_SLICE] - mean) / std
+    revenue = tab[:, REVENUE_SLICE]
+    observed = np.isfinite(revenue)
+    rev_mean, rev_std = fit_sequence_scaler(revenue[:, None, :], train)
+    net = np.nan_to_num(tab, nan=0.5)
+    net[:, REVENUE_SLICE] = np.where(observed, ((revenue - rev_mean) / rev_std).clip(-12, 12), 0)
+    net = np.column_stack((net, observed))
+    audit = dict(dates=len(daily), macro_mean=mean.tolist(), macro_std=std.tolist(),
+                 revenue_mean=rev_mean.tolist(), revenue_std=rev_std.tolist())
+    return tab, net, audit
+
+
+def ensemble_ranks(data, rows, left, right):
+    result = np.empty(len(rows))
+    offset = 0
+    for group in grouped_indices(data, rows):
+        current = slice(offset, offset + len(group))
+        result[current] = 0.5 * (percentile_rank(left[current]) + percentile_rank(right[current]))
+        offset += len(group)
+    return result
+
+
+def train_bundle(bundle: Path, out: Path, device="auto", training=Training(), *, phase25=False):
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:2")
     selected = select_device(device)
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    data, folds, meta = load_bundle(bundle)
+    loader = load_bundle_v25 if phase25 else load_bundle
+    data, folds, meta = loader(bundle)
     out.mkdir(parents=True, exist_ok=True)
-    table = np.column_stack((data["X_tab"], sequence_summary(data["X_seq"])))
+    sequence_stats = sequence_summary(data["X_seq"])
+    table = None if phase25 else np.column_stack((data["X_tab"], sequence_stats))
+    model_names = V25_NAMES if phase25 else MODEL_NAMES
+    model_version = V25_VERSION if phase25 else MODEL_VERSION
     versions = {name: version(name) for name in ("torch", "lightgbm", "numpy", "scipy", "pyarrow")}
-    run = dict(model_version=MODEL_VERSION, bundle_sha256=meta["bundle_sha256"], device=str(selected),
+    run = dict(model_version=model_version, bundle_sha256=meta["bundle_sha256"], device=str(selected),
                gpu=torch.cuda.get_device_name(selected) if selected.type == "cuda" else None,
                versions=versions, deterministic=torch.are_deterministic_algorithms_enabled(),
                training=asdict(training), fold_curves={})
-    model_scores = {name: np.full(len(data["y_rank"]), np.nan) for name in MODEL_NAMES}
+    model_scores = {name: np.full(len(data["y_rank"]), np.nan) for name in model_names}
     for fold in folds:
         print(f"Fold {fold['year']} train={len(fold['train'])} validation={len(fold['validation'])} "
               f"predict={len(fold['predict'])}", flush=True)
-        for name, architecture in zip(MODEL_NAMES, (None, TCNRankerNet, GRURankerNet), strict=True):
+        net = None
+        if phase25:
+            tab, net, audit = tabular_v25(data, fold["train"])
+            table = np.column_stack((tab, sequence_stats))
+            run.setdefault("preprocessing", {})[str(fold["year"])] = audit
+            run["parameters"] = {name: sum(p.numel() for p in architecture(tabular=net.shape[1]).parameters())
+                                 for name, architecture in zip(V25_NAMES[1:], (TCNRankerNet, GRURankerNet), strict=True)}
+            run["tree_metric"] = "1-NDCG@8"
+        for name, architecture in zip(model_names, (None, TCNRankerNet, GRURankerNet), strict=True):
             if architecture:
-                scores, curve, loss = _net_fold(data, fold, architecture, selected, training)
+                scores, curve, loss = _net_fold(data, fold, architecture, selected, training, tabular=net)
             else:
-                scores, curve, loss = _tree_fold(data, table, fold, training)
+                scores, curve, loss = _tree_fold(data, table, fold, training, ranker=phase25)
             if not np.isfinite(scores).all():
                 raise ValueError(f"Non-finite predictions for {name} in {fold['year']}")
             model_scores[name][fold["predict"]] = scores
             run["fold_curves"].setdefault(str(fold["year"]), {})[name] = curve
             print(f"  {name} train_loss={loss:.5f} val_RankIC={curve[-1]['rank_ic']}", flush=True)
     rows = np.concatenate([fold["predict"] for fold in folds])
-    scores = {model: model_scores[model][rows] for model in MODEL_NAMES}
+    scores = {model: model_scores[model][rows] for model in model_names}
+    if phase25:
+        scores["R2"] = data["r2"][rows]
+        scores["ENS1_v25"] = ensemble_ranks(data, rows, scores["ML1_v25"], scores["DL1_v25"])
     dates = data["dates"][data["signal_index"][rows]]
     arrow = pa.table({"signal_date": pa.array(dates.astype("datetime64[D]"), type=pa.date32()),
                       "symbol": data["symbols"][data["symbol_index"][rows]], "fold": [int(d[:4]) for d in dates],
                       **scores}).replace_schema_metadata({b"bundle_sha256": meta["bundle_sha256"].encode(),
-                                                         b"model_version": MODEL_VERSION.encode()})
-    pq.write_table(arrow, out / "oof_rank_predictions.parquet", compression="zstd")
-    (out / "training_diagnostics.json").write_text(json.dumps(run, indent=2, allow_nan=False), encoding="utf-8")
+                                                         b"model_version": model_version.encode()})
+    prefix = "v25_" if phase25 else ""
+    pq.write_table(arrow, out / f"{prefix}oof_rank_predictions.parquet", compression="zstd")
+    (out / f"{prefix}training_diagnostics.json").write_text(json.dumps(run, indent=2, allow_nan=False),
+                                                            encoding="utf-8")
     return run

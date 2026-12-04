@@ -176,7 +176,9 @@ class Client:
 
     def finmind(self, dataset, symbol, start: date, end: date, *, guard="date"):
         from .config import DEVELOPMENT_START, HOLDOUT
-        if not DEVELOPMENT_START <= start <= end < HOLDOUT:
+        earliest = (date(2014, 2, 1) if dataset == "TaiwanStockMonthRevenue" and symbol
+                    else DEVELOPMENT_START)
+        if not earliest <= start <= end < HOLDOUT:
             raise ValueError("FinMind requests must remain in the development period")
         params = dict(dataset=dataset, start_date=str(start), end_date=str(end))
         if symbol:

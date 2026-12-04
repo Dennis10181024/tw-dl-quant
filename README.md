@@ -10,6 +10,18 @@
 .\scripts\run.ps1 phase18
 ```
 
+## Phase 2.5
+
+排名樣本使用 60 日可交易目標、點時月營收及五個 walk-forward 驗證折。固定使用已驗證的 44 檔歷史快照。回放需有 Phase 2 的原始排名資料包及其 OOF 預測，供同本金基準核對。 [Phase 2.5 回測](artifacts/development/v25_ranking_report.md) · [月營收驗收](artifacts/verification/revenue_data_quality.md)
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/run_phase25.py collect
+.\.venv\Scripts\python.exe -X utf8 scripts/run_phase25.py all --offline --device cuda
+.\.venv\Scripts\python.exe -X utf8 scripts/package_phase25_review.py
+```
+
+本機輸出 `artifacts/ml_dataset/ranking_v25_colab_inputs.zip` 供 notebook 訓練，`artifacts/review/phase25_gemini_handoff.zip` 從已提交的報告及原始碼封裝。
+
 ## Phase 1.5
 
 五檔受阻案件已用 TWSE 比對與 MOPS 公告逐筆核對。清理五檔與建立歷史擴充池使用同一驗收閘門。2024 年起的行情仍封存。 [資料驗收](artifacts/verification/data_quality.md) · [公司行動證據](docs/phase15_source_review.md)
