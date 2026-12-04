@@ -85,3 +85,16 @@
 回放只知道日 K 價格區間，無法重建盤中訂單簿、到價順序或可成交量。初版依整張、市場可用現金和保守排隊假設模擬，未重建券商交割與股利個別稅負。漲跌停或跳空可能造成虧損超過單筆預算。成交、資金與回撤是研究模擬值；缺少歷史母體和可信發布快照會影響外推。
 
 未建立即時訊號排程或圖形介面。 `Executor.step(day, signals)` 可供後續虛擬交易依交易時點反覆使用，當前輸入是完整歷史日 K。 [下一階段](ROADMAP.md) · [研究審查](docs/research_audit.md) · [文獻列表](docs/references.md)
+
+## Phase 2 橫斷面排名
+
+需要已驗證的本機 `740590ab7ad54886d15c` 快照及 PyTorch。可由 `all` 建立資料包、訓練、回放及封裝 Colab 輸入。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-ranking.txt
+.\.venv\Scripts\python.exe -X utf8 scripts/run_ranking.py all --device auto
+```
+
+列出分開的 `build`、`train`、`replay`、`pack-colab` 操作與參數可用 `scripts/run_ranking.py --help`。以 `notebooks/train_ranker_colab.ipynb` 搭配 `artifacts/ml_dataset/ranking_colab_inputs.zip` 可切換到 Colab GPU。回放 Colab 匯出結果時，以 `replay --predictions` 指向匯出的 parquet 並在同目錄保留 `training_diagnostics.json`。
+
+報告只使用 2015–2023 真實開發資料。資料包、OOF 預測與逐筆紀錄可於本機重建。 [Phase 2 報告](artifacts/development/v2_ranking_report.md)
