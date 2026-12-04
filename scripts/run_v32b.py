@@ -10,6 +10,7 @@ from data_collector.v3_macro_etf import CACHE, INTRADAY
 from data_collector.v32_universe import ARTIFACTS, ROOT, FINAL, load_json
 from ml_dataset.ranking_dataset_v32 import build_panel_v32, load_bundle_v32
 from models.train_v32 import MIN_STOCKS, UniverseGate, require_universe, train
+from oos.window import evaluation_config
 from portfolio.v3_evaluation import write_markdown
 from portfolio.v32_evaluation import SECTOR_FIELDS, SECTOR_URLS, evaluate, stock_input
 from twquant.sources import atomic, write_json
@@ -116,6 +117,7 @@ def main():
         from run_v32 import fundamentals
 
         cfg, stocks = stock_input()
+        cfg = evaluation_config(cfg, FINAL)
         filings, revenue, _, _ = fundamentals(cfg, stocks, offline=True)
         panel = build_panel_v32(cfg, stocks, revenue, filings)
         train(ARTIFACTS, cfg, stocks, panel)

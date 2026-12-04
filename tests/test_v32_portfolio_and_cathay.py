@@ -244,3 +244,17 @@ def test_evaluation_report_smoke_with_in_memory_synthetic_inputs(tmp_path, monke
     assert result["pure_oos"]["10000"]["concentration"]["core_pnl"] == 0
     assert len(result["results"]["Dev (2019–2023)"]["10000"]["random_distribution"]["net_returns"]) == 2
     assert (tmp_path / "v32_report.md").is_file() and (tmp_path / "v32_report.json").is_file()
+
+
+def test_real_market_entry_points_apply_the_date_cap_once(monkeypatch):
+    _, stocks, _ = fixture(10)
+    base = load_config(Path("configs/phase1.toml"))
+    monkeypatch.setattr(v32_evaluation, "verified_market", lambda: (base, stocks))
+    monkeypatch.setattr(v32_evaluation, "merge_accepted", lambda market, _: market)
+    cfg, market = v32_evaluation.stock_input()
+    states, atr, _ = v32_evaluation.market_inputs(cfg, market)
+    latest = market.calendar[-1]
+    assert latest in states and latest in atr
+    executable = cathay_config(cfg, latest, 10_000)
+    assert executable.admits_session(latest)
+    assert not executable.admits_session(latest + timedelta(days=1))

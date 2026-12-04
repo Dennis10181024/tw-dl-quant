@@ -14,7 +14,6 @@ from data_collector.v32_universe import ARTIFACTS, DEV_END, FINAL, ROOT, load_js
 from ml_dataset.ranking_dataset import _instrument, rolling
 from ml_dataset.ranking_dataset_v32 import load_bundle_v32, sha_file
 from models.train_v32 import BLEND, MODELS, RULE, require_universe
-from oos.window import evaluation_config
 from portfolio.ranking_audit import _evidence, audit_metrics, equal_weight_buy_hold
 from portfolio.v3_data import etf_market, execution_bars, proxy_execution_bars, rotation_atr, verified_market
 from portfolio.v3_evaluation import buy_hold, num, pct, table, write_markdown
@@ -41,7 +40,7 @@ SECTOR_FIELDS = {"TWSE": ("公司代號", "產業別"), "TPEx": ("SecuritiesComp
 
 def stock_input():
     cfg, base = verified_market()
-    return evaluation_config(cfg, FINAL), merge_accepted(base, load_json(ROOT / "universe_checkpoint.json", {}))
+    return cfg, merge_accepted(base, load_json(ROOT / "universe_checkpoint.json", {}))
 
 
 def market_with_core(stocks):
@@ -279,7 +278,27 @@ def evaluate(folder=ARTIFACTS):
 
 def render_report(path, report):
     lines = ["# V3.2b｜國泰零股與 60 日排名驗收", "", f"**真金白銀 NT$10,000 試單：{report['readiness']}**。", "",
-             f"驗收母體 {report['universe']} 檔，日期截止 {report['end']}。", "",
+             f"驗收母體 {report['universe']} 檔，日期截止 {report['end']}。", "", "## 試單判定", ""]
+    semi = report["results"]["Semi-OOS (2024–2026-12-03)"]
+    table(lines, ("本金", "Dev 選定架構", "Semi-OOS 淨報酬", "超額 B0", "超額 0050", "MDD", "年化換手", "交易成本元"),
+          [(f"NT${int(capital):,}", winner, pct(row["net_total_return"]),
+            pct(row["excess"]["B0"]), pct(row["excess"][ETF_BENCHMARK]), pct(row["max_drawdown"]),
+            pct(row["annualized_turnover"]), num(row["total_cost"])) for capital, winner in report["winners"].items()
+           for row in (semi[capital]["rows"][winner],)])
+    pilot = semi["10000"]["rows"][report["winners"]["10000"]]
+    b0 = semi["10000"]["rows"]["B0"]
+    archive = report["archive_coverage"]
+    if pilot["net_total_return"] < b0["net_total_return"]:
+        pilot_recovery = pilot["recovery"]["trading_days"]
+        b0_recovery = b0["recovery"]["trading_days"]
+        lines.extend([f"試單組落後大盤總報酬，與同規則的隨機中位數相差 {pct(pilot['excess']['Random p50'])}。"
+                      f"試單復原交易日為 {pilot_recovery if pilot_recovery is not None else '期末未復原'}，"
+                      f"同期 B0 為 {b0_recovery if b0_recovery is not None else '期末未復原'}。", ""])
+    if all(f"{venue}_expected" in archive for venue in ("TWSE", "TPEx")):
+        lines.extend([f"盤中零股官方來源回覆覆蓋為 TWSE {archive['TWSE_replies']}／{archive['TWSE_expected']} 日，"
+                      f"TPEx {archive['TPEx_replies']}／{archive['TPEx_expected']} 日。"
+                      "歷史成交代理及上市零股缺口仍限制試單判定。", ""])
+    lines.extend(["## 評估設定", "",
              "每個本金僅使用 Dev 淨報酬選架構，並以 MDD 作同分決勝，Semi-OOS 沿用。"
              "股票賣稅 0.3%，0050 0.1%，手續費按成交金額乘 0.1425% 再乘 0.28 向下取整，每筆至少 1 元。"
              "成交偏移每邊 25 bps，2019 至盤中零股實施前以次交易日整股收盤代理，其後用次交易日整股開盤代理。"
@@ -288,7 +307,7 @@ def render_report(path, report):
              "同一策略的宏觀切換與災難停損均收盤決策。Recovery 從最深谷底算至嚴格超越前高。"
              "隨機控制的復原時間為已復原樣本的中位數，JSON 另記未復原樣本數。毛報酬將相同成交的成本加回期末淨值。"
              "B1 可成交版與隨機版共用一股粒度、零股費率與 60 日節奏，理論 B1 保留分股比較。", "",
-             "## 預測診斷", ""]
+             "## 預測診斷", ""])
     for sample, values in report["model_diagnostics"].items():
         lines.extend([f"### {sample}", ""])
         table(lines, ("模型", "日期", "IC", "RankIC", "ICIR", "RankICIR", "Top10–Bottom10"),
