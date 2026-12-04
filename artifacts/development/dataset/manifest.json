@@ -1,21 +1,23 @@
 {
-  "cfg_sha256": "2f98804e3ca643a192ecbc79ffb1c53fb53ca228024b64d558b366b82c73fb74",
-  "complete_label_features": 46,
-  "complete_labels": 46,
-  "snapshot": "e7bbf026ef6a7a88cbd0",
+  "cfg_sha256": "0750a06b60ea9f76c4c730e1d83f7bc2dc4bd0438b8415233f8eb47a552a36c9",
+  "complete_label_features": 2117,
+  "complete_labels": 2149,
+  "development_end": "2023-12-31",
+  "development_start": "2015-01-01",
+  "snapshot": "740590ab7ad54886d15c",
   "synthetic": false,
   "tables": {
     "candidates": {
-      "rows": 46,
-      "sha256": "3804283b0821475bf8a54ac7d33c4cd60c38b7be5f49a55dc65ac376da29a99e"
+      "rows": 2180,
+      "sha256": "f3457229d72ca8be4476375b734fc5be0e04dd287bc1a824403e3826919e277d"
     },
     "outcomes": {
-      "rows": 46,
-      "sha256": "a01abe990f59f27334acf7c00b6be1265d744464006d350664d724c4a1b2b3cc"
+      "rows": 2180,
+      "sha256": "cbdb411ded7cdf8526bac64aca0375b4b84bb4a62e977350d8bd6c33cb2acc2c"
     },
     "sequences": {
-      "rows": 920,
-      "sha256": "76fc2502f037b168e7c4dfa1a16638c3de8219bdbf6be4678b81438b3802d38c"
+      "rows": 42960,
+      "sha256": "8690ef0769008c7ab9be63bb9041137544ad0b4c7e6f4129fcdfd6575fd4d9b0"
     }
   }
 }

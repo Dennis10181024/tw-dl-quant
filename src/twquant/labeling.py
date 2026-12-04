@@ -26,10 +26,10 @@ def outcome(trade):
     if trade is None or trade.remaining:
         return None
     last = trade.exits[-1]
-    ending = datetime.combine(last.session, time(9) if last.phase == "open" else time(13, 30))
+    ending = last.executed_at
     invested = -trade.entry.cash_change
     reasons = [fill.reason for fill in trade.exits]
-    return dict(entry_time=datetime.combine(trade.entry.session, time(9)), label_end=ending,
+    return dict(entry_time=trade.entry.executed_at, label_end=ending,
                 entry_price=float(trade.entry.price), entry_shares=trade.entry.shares,
                 cost=float(trade.costs), net_pnl=float(trade.net_pnl), net_return=float(trade.net_pnl / invested),
                 mae=float(trade.mae), mfe=float(trade.mfe), exit_reasons=reasons, exit_phase=last.phase,
@@ -54,7 +54,9 @@ def build_dataset(cfg, market, features, signals, mode, start, end, *, portfolio
             code = None
             if tb is not None:
                 first = tb["exit_reasons"][0]
-                code = -1 if first.startswith("stop") else 1 if first == "target" else 0
+                code = -1 if first.startswith("stop") else 1 if first == "target" else (
+                    0 if first == "timeout" else None
+                )
             index = sessions[day] + 1
             window = market.calendar[max(0, index - length):index]
             history = [features.get((d, signal.symbol)) for d in window]
@@ -72,7 +74,7 @@ def build_dataset(cfg, market, features, signals, mode, start, end, *, portfolio
             actual = outcome(trades.get(ident))
             status = "complete" if meta else "open_at_cutoff" if trade else reason or "no_following_session"
             outcomes.append(dict(candidate_id=ident, signal_time=signal.timestamp, status=status,
-                                 entry_time=(datetime.combine(trade.entry.session, time(9)) if trade else None),
+                                 entry_time=trade.entry.executed_at if trade else None,
                                  label_end=meta["label_end"] if meta else None,
                                  entry_price=meta["entry_price"] if meta else None,
                                  entry_shares=meta["entry_shares"] if meta else None,

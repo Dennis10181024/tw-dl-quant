@@ -1,6 +1,5 @@
 """Public HTTP sources with immutable raw payloads and resumable requests."""
 
-from collections import deque
 from datetime import date, datetime, timezone
 from hashlib import sha256
 from http.client import HTTPException
@@ -8,11 +7,15 @@ import json
 import logging
 import os
 from pathlib import Path
+import sqlite3
 import tempfile
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
+
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 FINMIND = "https://api.finmindtrade.com/api/v4/data"
 TWSE = "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY"
@@ -52,6 +55,10 @@ class SourceError(RuntimeError):
     pass
 
 
+class QuotaExceeded(SourceError):
+    pass
+
+
 class Client:
     def __init__(self, root: Path, cfg, *, refresh=False, offline=False):
         self.root = root
@@ -59,10 +66,60 @@ class Client:
         self.offline = offline
         self.interval = cfg.data.request_interval_seconds
         self.retries = cfg.data.retries
-        self.quota = min(290, cfg.data.maximum_requests_per_hour)
-        self.calls = deque()
         self.token = read_token()
+        self.quota = min(600 if self.token else 300, cfg.data.maximum_requests_per_hour)
         self.used: list[dict] = []
+
+    def reserve(self, endpoint):
+        host = urlparse(endpoint).hostname
+        self.root.mkdir(parents=True, exist_ok=True)
+        with sqlite3.connect(self.root / "request-budget.sqlite") as db:
+            db.execute("CREATE TABLE IF NOT EXISTS requests (host TEXT, at REAL)")
+            while True:
+                db.execute("BEGIN IMMEDIATE")
+                now = time.time()
+                db.execute("DELETE FROM requests WHERE at <= ?", (now - 3600,))
+                count, latest = db.execute(
+                    "SELECT COUNT(*), MAX(at) FROM requests WHERE host = ?", (host,)
+                ).fetchone()
+                if endpoint == FINMIND and count >= self.quota:
+                    raise QuotaExceeded("Local FinMind hourly quota exhausted. Cached requests can be resumed.")
+                delay = max(0.0, max(1.0, self.interval) - (now - latest)) if latest else 0
+                if not delay:
+                    db.execute("INSERT INTO requests VALUES (?, ?)", (host, now))
+                    db.commit()
+                    return
+                db.commit()
+                time.sleep(delay)
+
+    def parquet_rows(self, checksum, rows):
+        if not rows or not all(isinstance(row, dict) for row in rows):
+            return rows
+        file = self.root / "parquet_shards" / f"{checksum}.parquet"
+        digest = file.with_suffix(".sha256")
+        if file.exists() and digest.exists():
+            try:
+                payload = file.read_bytes()
+                if sha256(payload).hexdigest() == digest.read_text(encoding="ascii"):
+                    cached = pq.ParquetFile(pa.BufferReader(payload)).read()
+                    if cached.schema.metadata.get(b"raw_sha256") == checksum.encode():
+                        return cached.to_pylist()
+            except (OSError, pa.ArrowException, AttributeError):
+                pass
+        # JSON stays authoritative, including the difference between an absent
+        # field and a null when a dataset changes schema within one response.
+        if any(row.keys() != rows[0].keys() for row in rows):
+            return rows
+        try:
+            table = pa.Table.from_pylist(rows).replace_schema_metadata({b"raw_sha256": checksum.encode()})
+            sink = pa.BufferOutputStream()
+            pq.write_table(table, sink)
+            payload = sink.getvalue().to_pybytes()
+            atomic(file, payload)
+            atomic(digest, sha256(payload).hexdigest().encode("ascii"))
+        except (pa.ArrowException, TypeError):
+            return rows
+        return rows
 
     def fetch(self, endpoint, params, parse):
         request_id = sha256(json.dumps([endpoint, params], sort_keys=True).encode()).hexdigest()
@@ -84,7 +141,7 @@ class Client:
                         fetched_at=datetime.now(timezone.utc).isoformat())
             write_json(pointer, meta)
         self.used.append(meta)
-        return rows
+        return self.parquet_rows(meta["sha256"], rows) if endpoint == FINMIND else rows
 
     def download(self, endpoint, params, parse):
         headers = {"User-Agent": "twquant-phase1/0.1 (academic dataset verification)"}
@@ -92,14 +149,7 @@ class Client:
         if endpoint == FINMIND and self.token:
             request.add_unredirected_header("Authorization", f"Bearer {self.token}")
         for attempt in range(self.retries + 1):
-            now = time.monotonic()
-            while self.calls and now - self.calls[0] >= 3600:
-                self.calls.popleft()
-            if len(self.calls) >= self.quota:
-                raise SourceError("Local rolling-hour budget exhausted; rerun later to resume")
-            if self.calls:
-                time.sleep(max(0, self.interval - (now - self.calls[-1])))
-            self.calls.append(time.monotonic())
+            self.reserve(endpoint)
             try:
                 with urlopen(request, timeout=20) as response:
                     if self.token and endpoint == FINMIND and not response.geturl().startswith(FINMIND + "?"):
@@ -107,6 +157,8 @@ class Client:
                     raw = response.read()
                 return raw, parse(json.loads(raw))
             except HTTPError as error:
+                if endpoint == FINMIND and error.code == 402:
+                    raise QuotaExceeded("FinMind returned HTTP 402; resume after the hourly quota resets")
                 detail = f"HTTP {error.code}"
                 retryable = error.code in {429, 500, 502, 503, 504}
                 retry_after = error.headers.get("Retry-After", "")
@@ -123,11 +175,16 @@ class Client:
         raise AssertionError("Retry loop finished without result")
 
     def finmind(self, dataset, symbol, start: date, end: date, *, guard="date"):
+        from .config import DEVELOPMENT_START, HOLDOUT
+        if not DEVELOPMENT_START <= start <= end < HOLDOUT:
+            raise ValueError("FinMind requests must remain in the development period")
         params = dict(dataset=dataset, start_date=str(start), end_date=str(end))
         if symbol:
             params["data_id"] = symbol
 
         def parse(body):
+            if str(body.get("status")) == "402":
+                raise QuotaExceeded("FinMind returned application status 402")
             if int(body.get("status", 0)) != 200 or not isinstance(body.get("data"), list):
                 raise SourceError(f"FinMind {dataset}: application status {body.get('status', 'missing')}")
             rows = body["data"]

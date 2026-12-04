@@ -6,6 +6,7 @@ from decimal import Decimal, ROUND_FLOOR
 
 from .config import HOLDOUT, Config
 from .market import ZERO, Action, Bar, Market, dec, money, price_on_tick
+from .settlement import Settlement
 
 
 @dataclass(frozen=True)
@@ -19,7 +20,7 @@ class Signal:
     model: str = "rules-v1"
 
     def __post_init__(self):
-        if (self.timestamp.time() < time(13, 30)
+        if (not time(13, 30) <= self.timestamp.time() <= time(21, 30)
                 or not all(value.is_finite() and value > 0 for value in (self.atr, self.turnover))
                 or (self.probability is not None and not 0 <= self.probability <= 1)):
             raise ValueError("Invalid signal")
@@ -38,6 +39,7 @@ class Fill:
     tax: Decimal
     impact: Decimal
     reason: str
+    executed_at: datetime | None = None
 
     @property
     def gross(self):
@@ -49,7 +51,7 @@ class Fill:
 
     @property
     def cash_change(self):
-        return (self.gross if self.side == "sell" else -self.gross) - self.cost
+        return (self.gross if self.side in {"sell", "redeem"} else -self.gross) - self.cost
 
 
 @dataclass
@@ -105,6 +107,13 @@ class AccountDay:
     receivables: Decimal
     equity: Decimal
     stale_positions: int
+    settled_cash: Decimal = ZERO
+    pending_debit_t1: Decimal = ZERO
+    pending_debit_t2: Decimal = ZERO
+    pending_credit_t1: Decimal = ZERO
+    pending_credit_t2: Decimal = ZERO
+    buying_power: Decimal = ZERO
+    undated_receivables: Decimal = ZERO
 
 
 @dataclass
@@ -124,12 +133,24 @@ class Executor:
         self.isolated = isolated
         self.reference_lots = reference_lots or (2 if mode == "B" else 1)
         self.sessions = {day: index for index, day in enumerate(market.calendar)}
-        self.cash = money(dec(cfg.risk.initial_cash))
+        self.settlement = Settlement(money(dec(cfg.risk.initial_cash)))
         self.positions: dict[str, Trade] = {}
         self.marks: dict[str, Decimal] = {}
         self.receivables: list[tuple[date, Decimal]] = []
+        self.undated_receivables = ZERO
         self.result = Result()
         self.previous: date | None = None
+
+    @property
+    def cash(self):
+        return self.settlement.cash
+
+    def execution_bar(self, day, symbol):
+        if self.cfg.execution.lot_mode == "whole_lot":
+            return self.market.bars.get((day, symbol))
+        if day >= self.cfg.execution.first_session:
+            return self.market.odd_bars.get((day, symbol))
+        return None
 
     def event(self, session, symbol, reason, trade_id=None):
         self.result.events.append(dict(session=session, symbol=symbol, reason=reason, trade_id=trade_id))
@@ -140,7 +161,10 @@ class Executor:
         fee = max(dec(cost.minimum_fee), (gross * dec(cost.commission_rate)).to_integral_value(ROUND_FLOOR))
         tax = (gross * dec(cost.sell_tax_rate)).to_integral_value(ROUND_FLOOR) if side == "sell" else ZERO
         impact = money(gross * dec(cost.slippage_bps) / 10_000)
-        return Fill(trade_id, symbol, day, phase, side, shares, price, fee, tax, impact, reason)
+        bar = self.execution_bar(day, symbol)
+        clock = (bar.opening_time or time(9)) if phase == "open" and bar else time(13, 30)
+        return Fill(trade_id, symbol, day, phase, side, shares, price, fee, tax, impact, reason,
+                    datetime.combine(day, clock))
 
     def equity(self, day: date, open_marks: bool = False) -> AccountDay:
         value = ZERO
@@ -150,8 +174,9 @@ class Executor:
             if bar is None:
                 stale += 1
             value += trade.remaining * (bar.open if open_marks and bar else self.marks[symbol])
-        receivables = sum((amount for _, amount in self.receivables), ZERO)
-        return AccountDay(day, self.cash, value, receivables, self.cash + value + receivables, stale)
+        receivables = sum((amount for _, amount in self.receivables), self.undated_receivables)
+        return AccountDay(day, self.cash, value, receivables, self.cash + value + receivables, stale,
+                          *self.settlement.balances(), self.undated_receivables)
 
     def entries(self, day: date, signals: list[Signal], prior_marks: dict[str, Decimal]):
         r, e = self.cfg.risk, self.cfg.exit
@@ -159,15 +184,18 @@ class Executor:
         for signal in sorted(signals, key=lambda item: item.symbol):
             symbol = signal.symbol
             key = day, symbol
-            bar = self.market.bars.get(key)
+            bar = self.execution_bar(day, symbol)
             if symbol in self.positions or len(self.positions) >= r.max_positions:
                 self.event(day, symbol, "portfolio_limit")
                 continue
-            if not self.market.available(datetime.combine(day, time(9)), symbol):
+            opening = bar.opening_time if bar and bar.opening_time is not None else time(9)
+            if not self.market.available(datetime.combine(day, opening), symbol):
                 self.event(day, symbol, "ineligible")
                 continue
             if bar is None or bar.open >= bar.bounds(day)[1]:
-                self.event(day, symbol, "open_limit_up" if bar else self.market.state(day, symbol))
+                reason = self.market.state(day, symbol)
+                self.event(day, symbol, "open_limit_up" if bar else
+                           "odd_lot_bar_unavailable" if reason == "tradable" else reason)
                 continue
             action = self.market.actions.get(key)
             if action is not None and symbol not in prior_marks:
@@ -188,10 +216,14 @@ class Executor:
             budget = min(opening_equity * dec(r.max_weight), signal.turnover * dec(r.max_turnover_fraction))
             risk_budget = opening_equity * dec(r.risk_fraction)
             lot = r.lot_size
-            max_lots = int(min(budget / entry, self.cash / entry, risk_budget / risk) / lot)
+            available = self.settlement.buying_power
+            max_lots = int(min(budget / entry, available / entry, risk_budget / risk) / lot)
             if self.isolated:
                 # Potential outcome at a fixed fill size independent of other signals.
-                max_lots = self.reference_lots
+                max_lots = self.reference_lots if lot != 1 else self.reference_lots * 100
+            maximum = self.cfg.execution.maximum_order_shares
+            if maximum is not None:
+                max_lots = min(max_lots, maximum // lot)
             trade_id = f"{signal.timestamp.date()}-{symbol}"
 
             def quotes(lots: int):
@@ -203,8 +235,8 @@ class Executor:
             def affordable(lots: int) -> bool:
                 buy, planned = quotes(lots)
                 if self.isolated:
-                    return -buy.cash_change <= self.cash
-                return planned <= risk_budget and -buy.cash_change <= min(self.cash, budget)
+                    return -buy.cash_change <= available
+                return planned <= risk_budget and -buy.cash_change <= min(available, budget)
 
             low, high = 0, max_lots
             while low < high:
@@ -216,7 +248,7 @@ class Executor:
             if low == 0:
                 self.event(day, symbol, "size_or_cash_limit")
                 continue
-            if self.isolated and low != self.reference_lots:
+            if self.isolated and low != max_lots:
                 self.event(day, symbol, "reference_size_or_cash_limit")
                 continue
             fill, planned = quotes(low)
@@ -229,12 +261,28 @@ class Executor:
                           dec(count1) / fill.shares, e.max_sessions, -fill.cash_change, entry)
             self.positions[symbol] = trade
             self.marks[symbol] = entry
-            self.cash += fill.cash_change
+            self.settlement.record(fill.cash_change)
             self.result.trades.append(trade)
             self.result.fills.append(fill)
 
     def apply_action(self, action: Action, trade: Trade):
         day, symbol = action.session, action.symbol
+        if action.kind == "cash_merger":
+            gross = trade.remaining * action.cash_per_old
+            tax = (gross * action.merger_tax_rate).to_integral_value(ROUND_FLOOR)
+            fill = Fill(trade.entry.trade_id, symbol, day, "corporate", "redeem", trade.remaining,
+                        action.cash_per_old, ZERO, tax, ZERO, "cash_merger",
+                        datetime.combine(day, time(13, 30)))
+            if action.pay_date:
+                self.receivables.append((action.pay_date, fill.cash_change))
+            else:
+                self.undated_receivables += fill.cash_change
+            trade.exits.append(fill)
+            self.result.fills.append(fill)
+            trade.remaining = 0
+            del self.positions[symbol]
+            self.event(day, symbol, "cash_merger_receivable", fill.trade_id)
+            return
         credit = money(trade.remaining * action.cash_per_old)
         if credit:
             trade.dividends += credit
@@ -242,9 +290,20 @@ class Executor:
             self.event(day, symbol, "cash_dividend_entitlement", trade.entry.trade_id)
         if action.shares_per_old != 1:
             new_count = trade.remaining * action.shares_per_old
+            fractional = new_count - int(new_count)
+            if fractional:
+                gross = fractional * action.fractional_price
+                extra = gross.to_integral_value(ROUND_FLOOR) if action.fractional_round_down else money(gross)
+                trade.dividends += extra
+                if action.fractional_pay_date is not None:
+                    self.receivables.append((action.fractional_pay_date, extra))
+                else:
+                    self.undated_receivables += extra
+                self.event(day, symbol, "fractional_cash_entitlement" if action.fractional_pay_date
+                           else "fractional_cash_payment_undated", trade.entry.trade_id)
             trade.locked_shares = max(0, int(new_count) - trade.remaining)
             trade.remaining = int(new_count)
-            if action.delivery_date > day and action.shares_per_old < 1:
+            if action.delivery_date > day and (action.shares_per_old < 1 or action.replace_all_shares):
                 trade.locked_shares = trade.remaining
             trade.delivery = action.delivery_date
             trade.tp1_shares = int(trade.tp1_shares * action.shares_per_old)
@@ -265,12 +324,14 @@ class Executor:
         lot = self.cfg.risk.lot_size
         available = trade.remaining - trade.locked_shares
         shares = min(available, available if requested is None else requested) // lot * lot
+        if self.cfg.execution.maximum_order_shares is not None:
+            shares = min(shares, self.cfg.execution.maximum_order_shares)
         if shares:
             fill = self.quote(trade.entry.trade_id, symbol, day, phase, "sell", shares, price, reason)
             trade.exits.append(fill)
             self.result.fills.append(fill)
             trade.remaining -= shares
-            self.cash += fill.cash_change
+            self.settlement.record(fill.cash_change)
         if not trade.remaining:
             del self.positions[symbol]
         elif requested is None:
@@ -348,8 +409,11 @@ class Executor:
                 if trade.locked_shares and trade.delivery > day:
                     raise ValueError(f"{day} {symbol}: overlapping share delivery requires reconciliation")
                 new_count = trade.remaining * action.shares_per_old
-                if new_count != int(new_count):
+                if new_count != int(new_count) and action.fractional_price is None:
                     raise ValueError(f"{day} {symbol}: fractional shares require cash-in-lieu reconciliation")
+                if int(new_count) == 0:
+                    raise ValueError(f"{day} {symbol}: complete conversion to fractional cash requires reconciliation")
+        self.settlement.advance(index)
         prior_marks = self.marks.copy()
         if prior is not None:
             for signal in signals:
@@ -366,19 +430,21 @@ class Executor:
                 self.marks[symbol] = action.reference
         for pay_date, amount in self.receivables:
             if pay_date <= day:
-                self.cash += amount
+                self.settlement.settled += amount
         self.receivables = [(pay_date, amount) for pay_date, amount in self.receivables if pay_date > day]
         for symbol, trade in list(self.positions.items()):
-            bar = self.market.bars.get((day, symbol))
+            bar = self.execution_bar(day, symbol)
             if bar:
                 self.at_open(day, trade, bar)
             else:
-                self.event(day, symbol, self.market.state(day, symbol), trade.entry.trade_id)
+                state = self.market.state(day, symbol)
+                self.event(day, symbol, "odd_lot_bar_unavailable" if state == "tradable" else state,
+                           trade.entry.trade_id)
                 if trade.sessions >= trade.max_sessions:
                     trade.pending = trade.pending or "timeout"
         self.entries(day, signals, prior_marks)
         for symbol, trade in list(self.positions.items()):
-            bar = self.market.bars.get((day, symbol))
+            bar = self.execution_bar(day, symbol)
             if bar:
                 if trade.sessions == 0:
                     trade.sessions = 1

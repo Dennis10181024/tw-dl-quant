@@ -1,6 +1,6 @@
 """Load and enforce the development boundary."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, time
 from pathlib import Path
 from types import SimpleNamespace
@@ -8,6 +8,14 @@ import tomllib
 
 # Independent of experiment settings. Phase 1 has no holdout entry point.
 HOLDOUT = date(2024, 1, 1)
+DEVELOPMENT_START = date(2015, 1, 1)
+
+
+@dataclass(frozen=True)
+class Execution:
+    lot_mode: str = "whole_lot"
+    maximum_order_shares: int | None = None
+    first_session: date | None = None
 
 
 @dataclass(frozen=True)
@@ -20,9 +28,10 @@ class Config:
     cost: SimpleNamespace
     exit: SimpleNamespace
     label: SimpleNamespace
+    execution: Execution = Execution()
 
     def check(self, start: date, end: date) -> None:
-        if not self.periods.start <= start <= end <= self.periods.development_end:
+        if not DEVELOPMENT_START <= self.periods.start <= start <= end <= self.periods.development_end:
             raise ValueError("Requested dates are outside the configured development range")
         if end >= HOLDOUT:
             raise ValueError("Phase 1 holdout is sealed")
@@ -32,7 +41,7 @@ def load_config(path: Path) -> Config:
     sections = tomllib.loads(path.read_text(encoding="utf-8-sig"))
     cfg = Config(path, **{key: SimpleNamespace(**value) for key, value in sections.items()})
     p, r, e, s, c = cfg.periods, cfg.risk, cfg.exit, cfg.signal, cfg.cost
-    if not p.start <= p.initial_end < p.development_end < p.sealed_start == HOLDOUT:
+    if not DEVELOPMENT_START <= p.start <= p.initial_end < p.development_end < p.sealed_start == HOLDOUT:
         raise ValueError("Invalid development/holdout dates")
     if not (r.initial_cash > 0 and r.max_positions > 0 and r.lot_size > 0
             and all(0 < v <= 1 for v in (r.risk_fraction, r.max_weight, r.max_turnover_fraction))):
@@ -54,4 +63,20 @@ def load_config(path: Path) -> Config:
                           (cfg.data, ("price_ready", "institutional_ready", "index_ready"))):
         for key in keys:
             setattr(section, key, time.fromisoformat(getattr(section, key)))
+    if not time(13, 30) <= cfg.signal.decision_time <= time(21, 30):
+        raise ValueError("Signals must use a decision time at or before 21:30 CST")
     return cfg
+
+
+def execution_config(cfg, settings, override=None):
+    mode = override or settings["lot_mode"]
+    row = settings["execution"][mode]
+    cost = SimpleNamespace(**(vars(cfg.cost) | {k: row[k] for k in ("minimum_fee", "slippage_bps")}))
+    if cost.minimum_fee < 0 or not 0 <= cost.slippage_bps < 10_000:
+        raise ValueError("Invalid execution cost profile")
+    risk = SimpleNamespace(**(vars(cfg.risk) | {"lot_size": 1000 if mode == "whole_lot" else 1}))
+    maximum = row.get("maximum_order_shares")
+    if mode == "odd_lot" and (not 1 <= maximum <= 999 or row["first_session"] < date(2020, 10, 26)):
+        raise ValueError("Invalid intraday odd-lot session or order size")
+    return replace(cfg, cost=cost, risk=risk,
+                   execution=Execution(mode, maximum, row.get("first_session")))

@@ -1,0 +1,177 @@
+{
+  "actions": [
+    {
+      "session": "2015-09-03",
+      "symbol": "2317",
+      "announced_at": "2015-08-13T18:36:11",
+      "reference": "82.70",
+      "lower": "74.40",
+      "upper": "90.90",
+      "kind": "stock_dividend",
+      "cash_per_old": "3.80",
+      "pay_date": "2015-10-07",
+      "shares_per_old": "1.05",
+      "delivery_date": "2015-11-03",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20150903&endDate=20150903&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2317&T1=20150903&response=json | MOPS t05st01_detail companyId=2317, enterDate=1040813, serialNumber=2, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=52858abc88ec4a6ddd930c418cfa2ddafba97c1041962a640d0022af3de80600c049f6438ec158ad8b777853d9c73c245aa5f5601879ecf4c3fb8423fd342ef1fce23bf092429fb6eae1ee1a7d12d414688e5c68814169e1588468888d4d7405aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "session": "2015-11-16",
+      "symbol": "2308",
+      "announced_at": "2015-11-09T17:52:27",
+      "reference": "159.50",
+      "lower": "143.50",
+      "upper": "175.00",
+      "kind": "rights_offering",
+      "shares_per_old": "1",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20151116&endDate=20151116&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2308&T1=20151116&response=json | MOPS t05st01_detail companyId=2308, enterDate=1041109, serialNumber=1, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | 原股東可付費認購。實驗政策不行使、不轉讓認股權。"
+    },
+    {
+      "session": "2016-09-02",
+      "symbol": "2317",
+      "announced_at": "2016-08-11T21:17:17",
+      "reference": "75.80",
+      "lower": "68.30",
+      "upper": "83.30",
+      "kind": "stock_dividend",
+      "cash_per_old": "4.00",
+      "pay_date": "2016-10-07",
+      "shares_per_old": "1.10",
+      "delivery_date": "2016-11-22",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20160902&endDate=20160902&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2317&T1=20160902&response=json | MOPS t05st01_detail companyId=2317, enterDate=1050811, serialNumber=3, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=52858abc88ec4a6ddd930c418cfa2ddafba97c1041962a640d0022af3de80600c049f6438ec158ad8b777853d9c73c245aa5f5601879ecf4c3fb8423fd342ef1fce23bf092429fb6eae1ee1a7d12d414104be3566f03defaf2e84018fb356709aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "session": "2018-10-26",
+      "symbol": "2317",
+      "announced_at": "2018-08-13T20:18:44",
+      "reference": "82.60",
+      "lower": "74.40",
+      "upper": "90.80",
+      "kind": "cash_reduction",
+      "cash_per_old": "2.00",
+      "pay_date": "2018-10-26",
+      "shares_per_old": "0.80",
+      "delivery_date": "2018-10-26",
+      "replace_all_shares": true,
+      "source": "https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate=20181026&endDate=20181026&response=json | MOPS t05st01_detail companyId=2317, enterDate=1070813, serialNumber=5, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | 減資日 2018-08-21，換股名簿基準日 2018-10-25，舊股最後成交日 2018-10-17。"
+    },
+    {
+      "session": "2021-09-06",
+      "symbol": "2881",
+      "announced_at": "2021-08-30T18:48:06",
+      "reference": "77.10",
+      "lower": "68.70",
+      "upper": "84.70",
+      "kind": "stock_dividend",
+      "shares_per_old": "1.10",
+      "delivery_date": "2021-10-29",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20210906&endDate=20210906&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2881&T1=20210906&response=json | MOPS t05st01_detail companyId=2881, enterDate=1100820, serialNumber=4, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | MOPS t05st01_detail companyId=2881, enterDate=1100830, serialNumber=1, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://mopsov.twse.com.tw/mops/web/ajax_t59sb09?parameters=52858abc88ec4a6ddd930c418cfa2dda10cbffb803bd7872dc15f8c9bc63091809cfe9fb722cd15deaf27d28301f60f2cb48d915fdc84471c0726a76a1f4eebaf9277cdd65cc2525274d38fcf4b87e26767e77bcc88674ab8a3f400d4f253afd | 無償股單獨入帳。付費認股權採不行使、不轉讓政策。"
+    },
+    {
+      "session": "2022-09-22",
+      "symbol": "2881",
+      "announced_at": "2022-09-06T16:50:32",
+      "reference": "53.80",
+      "lower": "48.45",
+      "upper": "59.10",
+      "kind": "stock_dividend",
+      "shares_per_old": "1.05",
+      "delivery_date": "2022-10-31",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20220922&endDate=20220922&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2881&T1=20220922&response=json | MOPS t05st01_detail companyId=2881, enterDate=1110906, serialNumber=2, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://mopsov.twse.com.tw/mops/web/ajax_t59sb09?parameters=52858abc88ec4a6ddd930c418cfa2dda10cbffb803bd7872dc15f8c9bc63091809cfe9fb722cd15deaf27d28301f60f2cb48d915fdc84471c0726a76a1f4eebaf9277cdd65cc2525274d38fcf4b87e2654f3634a48e4caae1c9b9501d812c431"
+    },
+    {
+      "session": "2023-09-04",
+      "symbol": "2881",
+      "announced_at": "2023-08-18T15:40:21",
+      "reference": "61.70",
+      "lower": "55.60",
+      "upper": "67.80",
+      "kind": "stock_dividend",
+      "shares_per_old": "1.05",
+      "fractional_price": "10",
+      "fractional_round_down": true,
+      "fractional_source": "https://www.fubon.com/financialholdings/governance/shareholders/2023_2881_Notice_of_2022AGM_202305_CH.pdf#page=2 | MOPS t05st01_detail 2881, 1120427, 9, sii. 付款日尚未核得，保留為不可動用應收。",
+      "delivery_date": "2023-10-13",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20230904&endDate=20230904&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2881&T1=20230904&response=json | MOPS t05st01_detail companyId=2881, enterDate=1120818, serialNumber=1, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://mopsov.twse.com.tw/mops/web/ajax_t59sb09?parameters=52858abc88ec4a6ddd930c418cfa2dda10cbffb803bd7872dc15f8c9bc63091809cfe9fb722cd15deaf27d28301f60f2cb48d915fdc84471c0726a76a1f4eebaf9277cdd65cc2525274d38fcf4b87e262c49d02a9f3d6b536a515ef3f9c50af1"
+    }
+  ],
+  "excluded_actions": [
+    {
+      "date": "2016-03-24",
+      "stock_id": "2881",
+      "reason": "甲種特別股付費認購，普通股股數與現金沒有自動變化。實驗不參與特別股認購。TWSE 普通股採通常漲跌比較，前收 40.00、當日收 39.80、價差 −0.20。",
+      "source": "MOPS t05st01_detail companyId=2881, enterDate=1050317, serialNumber=1, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20160301&stockNo=2881&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20160324&endDate=20160324&response=json"
+    },
+    {
+      "date": "2018-02-08",
+      "stock_id": "2881",
+      "reason": "乙種特別股付費認購，普通股股數與現金沒有自動變化。實驗不參與特別股認購。TWSE 普通股採通常漲跌比較，前收 50.20、當日收 50.60、價差 +0.40。",
+      "source": "MOPS t05st01_detail companyId=2881, enterDate=1070201, serialNumber=1, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20180201&stockNo=2881&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20180208&endDate=20180208&response=json"
+    }
+  ],
+  "references": [
+    {
+      "date": "2016-03-31",
+      "stock_id": "2317",
+      "reference": "83.70",
+      "ignore_spread": true,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20160301&stockNo=2317&response=json | MOPS t05st01_detail companyId=2317, enterDate=1050330, serialNumber=17, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | TWSE 漲跌價差 X0.00；最近一個可成交日為 2016-03-29。"
+    },
+    {
+      "date": "2016-05-16",
+      "stock_id": "2454",
+      "reference": "200.00",
+      "ignore_spread": true,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20160501&stockNo=2454&response=json | MOPS t05st01_detail companyId=2454, enterDate=1050513, serialNumber=3, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | TWSE 漲跌價差 X0.00；最近一個可成交日為 2016-05-12。"
+    }
+  ],
+  "status": [
+    {
+      "date": "2016-03-30",
+      "stock_id": "2317",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2317, enterDate=1050329, serialNumber=1, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | MOPS t05st01_detail companyId=2317, enterDate=1050330, serialNumber=17, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20160301&stockNo=2317&response=json"
+    },
+    {
+      "date": "2016-05-13",
+      "stock_id": "2454",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2454, enterDate=1050512, serialNumber=1, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | MOPS t05st01_detail companyId=2454, enterDate=1050513, serialNumber=3, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20160501&stockNo=2454&response=json"
+    },
+    {
+      "date": "2018-10-18",
+      "stock_id": "2317",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2317, enterDate=1070813, serialNumber=5, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20181001&stockNo=2317&response=json | https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate=20181026&endDate=20181026&response=json"
+    },
+    {
+      "date": "2018-10-19",
+      "stock_id": "2317",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2317, enterDate=1070813, serialNumber=5, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20181001&stockNo=2317&response=json | https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate=20181026&endDate=20181026&response=json"
+    },
+    {
+      "date": "2018-10-22",
+      "stock_id": "2317",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2317, enterDate=1070813, serialNumber=5, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20181001&stockNo=2317&response=json | https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate=20181026&endDate=20181026&response=json"
+    },
+    {
+      "date": "2018-10-23",
+      "stock_id": "2317",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2317, enterDate=1070813, serialNumber=5, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20181001&stockNo=2317&response=json | https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate=20181026&endDate=20181026&response=json"
+    },
+    {
+      "date": "2018-10-24",
+      "stock_id": "2317",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2317, enterDate=1070813, serialNumber=5, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20181001&stockNo=2317&response=json | https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate=20181026&endDate=20181026&response=json"
+    },
+    {
+      "date": "2018-10-25",
+      "stock_id": "2317",
+      "status": "halt",
+      "source": "MOPS t05st01_detail companyId=2317, enterDate=1070813, serialNumber=5, marketKind=sii (https://mops.twse.com.tw/mops/#/web/t05st01) | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20181001&stockNo=2317&response=json | https://www.twse.com.tw/rwd/zh/reducation/TWTAUU?startDate=20181026&endDate=20181026&response=json"
+    }
+  ]
+}

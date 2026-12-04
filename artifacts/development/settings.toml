@@ -12,10 +12,10 @@ retries = 3
 price_ready = "17:30"
 institutional_ready = "20:00"
 index_ready = "16:50"
-maximum_requests_per_hour = 290
+maximum_requests_per_hour = 600
 
 [signal]
-decision_time = "21:00"
+decision_time = "21:30"
 ema_fast = 20
 ema_slow = 60
 atr_period = 14

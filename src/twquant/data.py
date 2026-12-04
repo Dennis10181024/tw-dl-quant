@@ -2,17 +2,17 @@
 
 from collections import Counter, defaultdict
 from dataclasses import asdict
-from datetime import date, datetime
+from datetime import date, datetime, time
 from hashlib import sha256
 import json
 from pathlib import Path
-import tempfile
+from uuid import uuid4
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from .config import HOLDOUT
-from .market import Action, Bar, Flow, Market, Membership, dec, limits
+from .config import DEVELOPMENT_START, HOLDOUT
+from .market import Action, Bar, Flow, Market, Membership, dec
 from .sources import write_json
 
 
@@ -36,14 +36,16 @@ def in_window(rows, start, end):
 
 def action_from_record(row) -> Action:
     fields = row.copy()
-    for name in ("session", "pay_date", "delivery_date"):
+    for name in ("session", "pay_date", "delivery_date", "fractional_pay_date"):
         if fields.get(name):
             fields[name] = date.fromisoformat(fields[name])
     fields["announced_at"] = datetime.fromisoformat(fields["announced_at"])
-    for name in ("reference", "cash_per_old", "shares_per_old"):
-        if name in fields:
+    for name in ("reference", "cash_per_old", "shares_per_old", "lower", "upper", "fractional_price",
+                 "merger_tax_rate"):
+        if fields.get(name) is not None:
             fields[name] = dec(fields[name])
     fields.pop("source", None)
+    fields.pop("fractional_source", None)
     return Action(**fields)
 
 
@@ -67,16 +69,65 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
     price_rows = keyed("prices")
     flow_rows = keyed("flows", lambda row: (*session_key(row), row["name"]))
     bound_rows = keyed("limits")
-    ex = keyed("dividend_results")
+    rescheduling = {}
+    for row in review.get("reschedules", []):
+        old, symbol = session_key(row)
+        if symbol not in symbols or not start <= old <= end:
+            continue
+        new = date.fromisoformat(row["effective"])
+        if (not row.get("source") or old in days or new != next((d for d in calendar if d > old), None)
+                or (old, symbol) in rescheduling):
+            raise ValueError(f"Invalid exchange cancellation and rescheduled day: {old} {symbol}")
+        rescheduling[old, symbol] = new, symbol
+
+    def effective(key):
+        return rescheduling.get(key, key)
+
+    ex = {}
+    for key, row in sorted(keyed("dividend_results").items()):
+        ex[effective(key)] = row
     reductions = keyed("capital_reductions")
+    references = {}
+    for row in review.get("references", []):
+        if not row.get("source") or (row.get("lower") is None) != (row.get("upper") is None):
+            raise ValueError("Reviewed opening reference requires provenance and a complete price band")
+        key = effective(session_key(row))
+        if key[0] in days and key[1] in symbols:
+            if key in references and dec(row["reference"]) != dec(references[key]["reference"]):
+                raise ValueError(f"Conflicting reviewed opening reference {key}")
+            references[key] = row
+    for row in review.get("reschedules", []):
+        key = session_key(row)
+        if key in rescheduling:
+            new_key = rescheduling[key]
+            values = references.get(new_key, {})
+            if row.get("reference") is not None and values and dec(row["reference"]) != dec(values["reference"]):
+                raise ValueError(f"Rescheduled reference differs from exchange archive: {new_key}")
+            references[new_key] = values | row | {"ignore_spread": True}
     announcements = defaultdict(list)
     changed_shares = set(reductions)
-    for row in tables.get("dividends", []):
+    provider_dates = {
+        effective((date.fromisoformat(row[field]), str(row["stock_id"]))) for row in tables.get("dividends", [])
+        for field in ("CashExDividendTradingDate", "StockExDividendTradingDate") if row.get(field)
+    }
+    other_notices = []
+    for row in review.get("issuer_notices", []):
+        if not row["source"].startswith("https://mopsov.twse.com.tw/"):
+            raise ValueError("Alternate issuer notices must identify an official MOPS archive")
+        if any(row.get(name) and date.fromisoformat(row[name][:10]) >= HOLDOUT
+               for name in ("AnnouncementDate", "CashExDividendTradingDate", "StockExDividendTradingDate")):
+            raise ValueError("Alternate issuer declaration contains a sealed event")
+        event_dates = {row[key] for key in ("CashExDividendTradingDate", "StockExDividendTradingDate")
+                       if row.get(key)}
+        if event_dates and not any(effective((date.fromisoformat(day), row["stock_id"])) in provider_dates
+                                   for day in event_dates):
+            other_notices.append(row)
+    for row in [*tables.get("dividends", []), *other_notices]:
         cash_day, stock_day = (row.get(k) for k in ("CashExDividendTradingDate", "StockExDividendTradingDate"))
         if cash_day:
-            announcements[date.fromisoformat(cash_day), str(row["stock_id"])].append(row)
+            announcements[effective((date.fromisoformat(cash_day), str(row["stock_id"])))].append(row)
         if stock_day:
-            changed_shares.add((date.fromisoformat(stock_day), str(row["stock_id"])))
+            changed_shares.add(effective((date.fromisoformat(stock_day), str(row["stock_id"]))))
     actions = {}
     for row in review.get("actions", []):
         if not row.get("source"):
@@ -87,24 +138,51 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
             if key in actions:
                 raise ValueError(f"Duplicate reviewed action {key}")
             actions[key] = action
-    candidate_actions = set(ex) | set(announcements) | changed_shares
+    excluded_actions = {}
+    for row in review.get("excluded_actions", []):
+        if not row.get("source") or not row.get("reason"):
+            raise ValueError("Exclusion requires provenance and a reason")
+        key = session_key(row)
+        if key in excluded_actions or key in actions:
+            raise ValueError(f"Contradictory action review {key}")
+        if key[0] in days and key[1] in symbols:
+            excluded_actions[key] = row["reason"]
+    published_actions = {key for key, row in references.items() if row.get("category")}
+    candidate_actions = set(ex) | set(announcements) | changed_shares | published_actions
     for key in sorted(candidate_actions):
         day, symbol = key
-        if not start <= day <= end or symbol not in symbols or key in actions:
+        if not start <= day <= end or symbol not in symbols or key in actions or key in excluded_actions:
+            continue
+        if day not in days:
+            critical.append(f"{symbol} {day}: corporate announcement references a non-session; check rescheduling")
             continue
         try:
-            if key in changed_shares or key not in ex:
+            reference = references.get(key)
+            if (reference and reference.get("paid_share_total") is not None
+                    and dec(reference["paid_share_total"]) > 0
+                    and dec(reference.get("cash_per_share", -1)) == 0
+                    and dec(reference.get("shares_per_thousand", -1)) == 0):
+                actions[key] = Action(day, symbol, None, dec(reference["reference"]),
+                                      kind="rights_offering", lower=dec(reference["lower"]),
+                                      upper=dec(reference["upper"]))
+                continue
+            if key in changed_shares or (key not in ex and reference is None):
                 raise ValueError("share change or missing exchange reference")
             rows = announcements[key]
-            if len(rows) != 1:
+            terms = {(row["CashEarningsDistribution"], row["CashStatutorySurplus"],
+                      row["CashDividendPaymentDate"]) for row in rows}
+            if len(terms) != 1:
                 raise ValueError("missing or ambiguous issuer announcement")
-            row = rows[0]
+            row = max(rows, key=lambda item: (item["AnnouncementDate"], item["AnnouncementTime"]))
             payout = dec(row["CashEarningsDistribution"]) + dec(row["CashStatutorySurplus"])
-            if payout <= 0 or abs(payout - dec(ex[key]["stock_and_cache_dividend"])) > dec("0.01"):
+            expected = reference.get("cash_per_share") if reference else None
+            if expected is None:
+                expected = ex.get(key, {}).get("stock_and_cache_dividend")
+            if expected is None or payout <= 0 or abs(payout - dec(expected)) > dec("0.01"):
                 raise ValueError("cash amount disagreement")
             date_time = row["AnnouncementDate"] + "T" + row["AnnouncementTime"]
             actions[key] = Action(day, symbol, datetime.fromisoformat(date_time),
-                                  dec(ex[key]["reference_price"]), payout,
+                                  dec(reference["reference"] if reference else ex[key]["reference_price"]), payout,
                                   date.fromisoformat(row["CashDividendPaymentDate"]))
         except (ValueError, KeyError, ArithmeticError) as error:
             critical.append(f"{symbol} {day}: unresolved corporate action ({error})")
@@ -121,7 +199,10 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
                 raise ValueError(f"Duplicate reviewed status {key}")
             status[key] = row["status"]
     memberships = []
-    for row in review.get("memberships", []):
+    by_symbol = defaultdict(list)
+    overrides = {row["symbol"] for row in review.get("memberships", [])}
+    membership_docs = [row for row in manifest.get("memberships", []) if row["symbol"] not in overrides]
+    for row in [*membership_docs, *review.get("memberships", [])]:
         if not row.get("source"):
             raise ValueError("Membership requires timestamp and source provenance")
         if row["symbol"] in symbols:
@@ -131,6 +212,7 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
                 datetime.fromisoformat(row["known_at"]),
                 datetime.fromisoformat(row["exit_announced_at"]) if row.get("exit_announced_at") else None,
             ))
+            by_symbol[row["symbol"]].append(memberships[-1])
 
     bars, flows = {}, {}
     previous = {}
@@ -139,12 +221,19 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
         for symbol in symbols:
             key = day, symbol
             row = price_rows.get(key)
+            if status.get(key) in {"halt", "delisted"}:
+                if row and min(dec(row[name]) for name in ("open", "max", "min", "close")) > 0:
+                    critical.append(f"{symbol} {day}: provider price contradicts reviewed {status[key]}")
+                row = None
             if row:
                 prices = tuple(dec(row[name]) for name in ("open", "max", "min", "close"))
                 if min(prices) <= 0 or int(row["Trading_Volume"]) == 0:
                     status.setdefault(key, "no_price")
                     row = None
             if row is None:
+                known = by_symbol.get(symbol)
+                if known and not any(item.eligible(datetime.combine(day, time(21, 30))) for item in known):
+                    status.setdefault(key, "outside_membership")
                 reason = status.setdefault(key, "missing")
                 missing[f"bar_{reason}"] += 1
                 if reason == "missing":
@@ -152,10 +241,16 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
                 if key in actions:
                     previous[symbol] = actions[key].reference
                 continue
-            action, official = actions.get(key), bound_rows.get(key)
+            action, official, audited = actions.get(key), bound_rows.get(key), references.get(key)
             override = None
             exempt = False
-            if official:
+            if audited:
+                reference = dec(audited["reference"])
+                if audited.get("lower") is not None:
+                    override = dec(audited["lower"]), dec(audited["upper"])
+                exempt = audited.get("limit_exempt", False)
+                reference_sources["reviewed_open_reference"] += 1
+            elif official:
                 reference = dec(official["reference_price"])
                 override = dec(official["limit_down"]), dec(official["limit_up"])
                 exempt = override == (0, 0)
@@ -163,7 +258,9 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
                 reference_sources["provider_limit_table"] += 1
             elif action:
                 reference = action.reference
-                if key in ex and ex[key].get("min_price", 0) and ex[key].get("max_price", 0):
+                if action.lower is not None:
+                    override = action.lower, action.upper
+                elif key in ex and ex[key].get("min_price", 0) and ex[key].get("max_price", 0):
                     override = dec(ex[key]["min_price"]), dec(ex[key]["max_price"])
                 reference_sources["corporate_action"] += 1
             else:
@@ -183,7 +280,8 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
                     raise ValueError(f"OHLC beyond bounds {lower}/{upper}")
                 if action and action.reference != bar.reference:
                     raise ValueError("official and action references differ")
-                if (not action and not official and row.get("spread") is not None
+                if (not action and not official and not (audited and audited.get("ignore_spread"))
+                        and row.get("spread") is not None
                         and abs(prices[3] - dec(row["spread"]) - reference) > dec("0.01")):
                     raise ValueError("published spread implies a different opening reference")
                 bars[key] = bar
@@ -235,7 +333,7 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
                 matches += 1
         verified[symbol] = dict(matches=matches, mismatches=mismatches)
         if not matches or mismatches:
-            critical.append(f"{symbol}: TWSE monthly crosscheck missing or different")
+            critical.append(f"{symbol}: exchange OHLCV crosscheck missing or different")
     if not memberships:
         issues.append("Fixed debug universe selected today; survivorship bias remains")
     else:
@@ -243,7 +341,10 @@ def normalize(cfg, tables, crosscheck, manifest, reviewed=None):
     issues.extend(["Halt/delisting/disposition histories require separate verified input",
                    "Institution timestamps are documented schedule assumptions, without vintage release archives"])
     manifest["quality"] = dict(critical=critical, issues=issues, missing=dict(missing),
-                               reference_sources=dict(reference_sources), twse_crosscheck=verified)
+                               reference_sources=dict(reference_sources), twse_crosscheck=verified,
+                               excluded_actions=len(excluded_actions),
+                               public_issuer_notices_used=len(other_notices),
+                               rescheduled_ex_dates=len(rescheduling))
     manifest["counts"] = dict(sessions=len(calendar), bars=len(bars), flows=len(flows),
                               actions=len(actions), index=len(index), benchmark=len(benchmark))
     market = Market(calendar, symbols, bars, flows, index, benchmark, actions, status, tuple(memberships))
@@ -280,7 +381,8 @@ def serialize(market):
         "index": [dict(session=d, close=p, available_at=t) for d, (p, t) in sorted(market.index.items())],
         "benchmark": [dict(session=d, close=p) for d, p in sorted(market.benchmark.items())],
         "actions": [asdict(value) for _, value in sorted(market.actions.items())],
-        "status": [dict(session=d, symbol=s, status=v) for (d, s), v in sorted(market.status.items())],
+        "status": [dict(session=d, symbol=s, status=v, is_tradable=market.is_tradable(d, s))
+                   for (d, s), v in sorted(market.status.items())],
         "memberships": [asdict(value) for value in market.memberships],
     }
 
@@ -294,9 +396,11 @@ def save_snapshot(root: Path, market: Market, manifest: dict) -> Path:
         read_snapshot(destination)
         write_json(root / "latest.json", {"snapshot": snapshot})
         return destination
-    with tempfile.TemporaryDirectory(dir=root) as temp:
-        stage = Path(temp) / snapshot
-        stage.mkdir()
+    # A private TemporaryDirectory applies an owner-only DACL on Windows.
+    # Snapshots need the workspace ACL so offline and approved HTTP runs agree.
+    stage = root / f".snapshot-{uuid4().hex}"
+    stage.mkdir()
+    try:
         tables = {}
         for name, records in serialize(market).items():
             path = stage / f"{name}.parquet"
@@ -304,7 +408,15 @@ def save_snapshot(root: Path, market: Market, manifest: dict) -> Path:
             tables[name] = {"rows": len(records), "sha256": sha256(path.read_bytes()).hexdigest()}
         manifest = dict(manifest, snapshot=snapshot, schema_version=1, parquet=tables)
         write_json(stage / "manifest.json", manifest)
-        stage.replace(destination)
+        try:
+            stage.rename(destination)
+        except FileExistsError:
+            read_snapshot(destination)
+    finally:
+        if stage.exists():
+            for file in stage.iterdir():
+                file.unlink()
+            stage.rmdir()
     write_json(root / "latest.json", {"snapshot": snapshot})
     return destination
 
@@ -326,8 +438,11 @@ def read_snapshot(path: Path):
             low, high = row.pop("exchange_lower"), row.pop("exchange_upper")
             yield (d, s), Bar(**row, exchange_limits=(low, high) if low is not None else None)
 
+    calendar = tuple(row["session"] for row in tables["calendar"])
+    if not calendar or calendar[0] < DEVELOPMENT_START or calendar[-1] >= HOLDOUT:
+        raise ValueError("Snapshot calendar contains data outside the development period")
     market = Market(
-        tuple(row["session"] for row in tables["calendar"]), tuple(manifest["symbols"]),
+        calendar, tuple(manifest["symbols"]),
         dict(read_bars()),
         {(row.pop("session"), row.pop("symbol")): Flow(**row) for row in tables["flows"]},
         {row["session"]: (row["close"], row["available_at"]) for row in tables["index"]},

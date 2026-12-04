@@ -1,0 +1,215 @@
+{
+  "actions": [
+    {
+      "session": "2015-08-06",
+      "symbol": "1216",
+      "announced_at": "2015-07-15T15:05:28",
+      "reference": "53.50",
+      "lower": "48.15",
+      "upper": "58.80",
+      "kind": "stock_dividend",
+      "cash_per_old": "1.40",
+      "pay_date": "2015-09-10",
+      "shares_per_old": "1.04",
+      "delivery_date": "2015-09-25",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20150806&endDate=20150806&response=json | https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1216&T1=20150806&response=json | MOPS t05st01_detail (1216,1040715,1,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac914c81e0312f1545e978da24f63469b5f35aa5f5601879ecf4c3fb8423fd342ef1fce23bf092429fb6eae1ee1a7d12d414e06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4 | https://www.ir-cloud.com/taiwan/1216/annual/2015/CH/2015_C_GYcLU3hmbeaU.pdf#page=58",
+      "fractional_price": "10",
+      "fractional_round_down": true,
+      "fractional_source": "MOPS t05st01_detail (1216,1040326,2,sii), 2015-03-26 16:37:01, 第十項 https://mops.twse.com.tw/mops/#/web/t05st01"
+    },
+    {
+      "session": "2016-12-06",
+      "symbol": "3474",
+      "announced_at": "2016-11-23T18:31:08",
+      "reference": "30",
+      "kind": "cash_merger",
+      "cash_per_old": "30",
+      "merger_tax_rate": "0.003",
+      "source": "MOPS 歷史公告索引（3474,1051123,1,pub） https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20160101&response=json | https://www.sec.gov/Archives/edgar/data/723125/000072312516000176/a2016q2ex2-6shareswapagree.htm | https://investors.micron.com/news/press-release/2016/Micron-Technology-Completes-Acquisition-of-Inotera-Memories-of-Taiwan-12-06-2016/default.aspx | https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=6 | https://ae.marketscreener.com/quote/stock/INOTERA-MEMORIES-INC-6498718/news/Inotera-Memories-Supplemental-Announcement-of-Inotera-Memories-Inc-Terminates-its-Securities-Lis-23453414/"
+    }
+  ],
+  "excluded_actions": [],
+  "references": [
+    {
+      "date": "2017-07-28",
+      "stock_id": "1216",
+      "reference": "60.50",
+      "ignore_spread": true,
+      "source": "MOPS t05st01_detail (1216,1060727,3,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20170701&stockNo=1216&response=json | https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL007304&FLDATE=20160125&LSER=001 | TWSE 復牌日價差 X0.00，2017-07-26 是最後可成交日。"
+    },
+    {
+      "date": "2017-09-22",
+      "stock_id": "2498",
+      "reference": "69.30",
+      "ignore_spread": true,
+      "source": "MOPS t05st01_detail (2498,1060921,3,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20170901&stockNo=2498&response=json | https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL007304&FLDATE=20160125&LSER=001 | TWSE 復牌日價差 X0.00，2017-09-20 是最後可成交日。"
+    },
+    {
+      "date": "2018-07-02",
+      "stock_id": "2303",
+      "reference": "16.95",
+      "ignore_spread": true,
+      "source": "MOPS t05st01_detail (2303,1070629,5,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20180601&stockNo=2303&response=json | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20180701&stockNo=2303&response=json | https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL007304&FLDATE=20160125&LSER=001 | TWSE 復牌日價差 X0.00，2018-06-28 是最後可成交日。"
+    },
+    {
+      "date": "2020-08-14",
+      "stock_id": "4938",
+      "reference": "62.10",
+      "ignore_spread": true,
+      "source": "MOPS t05st01_detail (4938,1090813,2,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200801&stockNo=4938&response=json | https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL007304&FLDATE=20160125&LSER=001 | TWSE 復牌日價差 X0.00，2020-08-12 是最後可成交日。"
+    },
+    {
+      "date": "2020-08-19",
+      "stock_id": "2474",
+      "reference": "206.00",
+      "ignore_spread": true,
+      "source": "MOPS t05st01_detail (2474,1090818,4,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200801&stockNo=2474&response=json | https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL007304&FLDATE=20160125&LSER=001 | TWSE 復牌日價差 X0.00，2020-08-17 是最後可成交日。"
+    },
+    {
+      "date": "2022-02-23",
+      "stock_id": "3037",
+      "reference": "237.50",
+      "ignore_spread": true,
+      "source": "MOPS t05st01_detail (3037,1110222,4,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20220201&stockNo=3037&response=json | https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL007304&FLDATE=20160125&LSER=001 | TWSE 復牌日價差 X0.00，2022-02-21 是最後可成交日。"
+    }
+  ],
+  "status": [
+    {
+      "date": "2015-10-02",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2015-10-05",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2015-10-06",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2015-10-07",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2015-10-08",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2015-10-12",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2015-10-13",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2015-10-14",
+      "stock_id": "2833",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20151001&stockNo=2833&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20150101&response=json | MOPS t05st01_detail (2833,1040828,7,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.ctbcholding.com/2016CSR.pdf#page=10 | TWSE 停止交易後於 2015-10-15 終止上市。 | https://mopsov.twse.com.tw/mops/web/ajax_t59sb08?parameters=32b138d25ee38c00fbf70ec5a53724979bf17e8cdf334ae39f6dd7d581edac91a0e8f3998f193eb7ff10f19c363f41cbbc7a6e94485e95bb99c5908258f045d15d9670dd1da023da9bd26529d9c85cade06a3ca6baafe0332e80f65a9272af56aeb537f477d135aaa7cfe6b60d70cfc4"
+    },
+    {
+      "date": "2016-11-30",
+      "stock_id": "3474",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20161101&stockNo=3474&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20160101&response=json | MOPS t05st01_detail (3474,1051123,1,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://investors.micron.com/news/press-release/2016/Micron-Technology-Completes-Acquisition-of-Inotera-Memories-of-Taiwan-12-06-2016/default.aspx | 最後交易 2016-11-29，2016-12-06 終止上市。"
+    },
+    {
+      "date": "2016-12-01",
+      "stock_id": "3474",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20161101&stockNo=3474&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20160101&response=json | MOPS t05st01_detail (3474,1051123,1,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://investors.micron.com/news/press-release/2016/Micron-Technology-Completes-Acquisition-of-Inotera-Memories-of-Taiwan-12-06-2016/default.aspx | 最後交易 2016-11-29，2016-12-06 終止上市。"
+    },
+    {
+      "date": "2016-12-02",
+      "stock_id": "3474",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20161101&stockNo=3474&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20160101&response=json | MOPS t05st01_detail (3474,1051123,1,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://investors.micron.com/news/press-release/2016/Micron-Technology-Completes-Acquisition-of-Inotera-Memories-of-Taiwan-12-06-2016/default.aspx | 最後交易 2016-11-29，2016-12-06 終止上市。"
+    },
+    {
+      "date": "2016-12-05",
+      "stock_id": "3474",
+      "status": "halt",
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20161101&stockNo=3474&response=json | https://www.twse.com.tw/rwd/zh/company/suspendListing?date=20160101&response=json | MOPS t05st01_detail (3474,1051123,1,pub) https://mops.twse.com.tw/mops/#/web/t05st01 | https://investors.micron.com/news/press-release/2016/Micron-Technology-Completes-Acquisition-of-Inotera-Memories-of-Taiwan-12-06-2016/default.aspx | 最後交易 2016-11-29，2016-12-06 終止上市。"
+    },
+    {
+      "date": "2017-07-27",
+      "stock_id": "1216",
+      "status": "halt",
+      "source": "MOPS t05st01_detail (1216,1060727,3,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20170701&stockNo=1216&response=json"
+    },
+    {
+      "date": "2017-09-21",
+      "stock_id": "2498",
+      "status": "halt",
+      "source": "MOPS t05st01_detail (2498,1060921,3,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20170901&stockNo=2498&response=json"
+    },
+    {
+      "date": "2018-06-29",
+      "stock_id": "2303",
+      "status": "halt",
+      "source": "MOPS t05st01_detail (2303,1070629,5,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20180601&stockNo=2303&response=json"
+    },
+    {
+      "date": "2020-08-13",
+      "stock_id": "4938",
+      "status": "halt",
+      "source": "MOPS t05st01_detail (4938,1090813,2,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200801&stockNo=4938&response=json"
+    },
+    {
+      "date": "2020-08-18",
+      "stock_id": "2474",
+      "status": "halt",
+      "source": "MOPS t05st01_detail (2474,1090818,4,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20200801&stockNo=2474&response=json"
+    },
+    {
+      "date": "2022-02-22",
+      "stock_id": "3037",
+      "status": "halt",
+      "source": "MOPS t05st01_detail (3037,1110222,4,sii) https://mops.twse.com.tw/mops/#/web/t05st01 | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20220201&stockNo=3037&response=json"
+    }
+  ],
+  "reschedules": [
+    {
+      "date": "2015-07-10",
+      "stock_id": "2439",
+      "effective": "2015-07-13",
+      "reference": "62.00",
+      "lower": "55.80",
+      "upper": "68.10",
+      "source": "https://www.twse.com.tw/zh/about/suspended_faq.html | https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20150710&endDate=20150710&response=json | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20150701&stockNo=2439&response=json | https://mopsov.twse.com.tw/mops/web/ajax_t108sb22?parameters=8d8d3b5fa25c077645dea804b3452cbaa6f3e7c368f122d0ee991ed86e9ac89da947c8bbbf1ffbc601cb76736e9e5e79482edc8fafbb7395009b24ba43295240d47df8ea420867d8ff8cd17207e575d1aa135db8155966038bdaa41d7df2959558eae042143b2a1d975dee7a76d9a799"
+    },
+    {
+      "date": "2023-08-03",
+      "stock_id": "1216",
+      "effective": "2023-08-04",
+      "reference": "73.10",
+      "lower": "65.80",
+      "upper": "80.30",
+      "source": "https://www.twse.com.tw/zh/about/suspended_faq.html | https://investoredu.twse.com.tw/FileSystem/FileUpload/be0109d1-76a0-4412-a00d-58a88c6e1714.pdf | https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20230803&endDate=20230803&response=json | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20230801&stockNo=1216&response=json | https://mopsov.twse.com.tw/mops/web/ajax_t108sb22?parameters=3a8038396c50a92e8d3f94721d19179ea6f3e7c368f122d0ee991ed86e9ac89da947c8bbbf1ffbc601cb76736e9e5e79482edc8fafbb7395009b24ba43295240d47df8ea420867d8ff8cd17207e575d11282ebbe5e4675e97e73ae8bfdcb4fae913075014c8bd7313ae004356fd9e23b"
+    },
+    {
+      "date": "2023-08-03",
+      "stock_id": "9938",
+      "effective": "2023-08-04",
+      "reference": "53.80",
+      "lower": "48.45",
+      "upper": "59.10",
+      "source": "https://www.twse.com.tw/zh/about/suspended_faq.html | https://investoredu.twse.com.tw/FileSystem/FileUpload/be0109d1-76a0-4412-a00d-58a88c6e1714.pdf | https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20230803&endDate=20230803&response=json | https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20230801&stockNo=9938&response=json | https://mopsov.twse.com.tw/mops/web/ajax_t108sb22?parameters=c7e4212f233dde38b8d36781ad690482a6f3e7c368f122d0ee991ed86e9ac89da947c8bbbf1ffbc601cb76736e9e5e79482edc8fafbb7395009b24ba43295240d47df8ea420867d8ff8cd17207e575d11282ebbe5e4675e97e73ae8bfdcb4faec9d07921a4b59649bab340fe1bddb09a"
+    }
+  ]
+}

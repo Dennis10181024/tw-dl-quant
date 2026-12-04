@@ -1,14 +1,33 @@
 ﻿git version 2.53.0.windows.1
 name, driver_version, memory.total [MiB], memory.free [MiB], compute_cap
-NVIDIA GeForce RTX 5070 Laptop GPU, 621.24, 8151 MiB, 279 MiB, 12.0
+NVIDIA GeForce RTX 5070 Laptop GPU, 621.24, 8151 MiB, 6353 MiB, 12.0
 {
   "python": "3.12.16",
-  "executable": ".venv/Scripts/python.exe",
   "platform": "win-amd64",
-  "os": "Windows-11-10.0.26200-SP0",
+  "os": "Windows-11-10.0.26300-SP0",
+  "requested_device": "cuda",
   "packages": {
     "pytest": "8.4.2",
     "pyarrow": "21.0.0",
-    "torch": null
-  }
+    "torch": "2.11.0+cu130"
+  },
+  "pytorch_version": "2.11.0+cu130",
+  "runtime_cuda": "13.0",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "wheel_architectures": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "device": "cuda",
+  "matmul_backward": "PASS",
+  "cuda_smoke": true
 }

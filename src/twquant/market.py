@@ -1,7 +1,7 @@
 """Exchange price ladder and the input contract shared by all simulations."""
 
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, time
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP
 
 ZERO = Decimal("0")
@@ -56,6 +56,7 @@ class Bar:
     limit_exempt: bool = False
     available_at: datetime | None = None
     exchange_limits: tuple[Decimal, Decimal] | None = None
+    opening_time: time | None = None
 
     def __post_init__(self):
         prices = (self.open, self.high, self.low, self.close, self.reference)
@@ -91,23 +92,49 @@ class Flow:
 class Action:
     session: date
     symbol: str
-    announced_at: datetime
+    announced_at: datetime | None
     reference: Decimal
     cash_per_old: Decimal = ZERO
     pay_date: date | None = None
     shares_per_old: Decimal = Decimal("1")
     delivery_date: date | None = None
+    kind: str = "dividend"
+    replace_all_shares: bool = False
+    lower: Decimal | None = None
+    upper: Decimal | None = None
+    fractional_price: Decimal | None = None
+    fractional_pay_date: date | None = None
+    fractional_round_down: bool = False
+    merger_tax_rate: Decimal | None = None
 
     def __post_init__(self):
-        if (self.announced_at.date() >= self.session or self.reference <= 0
+        if ((self.announced_at is None and not (
+            self.kind == "rights_offering" and self.cash_per_old == 0 and self.shares_per_old == 1
+        )) or (self.announced_at is not None and self.announced_at.date() >= self.session)
+                or self.reference <= 0
                 or self.cash_per_old < 0 or self.shares_per_old <= 0):
             raise ValueError("Invalid corporate action or knowledge time")
-        if self.cash_per_old and (self.pay_date is None or self.pay_date < self.session):
+        if self.cash_per_old and (
+            (self.pay_date is None and self.kind != "cash_merger")
+            or (self.pay_date is not None and self.pay_date < self.session)
+        ):
             raise ValueError("Cash distribution needs a valid payment date")
+        if self.kind == "cash_merger" and (
+            self.cash_per_old <= 0 or self.shares_per_old != 1
+            or self.merger_tax_rate is None or not ZERO <= self.merger_tax_rate < 1
+        ):
+            raise ValueError("Cash merger requires a verified consideration and explicit tax treatment")
         if self.shares_per_old != 1 and (
             self.delivery_date is None or self.delivery_date < self.session
         ):
             raise ValueError("Share change needs a valid delivery date")
+        if (self.lower is None) != (self.upper is None):
+            raise ValueError("Corporate action needs both explicit price bounds or neither")
+        if ((self.fractional_price is not None and self.fractional_price <= 0)
+                or (self.fractional_pay_date is not None and (
+                    self.fractional_price is None or self.fractional_pay_date < self.session
+                ))):
+            raise ValueError("Invalid cash-in-lieu price or date")
 
 
 @dataclass(frozen=True)
@@ -142,13 +169,14 @@ class Market:
     actions: dict[tuple[date, str], Action] = field(default_factory=dict)
     status: dict[tuple[date, str], str] = field(default_factory=dict)
     memberships: tuple[Membership, ...] = ()
+    odd_bars: dict[tuple[date, str], Bar] = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.calendar or tuple(sorted(set(self.calendar))) != self.calendar:
             raise ValueError("Calendar must be nonempty, unique and sorted")
         days = set(self.calendar)
         symbols = set(self.symbols)
-        for table in (self.bars, self.flows, self.actions, self.status):
+        for table in (self.bars, self.odd_bars, self.flows, self.actions, self.status):
             if any(day not in days or symbol not in symbols for day, symbol in table):
                 raise ValueError("Data key outside calendar or universe")
         for (day, symbol), bar in self.bars.items():
@@ -163,6 +191,17 @@ class Market:
             bar = self.bars.get(key)
             if bar is not None and bar.reference != action.reference:
                 raise ValueError("Action reference disagrees with bar")
+        for (day, symbol), bar in self.odd_bars.items():
+            if (day < date(2020, 10, 26) or bar.opening_time is None
+                    or not time(9, 10) <= bar.opening_time <= time(13, 30)
+                    or self.state(day, symbol) != "tradable"):
+                raise ValueError("Odd-lot bars require a valid first match and a tradable session")
+            official = self.bars.get((day, symbol))
+            if official is None or bar.reference != official.reference or bar.bounds(day) != official.bounds(day):
+                raise ValueError("Odd-lot bar must use the exchange's regular-session reference and price band")
+            lo, hi = bar.bounds(day)
+            if bar.low < lo or bar.high > hi:
+                raise ValueError("Odd-lot bar is outside the exchange's price band")
 
     def available(self, as_of: datetime, symbol: str) -> bool:
         if self.memberships:
@@ -172,3 +211,6 @@ class Market:
     def state(self, day: date, symbol: str) -> str:
         key = day, symbol
         return self.status.get(key, "tradable" if key in self.bars else "missing")
+
+    def is_tradable(self, day: date, symbol: str) -> bool:
+        return (day, symbol) in self.bars and self.state(day, symbol) == "tradable"

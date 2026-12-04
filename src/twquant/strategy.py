@@ -135,10 +135,36 @@ def build_features(cfg: Config, market: Market) -> dict[tuple[date, str], Featur
     return rows
 
 
-def trend_pullback(cfg: Config, market: Market, features: dict) -> dict[date, list[Signal]]:
+def active_liquid_symbols(cfg, market, universe):
+    window = {symbol: deque(maxlen=20) for symbol in market.symbols}
+    daily = {}
+    for day in market.calendar:
+        if day >= HOLDOUT:
+            break
+        as_of = datetime.combine(day, cfg.signal.decision_time)
+        ranks = []
+        for symbol in market.symbols:
+            bar = market.bars.get((day, symbol))
+            history = window[symbol]
+            if bar is None or bar.available_at is None or bar.available_at > as_of:
+                history.clear()
+                continue
+            history.append(bar.turnover)
+            if len(history) == 20 and bar.close >= universe["min_price"] and market.available(as_of, symbol):
+                average = mean(history)
+                if average >= universe["min_turnover_20"]:
+                    ranks.append((-average, symbol))
+        daily[day] = {symbol for _, symbol in sorted(ranks)[:universe["max_active"]]}
+    return daily
+
+
+def trend_pullback(cfg: Config, market: Market, features: dict, universe=None) -> dict[date, list[Signal]]:
     conditions = cfg.signal
     signals = {}
+    eligible = active_liquid_symbols(cfg, market, universe) if universe else None
     for (day, symbol), row in sorted(features.items()):
+        if eligible is not None and symbol not in eligible.get(day, ()):
+            continue
         pullback = conditions.pullback_atr * float(row.atr_raw * row.scale)
         if (market.available(row.as_of, symbol)
                 and row.closing > row.ema_fast > row.ema_slow

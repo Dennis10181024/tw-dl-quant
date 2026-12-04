@@ -1,0 +1,46 @@
+﻿{
+  "actions": [
+    {
+      "session": "2017-07-25",
+      "symbol": "1476",
+      "announced_at": "2017-07-07T14:41:54",
+      "reference": "356.50",
+      "lower": "321.00",
+      "upper": "392.00",
+      "cash_per_old": "10.50",
+      "pay_date": "2017-08-30",
+      "shares_per_old": "1.02",
+      "delivery_date": "2017-09-01",
+      "kind": "stock_dividend",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1476&T1=20170725&response=json | MOPS 民國 106 年 8 月 14 日「公告本公司盈餘轉增資新股發放暨上市日期」，https://mops.twse.com.tw/mops/#/web/t146sb10 | 股利發放與公布時間對照 FinMind TaiwanStockDividend。"
+    },
+    {
+      "session": "2016-08-24",
+      "symbol": "1533",
+      "announced_at": "2016-08-09T16:41:54",
+      "reference": "45.60",
+      "lower": "41.10",
+      "upper": "50.10",
+      "cash_per_old": "0.10",
+      "pay_date": "2016-09-14",
+      "shares_per_old": "1.04",
+      "delivery_date": "2016-09-30",
+      "kind": "stock_dividend",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1533&T1=20160824&response=json | MOPS 民國 105 年 9 月 26 日「本公司105年增資新股發放暨上市日期公告」，https://mops.twse.com.tw/mops/#/web/t146sb10 | 股利發放與公布時間對照 FinMind TaiwanStockDividend。"
+    },
+    {
+      "session": "2015-08-27",
+      "symbol": "1736",
+      "announced_at": "2015-08-12T14:55:18",
+      "reference": "39.40",
+      "lower": "35.50",
+      "upper": "43.30",
+      "cash_per_old": "1.50",
+      "pay_date": "2015-10-08",
+      "shares_per_old": "1.005",
+      "delivery_date": "2015-10-08",
+      "kind": "stock_dividend",
+      "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=1736&T1=20150827&response=json | MOPS 民國 104 年 10 月 5 日「喬山健康科技股份有限公司104年現金股利及盈餘轉增資發行新股上市公告」，https://mops.twse.com.tw/mops/#/web/t146sb10 | 股利發放與公布時間對照 FinMind TaiwanStockDividend。"
+    }
+  ]
+}

@@ -143,7 +143,7 @@ def write_backtest(path: Path, cfg, manifest, results, start, end, synthetic):
         stats = metrics(result, dec(cfg.risk.initial_cash), benchmark=(mode == "0"))
         summary[mode] = stats
         csv_file(folder / "trades.csv", TRADE_FIELDS, (trade_record(t) for t in result.trades))
-        fields = ("trade_id", "symbol", "session", "phase", "side", "shares", "price",
+        fields = ("trade_id", "symbol", "session", "executed_at", "phase", "side", "shares", "price",
                   "fee", "tax", "impact", "reason", "gross", "cost", "cash_change")
         csv_file(folder / "fills.csv", fields, (
             dict(asdict(f), gross=f.gross, cost=f.cost, cash_change=f.cash_change) for f in result.fills
@@ -160,6 +160,7 @@ def write_backtest(path: Path, cfg, manifest, results, start, end, synthetic):
 
     title = "合成資料執行驗證" if synthetic else "台股開發期基礎策略回測"
     lines = [f"# {title}", "", f"期間 {start} 至 {end}，快照 `{manifest['snapshot']}`。", "",
+             f"本次包含 {len(manifest['symbols'])} 檔。所用標的、來源指紋及設定見 `data_version.json`。", "",
              "0 為加權報酬指數，首日收盤歸一化。A 為單一停利與初始停損，B 為分批停利，C 從次一交易日起套用移動停損。"
              "三種策略共用訊號、成本與資金約束。持有期間差異會改變後續可接受的委託。", "",
              "| 版本 | 平倉筆數 | 完整淨勝率 | 每筆淨期望值（元） | 最大回撤 | 累計淨報酬 | 平均曝險 | 成本（元） |",
@@ -170,15 +171,26 @@ def write_backtest(path: Path, cfg, manifest, results, start, end, synthetic):
                      f"{cell(stats['net_expectancy'])} | {cell(stats['max_drawdown'], True)} | "
                      f"{cell(stats['net_total_return'], True)} | {cell(stats['mean_exposure'], True)} | "
                      f"{cell(stats['total_cost'])} |")
+    pair_size = "200 股" if cfg.execution.lot_mode == "odd_lot" else "兩張"
     lines += ["", "逐筆損益合併同一個 trade_id 的所有成交。未平倉交易列入淨值，勝率及期望值只計完整平倉。",
-              "paired_exit_outcomes.csv 另以每個候選固定兩張比較 A／B／C，排除投組的資金競用。",
+              f"paired_exit_outcomes.csv 另以每個候選固定{pair_size}比較 A／B／C，排除投組的資金競用。",
               "成本前報酬把同一批成交的費用加回淨值，用於觀察成本差異。"
               "Sharpe 與 Sortino 採零無風險利率及 252 日年化。未定義的比率顯示為空值。",
               "跌停封鎖與跳空可能使損失超過風險預算。委託排隊、盤中路徑與可成交量須由更高頻資料驗證。", ""]
     if synthetic:
         lines.append("此處所有行情、法人及帳戶結果均為人工合成，用於驗證流程。")
     else:
-        lines.append("本次為開發期固定小樣本驗證。2024 年起封存，尚無樣本外績效。")
+        if manifest.get("admission"):
+            lines.append(f"完整歷史候選池有 {len(manifest['admission']['excluded'])} 檔因來源品質排除。"
+                         "篩選可能造成選擇偏差。已知歷史終止交易事件以公告生效日處理。")
+        lines.append("2024 年起封存，尚無樣本外績效。")
+    evidence = manifest.get("label_evidence")
+    if evidence:
+        lines += ["", "## 候選標籤與開發期時間切割", "",
+                  f"{evidence['candidates']:,} 筆候選中，{evidence['complete']:,} 筆有完整交易標籤，"
+                  f"{evidence['usable']:,} 筆同時具備可用的 20 日特徵。", "",
+                  "| 驗證年 | 擴展訓練樣本 | 驗證樣本 |", "|---|---:|---:|"]
+        lines.extend(f"| {f['year']} | {f['train']:,} | {f['validation']:,} |" for f in evidence["folds"])
     atomic(path / "backtest_report.md", ("\n".join(lines) + "\n").encode("utf-8-sig"))
     return summary
 
@@ -197,6 +209,7 @@ def write_dataset(path, cfg, manifest, candidates, sequences, outcomes, folds, e
     write_json(path / "initial_excursions.json", excursions)
     write_json(path / "manifest.json", dict(
         snapshot=manifest["snapshot"], synthetic=synthetic, tables=metadata,
+        development_start=manifest["start"], development_end=manifest["end"],
         cfg_sha256=sha256(cfg.path.read_bytes()).hexdigest(),
         complete_labels=sum(row["label_end"] is not None for row in outcomes),
         complete_label_features=len({row["candidate_id"] for row in outcomes if row["label_end"]}

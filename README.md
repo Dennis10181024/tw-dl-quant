@@ -2,6 +2,33 @@
 
 本專題用相同的訊號、交易成本及資金限制，比較台股波段交易的出場規則。第一階段提供 FinMind 資料管線、事件驅動回測、整筆淨損益標籤及時間切割。模型訓練等公司行動及樣本量驗收後開始。
 
+## Phase 1.5
+
+五檔受阻案件已用 TWSE 比對與 MOPS 公告逐筆核對。清理五檔與建立歷史擴充池使用同一驗收閘門。2024 年起的行情仍封存。 [資料驗收](artifacts/verification/data_quality.md) · [公司行動證據](docs/phase15_source_review.md)
+
+```powershell
+# 原五檔，這台電腦保留了下載的原始回應
+.\scripts\run.ps1 download --offline --reviewed configs/phase15_five_reviewed.json
+
+# 從 2015 年的 TWSE/TPEx 歷史橫截面形成股票池，再套用當日可知的 20 日流動性
+.\scripts\run.ps1 lifecycle --out data/phase15/lifecycle.csv
+.\scripts\run.ps1 download --pool dev_pool_50 --lifecycle data/phase15/lifecycle.csv --reviewed configs/phase15_five_reviewed.json
+.\.venv\Scripts\python.exe scripts/collect_public_notices.py --out data/phase15/public_notices.json
+.\.venv\Scripts\python.exe scripts/collect_exchange_references.py --out data/phase15/auction_references.json
+.\scripts\run.ps1 download --offline --pool dev_pool_50 --lifecycle data/phase15/lifecycle.csv --reviewed configs/phase15_five_reviewed.json --issuer-notices data/phase15/public_notices.json --opening-references data/phase15/auction_references.json
+# 把上一行輸出的待覆核快照目錄代入下行。品質未通過時 download 回傳 2。
+.\.venv\Scripts\python.exe scripts/collect_exchange_references.py --out data/phase15/auction_references_v2.json --details-from data/processed/YOUR_SNAPSHOT/manifest.json
+.\scripts\run.ps1 download --offline --pool dev_pool_50 --lifecycle data/phase15/lifecycle.csv --reviewed configs/phase15_five_reviewed.json --reviewed configs/phase15_expanded_reviewed.json --reviewed configs/phase15_issuance_reviewed.json --issuer-notices data/phase15/public_notices.json --opening-references data/phase15/auction_references_v2.json --admit-reviewed
+```
+
+兩個股票池都由 `configs/universe.yaml` 設定。 `dev_pool_50` 的 2015 年名冊列 58 檔上市、20 檔上櫃，每天最多納入 60 檔。 `full_liquid_pool` 可用 220 檔歷史候選，每天最多選 200 檔。實際進入候選需要當時股價至少 15 元、20 個交易日平均成交金額至少 1 億元，並通過各標的品質查驗。 `--admit-reviewed` 將被排除的代號和原因放進快照，這類資料品質篩選本身可能帶來選擇偏差。規模擴大時先下載 `--pool full_liquid_pool`，股利公告腳本也加同名 `--pool`。匿名或帶 Token 的每小時上限由供應商與本機共同限制。HTTP 402 時等待額度回復後，重跑同一指令可沿用已保存的快取。
+
+歷史生命週期使用兩個交易所逐年限定的終止清單。若另有掛牌、合併、轉板公告，`--lifecycle` 接受 `market,symbol,event,effective,announced_at,source,continuity` 欄位。已確認同一證券轉板可註記 `same_security`。覆蓋範圍依匯入檔與當時名冊為準。
+
+回測的整張模式預設最低費 20 元、滑價 10 bps。零股模式最低費 1 元、滑價 30 bps，限制每委託 1–999 股，且須指定 `--lot-mode odd_lot --odd-bars <csv>`。該 CSV 欄位為 `session,symbol,open,high,low,close,volume,turnover,first_match,source`，第一筆撮合時間以盤中零股來源紀錄為準。盤後以 T+2 分別記錄已交割現金與兩個交易日內的應收、應付，買進前保留未交割應付，仍未到帳的賣出款不計入購買額度。出價到漲、跌停時採開盤就保守拒買或延後賣，當日高低價只在後續盤中或收盤階段使用。 [TWSE 交易制度](https://www.twse.com.tw/en/products/system/trading.html) · [TWSE 交割](https://www.twse.com.tw/en/about/company/service.html)
+
+`check_environment.ps1 -Device cuda` 會實際執行 CUDA 矩陣乘法並檢查雙輸入梯度。若要重建本機 GPU 測試環境，可在已安裝 Windows x64 CPython 3.12 的 `.venv` 執行 `python -m pip install "torch==2.11.0+cu130" --index-url https://download.pytorch.org/whl/cu130`。模型入口 `prepare-training --dataset <dataset-dir> --device auto|cuda|cpu` 會核對前樣本外區間、資料指紋與各折樣本門檻，成功才交付運算裝置設定。 [PyTorch Windows wheel](https://pytorch.org/get-started/previous-versions/)
+
 ## Windows 快速開始
 
 在專案根目錄執行。環境需 Windows x64 CPython 3.12 與 Git。預設安裝 PyArrow、pytest 及固定版本的依賴。若 `python` 指向 MSYS，而 Windows 的 `py` 未找到 3.12，使用 `-PythonExe` 傳入 Windows 版 `python.exe` 的完整路徑。本機已建立並測試 `.venv`。
@@ -30,13 +57,13 @@
 
 下載顯示快照目錄。後續指令可加 `--snapshot data/processed/<id>` 鎖定它，因為預設快照會隨最後一次下載更新。遇到 `quality.critical` 時回測會拒絕啟動。跨時間的固定樣本只用於除錯與開發期實驗。下載原始 JSON 以請求索引指向 SHA-256 檔案，已完成的年度請求會在重跑時略過；`--refresh` 更新索引，保留原有內容雜湊檔。可在 PowerShell 環境變數或從 `.env.example` 複製的 `.env` 設定 `FINMIND_TOKEN`，以適用的 API 權限取得資料。 `--official-limits` 可嘗試單股限價表。
 
-實際報告採 2330 的 2015–2023 年快照，以 2015–2018 年建立初始特徵與 MAE/MFE 分布，績效表衡量 2019–2023 年。2024 年起的行情、特徵及標籤由程式硬性封存。 [開發期回測](artifacts/development/backtest_report.md) · [工作包與驗收](TODO.md)
+回測以 2015–2018 年建立初始特徵與 MAE/MFE 分布，績效表衡量 2019–2023 年。Phase 1 的初始比較使用 2330，Phase 1.5 的報告記錄通過擴充審核的股票池。2024 年起的行情、特徵及標籤由程式硬性封存。 [開發期回測](artifacts/development/backtest_report.md) · [工作包與驗收](TODO.md)
 
 公開儲存庫保留程式、回測摘要、模擬交易及驗收紀錄。完整的逐日淨值曲線、特徵和標籤 Parquet 由上述指令在本機重建。行情來源為 FinMind，並以 TWSE 公開檔案抽查。 [FinMind 資料授權說明](https://finmind.github.io/Disclaimer/)
 
 ## 資料與執行契約
 
-- 時間按台北時間保存。t 日 21:00 盤後確認，最早 t+1 交易日普通市場開盤進場。訊號需要 EMA20 > EMA60、收盤站上 EMA20、低點落在 EMA20 的 0.75 ATR 內、收盤高於當日開盤及前收、五日外資和投信淨買超，以及二十日平均成交金額門檻。證券篩選與檔位參數都在 `configs/phase1.toml`。
+- 時間按台北時間保存。t 日 21:30 盤後確認，最早 t+1 交易日所選市場的首筆撮合進場。訊號需要 EMA20 > EMA60、收盤站上 EMA20、低點落在 EMA20 的 0.75 ATR 內、收盤高於當日開盤及前收、五日外資和投信淨買超，以及二十日平均成交金額門檻。
 - `bars_raw` 提供成交、漲跌幅與升降單位。 `bars_causal` 自適用公司行動當日起向前鏈接尺度，EMA 與 ATR 輸入使用這個一致的尺度，交易訊號轉回原價單位。法人一個類別缺值時拒絕發出需要該資料的訊號。
 - 模擬普通股整張交易。如果只有一張，B 使用單一 TP2；分批停利移動的新保護價隔日生效。同步訊號依代號排序，以開盤前已知成交金額限制委託。日 K 同時觸及停損停利時優先停損。跳空用開盤成交價，限價側不可成交時延至下一個可執行時點。滑價以獨立成本扣除；盤中回測按合法觸及價計算，不以滑價構造超出日 K 的成交價。
 - 公司行動按生效日處理。現金股利先記應收，發放日併回現金。換股比例與新股交付日期須可追溯；庫存有可交付數量限制。零股餘額保留，畸零股、併購、特殊退款與交割事件須另行對帳。價格無法驗證、全天停牌或資料缺漏時維持不可成交狀態。

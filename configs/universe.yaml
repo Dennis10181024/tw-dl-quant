@@ -1,0 +1,28 @@
+lot_mode: whole_lot
+execution:
+  whole_lot:
+    minimum_fee: 20
+    slippage_bps: 10
+  odd_lot:
+    minimum_fee: 1
+    slippage_bps: 30
+    maximum_order_shares: 999
+    first_session: 2020-10-26
+selection:
+  formation_session: 2015-01-30
+  comparison_session: 2023-12-29
+  min_price: 15
+  min_turnover_20: 100000000
+  pools:
+    dev_pool_50:
+      twse: 58
+      tpex: 20
+      max_active: 60
+      traditional: 10
+      financial: 8
+    full_liquid_pool:
+      twse: 145
+      tpex: 75
+      max_active: 200
+      traditional: 30
+      financial: 14

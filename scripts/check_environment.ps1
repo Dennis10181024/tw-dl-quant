@@ -1,4 +1,7 @@
-param([string]$PythonExe = "./.venv/Scripts/python.exe")
+param(
+    [string]$PythonExe = "./.venv/Scripts/python.exe",
+    [ValidateSet("auto", "cuda", "cpu")][string]$Device = "cuda"
+)
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 git --version
@@ -9,5 +12,5 @@ if ($gpu) {
 } else {
     Write-Output "nvidia-smi unavailable"
 }
-& $PythonExe scripts/check_environment.py
+& $PythonExe scripts/check_environment.py --device $Device
 exit $LASTEXITCODE
