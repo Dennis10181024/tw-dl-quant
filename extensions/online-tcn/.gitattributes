@@ -1,0 +1,4 @@
+# Preserve the released source bytes for manifest verification.
+src/** -text !eol
+scripts/** -text !eol
+experiment_config.json -text !eol whitespace=cr-at-eol
